@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SJTU 综合英语III · 口语考试 Step 3（18题背诵与跟读工具）</title>
+<style>
+  :root {
+    --primary: #9b1b30;
+    --primary-dark: #7a1425;
+    --primary-soft: #fdf2f4;
+    --navy: #1e293b;
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --amber: #b45309;
+    --amber-bg: #fef3c7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, #6d1020 100%);
+    color: #fff;
+    padding: 16px 20px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  }
+  header h1 { margin: 0; font-size: 1.12rem; font-weight: 700; }
+  header .sub { font-size: 0.82rem; opacity: 0.9; }
+  .timer-box {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.16); padding: 6px 12px; border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer-display { font-weight: 700; font-size: 1rem; min-width: 50px; text-align: center; }
+  .timer-box button {
+    background: rgba(255,255,255,0.24); color: #fff; border: none;
+    padding: 4px 10px; border-radius: 999px; cursor: pointer; font-size: 0.78rem;
+  }
+  .sticky-bar {
+    position: sticky; top: 0; z-index: 40;
+    background: #fff; border-bottom: 1px solid var(--border);
+    padding: 10px 14px; box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+  }
+  .sticky-inner { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+  .unit-pills {
+    display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .unit-pills::-webkit-scrollbar { display: none; }
+  .pill-btn {
+    border: 1px solid #cbd5e1; background: #fff; color: var(--navy);
+    padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; white-space: nowrap; transition: all 0.15s;
+  }
+  .pill-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .controls-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 0.84rem;
+  }
+  .progress-wrap { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+  .progress-bar { width: 110px; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--ok); width: 0%; transition: width 0.2s; }
+  main { max-width: 960px; margin: 16px auto 60px; padding: 0 14px; }
+  .tip-card {
+    background: var(--primary-soft); border: 1px solid #f3c8d0; border-left: 4px solid var(--primary);
+    border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.88rem;
+  }
+  .tip-card h3 { margin: 0 0 6px; font-size: 0.94rem; color: var(--primary-dark); }
+  .phrase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px; margin-top: 6px; }
+  .phrase { background: #fff; border: 1px solid #f3d2d8; border-radius: 6px; padding: 5px 9px; font-size: 0.84rem; }
+  .q-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(15,23,42,0.04);
+    transition: border-color 0.15s;
+  }
+  .q-card.done { border-color: #86efac; background: #f8fffa; }
+  .q-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 8px;
+  }
+  .q-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 700; font-size: 1rem; color: var(--navy); }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+    background: var(--navy); color: #fff;
+  }
+  .badge-shared { background: var(--amber-bg); color: var(--amber); }
+  .q-prompt {
+    background: #f8fafc; border-left: 3px solid #94a3b8;
+    padding: 9px 12px; border-radius: 6px; font-size: 0.94rem; color: #334155; margin-bottom: 10px;
+  }
+  .q-answer {
+    background: #fcfcfd; border: 1px solid var(--border); border-radius: 8px;
+    padding: 11px 13px; font-size: 0.98rem; line-height: 1.75; color: #0f172a;
+  }
+  .q-answer.blurred { filter: blur(6px); user-select: none; cursor: pointer; }
+  .q-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+  .btn {
+    border: none; border-radius: 8px; padding: 7px 12px; font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; transition: all 0.15s; min-height: 36px;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-outline { background: #fff; color: var(--navy); border: 1px solid #cbd5e1; }
+  .btn-outline:hover { background: #f8fafc; }
+  .done-label {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 0.85rem;
+    font-weight: 600; color: var(--ok); cursor: pointer; user-select: none;
+  }
+  .done-label input { width: 17px; height: 17px; accent-color: var(--ok); }
+  .search-input {
+    font-size: 0.88rem; padding: 5px 10px; border: 1px solid #cbd5e1; border-radius: 8px;
+    min-width: 150px; flex: 1; max-width: 240px;
+  }
+  .expand-box {
+    margin-top: 10px; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 9px 12px; background: #f8fafc;
+  }
+  .expand-box summary { cursor: pointer; font-weight: 700; font-size: 0.86rem; color: var(--primary); }
+  .idea-list { margin: 8px 0 6px; padding-left: 18px; font-size: 0.86rem; color: #334155; }
+  .idea-list li { margin-bottom: 3px; }
+  .extender-text {
+    background: #fff; border-left: 3px solid var(--primary); padding: 8px 10px;
+    border-radius: 5px; font-size: 0.9rem; color: #0f172a; margin-top: 6px; line-height: 1.65;
+  }
+  .formula-strip {
+    margin-top: 8px; padding: 7px 10px; background: #fff; border: 1px solid #f3d2d8; border-radius: 6px;
+    font-size: 0.83rem; color: var(--navy);
+  }
+  @media (max-width: 640px) {
+    header { padding: 12px 14px; }
+    header h1 { font-size: 1.02rem; }
+    .timer-box { width: 100%; justify-content: space-between; }
+    .sticky-bar { padding: 8px 10px; }
+    .btn { min-height: 40px; }
+    .q-card { padding: 14px 12px; }
+    .q-answer { font-size: 0.96rem; }
+    .search-input { font-size: 16px; max-width: 100%; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>SJTU 综合英语III · 口语考试 Step 3（18题背诵与跟读）</h1>
+    <div class="sub">周二下午口语考试 · 共 6 个单元 × 3 题 = 18 题 · 支持英文跟读与遮挡自测</div>
+  </div>
+  <div class="timer-box">
+    <span>⏱ 2分钟演讲计时</span>
+    <span class="timer-display" id="timer">02:00</span>
+    <button onclick="toggleTimer()" id="timerBtn">开始</button>
+    <button onclick="resetTimer()">重置</button>
+  </div>
+</header>
+
+<div class="sticky-bar">
+  <div class="sticky-inner">
+    <div class="unit-pills" id="unitPills">
+      <button class="pill-btn active" onclick="setUnit('ALL', this)">全部 (18)</button>
+      <button class="pill-btn" onclick="setUnit('U1', this)">U1 能源</button>
+      <button class="pill-btn" onclick="setUnit('U2', this)">U2 恐惧 ★共用</button>
+      <button class="pill-btn" onclick="setUnit('U3', this)">U3 成功</button>
+      <button class="pill-btn" onclick="setUnit('U4', this)">U4 肢体 ★共用</button>
+      <button class="pill-btn" onclick="setUnit('U6', this)">U6 设计</button>
+      <button class="pill-btn" onclick="setUnit('U8', this)">U8 农业饮食</button>
+    </div>
+    <div class="controls-row">
+      <input type="text" class="search-input" id="searchBox" placeholder="搜索关键词（如 energy / AI）" oninput="render()" />
+      <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+        <input type="checkbox" id="hideAnswers" onchange="render()" /> 遮住范文自测
+      </label>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <span id="progressText">已熟记 0/18</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="tip-card">
+    <h3>🤝 双人讨论（Pair Discussion）万能接话词 + 省力秘籍</h3>
+    <div><strong>U2（3题）+ U4（3题）共 6 题全部共用同一个“英语课上台演讲”故事</strong>，背熟一段通杀 1/3 题库！U8-1 直接复用 <strong>宁夏光伏枸杞</strong> 例子。</div>
+    <div class="phrase-grid">
+      <div class="phrase"><strong>同意：</strong>I totally agree with you. I also think that...</div>
+      <div class="phrase"><strong>补充：</strong>That's a good point. Besides, I want to add...</div>
+      <div class="phrase"><strong>委婉反对：</strong>I see your point, but in my opinion...</div>
+      <div class="phrase"><strong>抛给搭档：</strong>What do you think about this?</div>
+    </div>
+    <div class="formula-strip"><strong>⏳ 讲满 2 分钟万能公式：</strong>① 直接表态（1句）→ ② 理由 1 + 例子（3句）→ ③ 理由 2 / 反面对比（2–3句）→ ④ 解决办法或个人做法（2句）→ ⑤ 一句话收尾。每题下方已附 <strong>「扩写思路 & 加长段」</strong>！</div>
+  </div>
+  <div id="cardsContainer"></div>
+</main>
+
+<script>
+const QUESTIONS = [{"id": "U1-1", "unit": "U1", "unitTitle": "The magic washing machine（能源与节约）", "cnTitle": "能源分配公平吗？怎么改善？", "prompt": "Is it fair that some countries have much more energy (like oil and electricity) than others? What caused this unfair situation? What are some practical ways we can make energy access more equal around the world?", "answer": "No, I don't think it is fair. First, this happens because of different history, geography, and money. Rich countries built factories early, while poor countries have less money and technology. To make it more equal, rich countries should share clean energy technology, like solar and wind power. At the same time, we should help poor countries build better power grids. Energy is a basic need, so everyone deserves it.", "sharedStory": false, "ideas": ["历史与工业（history & industry）：发达国家早建工厂、积累了财富和技术", "地理资源（geography）：有的国家天然石油多，有的国家缺资源但阳光充足", "现实后果（daily life）：没有稳定电力，孩子晚上没法学习、医院无法正常运转", "可行方案（solutions）：技术转让（solar/wind）、国际贷款建电网、降低电费"], "extender": "Think about students in poor areas. Without stable electricity, they cannot study at night or use computers to learn. That creates an even bigger gap in education and jobs. So sharing clean energy is not only about fairness, it is also about helping the whole world develop together."}, {"id": "U1-2", "unit": "U1", "unitTitle": "The magic washing machine（能源与节约）", "cnTitle": "宿舍用公共洗衣机还是每间一台小的？", "prompt": "In university dormitories, what's better: shared appliances in a common room, or a smaller one in each room? Which option is better for students and why?", "answer": "I think shared appliances in a common room are better. First, they save a lot of space, electricity, and water. Dorm rooms are already small, so putting a big machine inside is inconvenient and noisy. Second, shared machines are cheaper for students to use. Although we sometimes have to wait in line, we can book a time on our phone. So overall, shared appliances are smarter and greener.", "sharedStory": false, "ideas": ["成本与空间（space & cost）：宿舍本来就小，买小家电又贵又占地方、容易坏", "卫生与安全（safety）：公共洗衣机有定期消毒；每间宿舍都接电器容易跳闸/火灾", "社交属性（social）：公共区域还能偶尔认识同楼层的同学", "解决排队痛点（solution）：用小程序预约（book a slot on WeChat），其实根本不麻烦"], "extender": "What about safety? If every dorm room has a small washing machine or fridge, the power system could easily overload and cause accidents. Also, most students only stay in a dorm for four years, so buying personal machines creates a lot of waste when we graduate."}, {"id": "U1-3", "unit": "U1", "unitTitle": "The magic washing machine（能源与节约）", "cnTitle": "节水节电主要是政府的责任还是个人？", "prompt": "Who should be most responsible for saving water and electricity? Is it mainly the government's job, or is it up to each of us? Why?", "answer": "I think both are important, but the government should take the lead. The government can make strict laws, invest in clean energy, and encourage factories to save power. However, individuals also matter a lot. There are billions of people in the world. If each of us turns off lights and uses less water every day, the total saving will be huge. So government and people must work together.", "sharedStory": false, "ideas": ["政府层面（government）：阶梯电价（tiered pricing）、补贴节能家电、监管高耗能工厂", "企业/学校层面（companies & schools）：用 LED 感应灯、宣传节约文化", "个人层面（individuals）：随手关灯、拔充电器、缩短洗澡时间、光盘行动", "总结反差（contrast）：政策管大头，习惯管长远，缺一不可"], "extender": "For example, our university can put sensors in classrooms so lights turn off automatically when nobody is there. At the same time, if students develop good habits like taking shorter showers and unplugging chargers, we can save energy every single day without hurting our comfort."}, {"id": "U2-1", "unit": "U2", "unitTitle": "Why I live in mortal dread of public speaking（舒适区与恐惧 · 共用演讲故事）", "cnTitle": "走出舒适区的经历", "prompt": "Think about a time you consciously stepped out of your comfort zone. What happened? And what was the outcome? Did you learn or grow from it? When is it really important to push yourself like this?", "answer": "Last semester, I gave a presentation in my English class. I am usually shy and afraid of speaking in public. At first, my hands were shaking, and I wanted to give up. But I practiced hard and finally finished my talk. The teacher praised me, and I felt very proud. I learned that courage comes from action. It is important to push ourselves when we have a chance to grow.", "sharedStory": true, "ideas": ["事前心理（before）：担心忘词、担心口音不好、想逃避（avoid it）", "具体动作（action）：写逐字稿、对着镜子练 5 遍、请室友当观众", "结果与收获（result）：讲完后发现大家其实都很友善，并没有想象中可怕", "何时必须逼自己（when to push）：面试、升学、团队协作、遇到真正想抓住的机会时"], "extender": "Before that day, I kept thinking, 'What if everyone laughs at me?' But after I finished, I realized nobody was judging my accent. People actually smiled and clapped for me. That moment taught me a big lesson: our worries are usually much bigger than the real problem."}, {"id": "U2-2", "unit": "U2", "unitTitle": "Why I live in mortal dread of public speaking（舒适区与恐惧 · 共用演讲故事）", "cnTitle": "面对小恐惧如何建立大勇气？", "prompt": "How does facing small things we're afraid of (like speaking up) help us build courage for bigger challenges? What does this process of gaining confidence look like? Explain with a story from your life.", "answer": "Facing small fears helps us step by step. When we succeed at a small thing, our brain tells us, \"I can do it.\" For example, I used to be scared to speak English in class. So I started small: first I just answered one short question in my seat. Later, I joined a group presentation. Now I feel much more confident. Small wins build big courage.", "sharedStory": true, "ideas": ["健身比喻（gym metaphor）：勇气像肌肉，要从小重量开始练", "阶梯步骤（steps）：先在座位回答 1 句 → 小组讨论发言 → 上台讲 2 分钟", "正向循环（positive cycle）：每次成功都会留下一段好记忆（good memory）", "反面对比（contrast）：如果一直逃避，小害怕会越拖越大"], "extender": "I like to compare courage to a muscle. You don't go to the gym and lift 100 kilograms on day one; you start with something light. Confidence works the same way. Every time you try a small challenge and survive it, your mind collects proof that you are stronger than you think."}, {"id": "U2-3", "unit": "U2", "unitTitle": "Why I live in mortal dread of public speaking（舒适区与恐惧 · 共用演讲故事）", "cnTitle": "如何区分保护自己的恐惧和阻碍成长的恐惧？", "prompt": "Fear can keep us safe, but it can also hold us back. How can we tell the difference? When can listening to our fear help us find chances to grow? Share a time this happened to you.", "answer": "Good fear keeps us away from real danger, like traffic or fire. Bad fear only stops us from trying new things, like failing a test or looking silly. If the worst result is not dangerous, we should face the fear. For example, I feared forgetting my words during a class speech. Instead of quitting, I listened to that fear and prepared carefully. In the end, I did a great job.", "sharedStory": true, "ideas": ["三个判断问题（3 questions）：①会受伤吗？②能重来吗？③会不会后悔没试？", "把恐惧变成信号（signal）：紧张其实说明你在乎这件事（you care about it）", "行动转化（action）：因为怕忘词，所以提前做提纲；因为怕出错，所以多检查", "对比案例（example）：过马路看车是好恐惧；不敢举手提问是坏恐惧"], "extender": "I always ask myself one simple question: 'Will I regret not trying this one year from now?' If the answer is yes, then it is usually a bad fear holding me back. In fact, feeling nervous often means the thing is important to you, so you can use that energy to prepare better."}, {"id": "U3-1", "unit": "U3", "unitTitle": "A kinder, gentler philosophy of success（成功与焦虑）", "cnTitle": "成功只靠努力和天赋吗？有什么问题？", "prompt": "Is success earned only by hard work and talent? Why is this belief potentially problematic? What are its real-world limitations and unintended consequences?", "answer": "No, I don't think success depends only on hard work and talent. Luck, family background, and timing also play a big role. Believing that \"only hard work brings success\" can be dangerous. It makes successful people proud and makes unsuccessful people feel ashamed, as if failure is totally their fault. In fact, many hardworking people still struggle. So we should be kinder to others and to ourselves.", "sharedStory": false, "ideas": ["隐形因素（hidden factors）：家庭资源、好老师、健康、时代红利（timing）", "社会副作用（consequences）：赢家傲慢、输家自责，甚至造成严重的学历/内卷焦虑", "对照观点（contrast）：努力当然重要（gives you a ticket），但它不保证你一定赢", "更健康的态度（better view）：承认运气成分，多一份同理心（empathy）"], "extender": "For instance, two students can study equally hard for an exam, yet one grows up with quiet rooms and private tutors while the other has to work part-time. Recognizing the role of luck doesn't mean we should stop trying. It simply reminds us to stay humble when we succeed and stay kind when we fail."}, {"id": "U3-2", "unit": "U3", "unitTitle": "A kinder, gentler philosophy of success（成功与焦虑）", "cnTitle": "现代社会的嫉妒现象", "prompt": "Is envy everywhere in modern life? Who do people envy most, and why? What can we do, both personally and together, to reduce its harm?", "answer": "Yes, envy is very common today, especially because of social media. People usually envy those who are close to their own age and background—like classmates or coworkers—not billionaires. Seeing others' \"perfect lives\" online makes us feel bad about ourselves. To reduce envy, we should spend less time comparing on social media and focus on our own goals. As a society, we should value different kinds of success, not just money.", "sharedStory": false, "ideas": ["为什么嫉妒身边人（close comparison）：我们不会嫉妒马云，但会嫉妒拿国奖的室友", "算法放大（social media）：大家只发高光时刻（highlights），不发熬夜和崩溃", "个人解法（personal）：关掉朋友圈攀比、把“嫉妒”变成“我能向他学什么”", "社会解法（social）：停止只用钱、名校、头衔给每个人贴单一标签"], "extender": "Social media makes this even worse because people only post their happiest moments—good grades, vacations, or fancy dinners. We rarely see the stress behind those photos. One useful trick for me is to turn envy into curiosity: instead of feeling bitter, ask myself what habit I can learn from that person."}, {"id": "U3-3", "unit": "U3", "unitTitle": "A kinder, gentler philosophy of success（成功与焦虑）", "cnTitle": "两代人的成功观有冲突吗？", "prompt": "Is there a \"clash of values\" in how different generations in China define a successful life? What factors do a young person's vision of the \"good life\" might differ from that of their parents or grandparents? Provide examples to illustrate your view.", "answer": "Yes, there is a clear difference between generations. Our parents and grandparents grew up in harder times, so they think a good life means a stable job, a house, and good income. For example, many parents want us to be doctors or teachers. However, young people today care more about happiness, personal interest, and work-life balance. Both sides want a good life, so we just need more communication and understanding.", "sharedStory": false, "ideas": ["父母视角（parents' view）：经历过物质匮乏，看重铁饭碗、买房、稳定（stability）", "年轻人视角（youth view）：物质条件变好，更看重热爱、心理健康、不被内耗", "具体例子（example）：考公/体制内 vs 去大城市创业、做自媒体或读喜欢但冷门的专业", "如何化解（bridge）：其实本质都是“想过得好”，只是时代定义不同"], "extender": "In fact, both generations want the same thing at heart: security and happiness. My parents show love by worrying about my future income, while my generation worries more about mental health and freedom. Once we understand that, we can talk calmly instead of arguing."}, {"id": "U4-1", "unit": "U4", "unitTitle": "Your body language shapes who you are（肢体语言与自信 · 共用演讲故事）", "cnTitle": "肢体语言真的能改变生活吗？", "prompt": "Does our body language really change our lives? Does it just create a first impression, or can it actually lead to more success or failure? Explain with a real-life example.", "answer": "Yes, body language can really change our lives. It not only gives a good first impression, but also changes how we feel inside. When you sit up straight and smile, you feel stronger and calmer. For example, before my English presentation, I stood tall and took deep breaths instead of looking down at my phone. This helped me speak loudly and clearly, and I got a much better grade.", "sharedStory": true, "ideas": ["对别人（others）：面试、汇报时，挺胸抬头和眼神交流会让人觉得你专业、可信", "对自己（yourself）：身体姿态会反过来影响大脑情绪（mind-body link）", "日常反例（counter-example）：低头驼背刷手机一小时，整个人会越躺越丧、没精神", "简单动作（easy tip）：深呼吸、打开肩膀、放慢语速"], "extender": "You can test this in daily life. When you hunch over your phone for an hour, you naturally feel tired and small. But when you stretch your arms, stand up straight, and smile for just one minute, your mood immediately lifts. That small physical change can turn a bad day around."}, {"id": "U4-2", "unit": "U4", "unitTitle": "Your body language shapes who you are（肢体语言与自信 · 共用演讲故事）", "cnTitle": "\"Fake it till you make it\" 有用吗？", "prompt": "Does \"faking it till you make it\" work? When does acting confident help you become more confident, and when is it just pretending? Share a personal story to explain your view.", "answer": "Yes, it works when you are also working hard. Acting confident helps you pass the most nervous first minute. For example, when I started my class presentation, I was scared inside, but I smiled and looked at the audience. Slowly, I really became calm and confident. However, if you have zero preparation and only pretend, people will notice. So \"fake it till you make it\" needs real effort behind it.", "sharedStory": true, "ideas": ["何时有用（when it works）：有准备 + 有点紧张，用自信动作帮自己撑过最难的开头 1 分钟", "何时变假（when it fails）：什么都不会却硬装专家，很快露馅、失去信任", "区分关键（key difference）：不是骗别人，而是鼓励自己（encourage yourself）", "个人场景（example）：英语课演讲、社团面试、认识新朋友时"], "extender": "I think there is a clear line between confidence and dishonesty. If a doctor pretends to know how to do surgery without training, that is dangerous. But if a student who already prepared well acts calm on stage, that gives them the courage to show their true ability."}, {"id": "U4-3", "unit": "U4", "unitTitle": "Your body language shapes who you are（肢体语言与自信 · 共用演讲故事）", "cnTitle": "建立自信的好方法", "prompt": "What's a good way to build self-confidence? Would you try using confident body language (like standing tall) to make yourself feel stronger? Describe a situation where you would try this and what you hope would happen.", "answer": "A good way to build confidence is to prepare well and use strong body language. Yes, I would definitely try standing tall and smiling. For example, right before a job interview or this oral exam, I will keep my shoulders back and look into the teacher's eyes. I hope this will stop me from feeling nervous, help me speak smoothly, and leave a great impression.", "sharedStory": true, "ideas": ["方法1 身体语言（body）：站直、肩膀打开、语速放慢（慢一点显得稳！）", "方法2 充分准备（prep）：提前演练 2–3 遍，减少未知感", "方法3 正向自我对话（self-talk）：把“我要砸了”换成“我准备好了，说清楚就行”", "具体场景（situation）：比如今天的口语考试、未来找工作的面试、实习汇报"], "extender": "Another great tip is to slow down your speaking speed. When we feel nervous, we usually rush through our words, which makes us sound even more anxious. Taking a two-second pause, standing tall, and speaking slowly helps both you and the listener feel much more comfortable."}, {"id": "U6-1", "unit": "U6", "unitTitle": "Magic house, made of bamboo（设计与艺术）", "cnTitle": "好设计更看重实用还是艺术？", "prompt": "What makes a good design: is it more about being useful and solving problems, or being creative and artistic? Which one matters more to you? Explain using an example.", "answer": "A good design should have both, but for me, being useful matters more. If a product looks beautiful but doesn't work well, people won't use it for long. For example, think about a smartphone or a desk lamp. We use them every day to solve real problems. Of course, if it is also creative and nice to look at—like the bamboo houses in the TED Talk—then it becomes a truly great design.", "sharedStory": false, "ideas": ["实用派理由（function）：设计本质是解决问题（solve real problems），好用才会被每天使用", "艺术派理由（art）：好看能带来情绪价值、让人心情愉悦、体现文化个性", "结合案例（example）：TED 里的竹子房子（既环保抗震、又像艺术品）或无印良品/苹果", "反例对比（bad example）：外观很炫但握着硌手的杯子、按钮找不到的电器"], "extender": "If I buy a beautiful chair that hurts my back after ten minutes, I will probably throw it away. That shows function is the foundation of good design. However, art adds soul to a product. When a designer combines practical use with beauty—like the bamboo houses in Bali—people truly fall in love with it."}, {"id": "U6-2", "unit": "U6", "unitTitle": "Magic house, made of bamboo（设计与艺术）", "cnTitle": "AI 或 3D 打印能创作真正的艺术吗？", "prompt": "Can AI or 3D printers create real art? Why or why not? What does a piece need to have for you to consider it \"art\"?", "answer": "I don't think AI can create real art on its own. AI and 3D printers are amazing tools, and they can make very pretty pictures or shapes fast. However, for me, real art needs human emotion, personal stories, and real meaning behind it. AI only copies patterns from data; it doesn't feel love or pain. So AI can help artists, but it cannot replace them.", "sharedStory": false, "ideas": ["AI 的优势（AI strength）：速度快、成本低、能快速生成灵感草图和配色方案", "AI 的短板（AI limit）：没有童年记忆、没有失恋或喜悦，不懂“为什么要表达”", "什么是真正的艺术（definition of art）：人类的真实情感 + 独特观点 + 与观众共鸣", "未来关系（future）：AI 是画笔/工具，人类艺术家才是掌舵人（the pilot）"], "extender": "Think about a famous painting or a sad song. We feel touched because we know a real human went through pain, love, or hope to create it. AI doesn't have a heart or life experience. Still, I believe AI is a wonderful assistant that can save artists time and spark new ideas."}, {"id": "U6-3", "unit": "U6", "unitTitle": "Magic house, made of bamboo（设计与艺术）", "cnTitle": "分享一个好设计的中国产品或 App", "prompt": "Share a well-designed Chinese product or app you like. What makes it successful? Think about how it looks, how it works, and what makes it stand out.", "answer": "My favorite well-designed Chinese app is WeChat. First, its design is very clean and easy to use, even for old people. Second, it is super practical. It combines chatting, paying, reading news, and ordering food all in one app. What makes it stand out is that it truly understands Chinese users' daily needs. You can go out with only a phone and do almost everything.", "sharedStory": false, "ideas": ["外观交互（look & UX）：界面清爽、字体大、长辈模式对老人友好", "核心功能（features）：聊天、支付、小程序、健康码、朋友圈一站式搞定", "为什么脱颖而出（stand out）：真正贴合中国人的社交和移动支付习惯", "可补充小缺点（balance）：群消息太多有点打扰，但可以开免打扰（shows balanced thinking!）"], "extender": "Of course, nothing is perfect—sometimes too many group notifications can feel overwhelming. Even so, its smart features like mini-programs make life unbelievably convenient. Whether I am buying breakfast on campus or sharing photos with my parents, WeChat does it quickly and smoothly."}, {"id": "U8-1", "unit": "U8", "unitTitle": "How I fell in love with a fish（农业、饮食与环保）", "cnTitle": "现代大规模农业如何伤害环境？能否改变？", "prompt": "How does large-scale farming work/modern agriculture, and how does it harm the environment? Is it possible to change this system into one that is truly eco-friendly? Explain with an example.", "answer": "Modern large-scale farming uses lots of machines, chemicals, and artificial feed to produce food fast and cheaply. However, it pollutes rivers, damages the soil, and hurts wildlife. Yes, I believe we can make it eco-friendly. A great example is China's desert PV farms in Ningxia, where farmers grow goji berries under solar panels. It produces clean energy and turns desert into green land at the same time.", "sharedStory": false, "ideas": ["问题来源（problems）：化肥农药污染水源、单一作物破坏土壤、密集养殖引发疾病", "浪费与排放（emissions）：长途冷链运输、大量食物浪费产生温室气体", "生态解法（eco solution）：宁夏光伏枸杞（发电+治沙+种地）、西班牙 Veta la Palma 生态鱼塘", "个人视角（individual）：减少食物浪费、支持绿色环保认证产品"], "extender": "In the TED Talk, the Spanish fish farm proved we don't have to fight nature to get food. When they restored the wetland ecosystem, the water cleaned itself and the fish tasted even better. Similarly, modern technology like solar panels above crops shows we can feed people and protect the planet at the same time."}, {"id": "U8-2", "unit": "U8", "unitTitle": "How I fell in love with a fish（农业、饮食与环保）", "cnTitle": "快餐和外卖如何伤害健康和地球？如何平衡？", "prompt": "How do fast food and takeout hurt our health and the planet? How can we balance wanting things to be easy and cheap with eating in a way that's better for us and the environment?", "answer": "Fast food and takeout hurt our health because they often have too much oil, salt, and sugar. They also hurt the planet by creating tons of plastic boxes and bags every day. To balance convenience and health, we can take small steps. For example, we can eat in the school canteen more often, choose \"no plastic forks\" when ordering takeout, and cook simple healthy meals on weekends.", "sharedStory": false, "ideas": ["健康危害（health）：重油重盐高糖、缺少蔬菜，容易长胖、犯困、肠胃不好", "环境危害（planet）：一次性塑料餐盒、筷子、包装袋很难降解（hard to break down）", "大学生痛点（student reality）：赶课、熬夜写作业时外卖确实省时间", "现实折中方案（balance）：食堂为主 + 外卖选“无需餐具” + 周末自己做点简餐"], "extender": "As busy college students, it is unrealistic to completely stop eating takeout. We have classes, labs, and deadlines. That is why small realistic habits work best: eating at the canteen when we have time, picking lighter dishes with more vegetables, and refusing extra plastic bags and forks."}, {"id": "U8-3", "unit": "U8", "unitTitle": "How I fell in love with a fish（农业、饮食与环保）", "cnTitle": "当地食物一定更好吗？", "prompt": "Is local food always the better choice? What are the good things and the not-so-good things about buying local food? Think about cost, variety, and environmental impact in your answer.", "answer": "Not always, because it has both pros and cons. The good thing is that local food is usually fresher and creates less pollution from long-distance trucks. It also supports local farmers. However, local food can sometimes be more expensive, and the variety is limited—you can't eat tropical fruits in winter. So I think we should buy local food when it is in season, but still enjoy imported food sometimes.", "sharedStory": false, "ideas": ["优点（pros）：更少运输碳排放、更少防腐剂、最新鲜、帮助本地农户增收", "缺点（cons）：价格有时更贵、受季节限制（冬天吃不到热带水果）、大城市周边耕地少", "关键区分（nuance）：有时“本地温室大棚种植”耗能反而比温暖地区运输更高！", "结论（conclusion）：应季菜选本地，特殊/跨季食材适量买外地或进口"], "extender": "Interestingly, local food is not always greener. For example, growing tomatoes in a heated greenhouse during a cold winter uses far more energy than shipping them from a sunny region. So the smartest choice is to eat mostly local food that is naturally in season, and stay flexible the rest of the time."}];
+let currentUnit = 'ALL';
+let doneSet = new Set(JSON.parse(localStorage.getItem('sjtu_oral_done') || '[]'));
+
+// 2-min timer
+let sec = 120, tid = null;
+function fmt(s) { return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
+function toggleTimer() {
+  if (tid) { clearInterval(tid); tid = null; document.getElementById('timerBtn').textContent = '继续'; }
+  else {
+    tid = setInterval(() => {
+      if (sec > 0) { sec--; document.getElementById('timer').textContent = fmt(sec); }
+      else { clearInterval(tid); tid = null; document.getElementById('timerBtn').textContent = '开始'; alert('2分钟到！'); }
+    }, 1000);
+    document.getElementById('timerBtn').textContent = '暂停';
+  }
+}
+function resetTimer() {
+  if (tid) { clearInterval(tid); tid = null; }
+  sec = 120; document.getElementById('timer').textContent = fmt(sec);
+  document.getElementById('timerBtn').textContent = '开始';
+}
+
+// TTS
+function speakText(text) {
+  if (!('speechSynthesis' in window)) { alert('当前浏览器不支持语音合成，请用 Chrome/Edge/Safari 打开。'); return; }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  const vs = window.speechSynthesis.getVoices();
+  const en = vs.find(v => /en-US|en-GB/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang));
+  if (en) u.voice = en;
+  u.lang = 'en-US'; u.rate = 0.9;
+  window.speechSynthesis.speak(u);
+}
+function stopSpeak() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
+
+function setUnit(u, btn) {
+  currentUnit = u;
+  document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  render();
+}
+
+function toggleDone(id) {
+  if (doneSet.has(id)) doneSet.delete(id);
+  else doneSet.add(id);
+  localStorage.setItem('sjtu_oral_done', JSON.stringify([...doneSet]));
+  updateProgress();
+  const card = document.getElementById('card-' + id);
+  if (card) card.classList.toggle('done', doneSet.has(id));
+}
+
+function updateProgress() {
+  const n = doneSet.size, total = QUESTIONS.length;
+  document.getElementById('progressText').textContent = `已熟记 ${n}/${total}`;
+  document.getElementById('progressFill').style.width = `${(n/total)*100}%`;
+}
+
+function render() {
+  const kw = (document.getElementById('searchBox').value || '').trim().toLowerCase();
+  const hide = document.getElementById('hideAnswers').checked;
+  const list = QUESTIONS.filter(q => {
+    if (currentUnit !== 'ALL' && q.unit !== currentUnit) return false;
+    if (kw && !(q.id + q.cnTitle + q.prompt + q.answer).toLowerCase().includes(kw)) return false;
+    return true;
+  });
+  const container = document.getElementById('cardsContainer');
+  if (!list.length) {
+    container.innerHTML = '<p style="color:#64748b;text-align:center;padding:24px;">没有匹配的题目</p>';
+    return;
+  }
+  container.innerHTML = list.map(q => {
+    const isDone = doneSet.has(q.id);
+    const escAns = q.answer.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    return `
+      <div class="q-card ${isDone ? 'done' : ''}" id="card-${q.id}">
+        <div class="q-head">
+          <div class="q-title">
+            <span class="badge">${q.id}</span>
+            <span>${q.cnTitle}</span>
+            ${q.sharedStory ? '<span class="badge badge-shared">★ 共用“演讲故事”</span>' : ''}
+          </div>
+          <label class="done-label">
+            <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleDone('${q.id}')" /> 已熟记
+          </label>
+        </div>
+        <div class="q-prompt">${q.prompt}</div>
+        <div class="q-answer ${hide ? 'blurred' : ''}" onclick="this.classList.remove('blurred')" title="${hide ? '点击查看范文' : ''}">${q.answer}</div>
+        <details class="expand-box">
+          <summary>💡 扩写思路 & 加长段（助你讲满 1.5–2 分钟）</summary>
+          <ul class="idea-list">${(q.ideas || []).map(i => `<li>${i}</li>`).join('')}</ul>
+          <div class="muted" style="font-size:0.8rem;margin-top:6px;">可直接接在基础版后面的<strong>加长段</strong>（再多撑 30–40 秒）：</div>
+          <div class="extender-text">${q.extender || ''}</div>
+        </details>
+        <div class="q-actions">
+          <button class="btn btn-primary" onclick="speakText('${escAns}')">🔊 朗读基础版</button>
+          <button class="btn btn-outline" onclick="speakText('${(q.answer + ' ' + (q.extender || '')).replace(/\\/g,'\\\\').replace(/'/g,"\\'")}')">🔊 朗读加长完整版</button>
+          <button class="btn btn-outline" onclick="stopSpeak()">⏹ 停止</button>
+          <button class="btn btn-outline" onclick="speakText('${q.prompt.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}')">🎧 听题目</button>
+        </div>
+      </div>`;
+  }).join('');
+  updateProgress();
+}
+
+render();
+</script>
+</body>
+</html>

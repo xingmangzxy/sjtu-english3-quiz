@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>百词斩式 · SJTU 综合英语III 高考以上核心难词</title>
+<style>
+  :root {
+    --primary: #9b1b30;
+    --primary-dark: #7a1425;
+    --primary-soft: #fdf2f4;
+    --navy: #1e293b;
+    --bg: #f3f5f9;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --err: #b91c1c;
+    --err-bg: #fee2e2;
+    --amber: #b45309;
+    --amber-bg: #fef3c7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, #6d1020 100%);
+    color: #fff; padding: 14px 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  header h1 { margin: 0; font-size: 1.08rem; }
+  header .sub { font-size: 0.78rem; opacity: 0.9; }
+  .back-link {
+    color: #fff; text-decoration: none; font-size: 0.82rem; font-weight: 600;
+    background: rgba(255,255,255,0.2); padding: 5px 11px; border-radius: 999px;
+  }
+  main { max-width: 680px; margin: 14px auto 60px; padding: 0 12px; }
+  .bar {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .pills { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .pills::-webkit-scrollbar { display: none; }
+  .pill-btn {
+    border: 1px solid #cbd5e1; background: #fff; color: var(--navy);
+    padding: 5px 11px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+  }
+  .pill-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .stats-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 0.82rem; color: var(--muted);
+  }
+  .prog { width: 130px; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; }
+  .prog-fill { height: 100%; background: var(--ok); width: 0%; transition: width 0.2s; }
+  .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .mode-tabs button {
+    border: 1px solid #cbd5e1; background: #f8fafc; color: var(--navy);
+    padding: 8px 6px; border-radius: 8px; font-size: 0.83rem; font-weight: 700; cursor: pointer;
+  }
+  .mode-tabs button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .stage {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 22px 18px; box-shadow: 0 4px 16px rgba(15,23,42,0.06);
+  }
+  .word-head { text-align: center; margin-bottom: 16px; }
+  .unit-tag {
+    display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 2px 9px;
+    border-radius: 999px; background: var(--primary-soft); color: var(--primary); margin-bottom: 8px;
+  }
+  .word-big { font-size: 2.05rem; font-weight: 800; letter-spacing: 0.4px; color: var(--navy); word-break: break-word; }
+  .word-pos { font-size: 0.92rem; color: var(--muted); margin-top: 2px; }
+  .speak-btn {
+    margin-top: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: var(--navy);
+    padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+  }
+  .options { display: grid; gap: 10px; margin-top: 14px; }
+  .opt-btn {
+    text-align: left; width: 100%; border: 1.5px solid #cbd5e1; background: #fff;
+    padding: 13px 14px; border-radius: 11px; font-size: 0.98rem; color: var(--text);
+    cursor: pointer; transition: all 0.12s; min-height: 48px;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--err); background: var(--err-bg); color: var(--err); }
+  .spell-box { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .spell-input {
+    width: 100%; font-size: 1.2rem; padding: 12px 14px; border: 2px solid #94a3b8;
+    border-radius: 10px; text-align: center; font-family: ui-monospace, SFMono-Regular, monospace;
+  }
+  .spell-input:focus { outline: none; border-color: var(--primary); }
+  .memo-card {
+    margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+    background: var(--amber-bg); border: 1px solid #fcd34d; font-size: 0.9rem; display: none;
+  }
+  .memo-card.show { display: block; }
+  .memo-card .ctx { color: #475569; font-style: italic; margin-top: 4px; font-size: 0.86rem; }
+  .actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .btn {
+    flex: 1; min-width: 110px; min-height: 44px; border: none; border-radius: 10px;
+    font-size: 0.92rem; font-weight: 700; cursor: pointer;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-ok { background: var(--ok); color: #fff; }
+  .btn-outline { background: #fff; color: var(--navy); border: 1px solid #cbd5e1; }
+  .empty-box { text-align: center; padding: 36px 12px; color: var(--muted); }
+  @media (max-width: 480px) {
+    .word-big { font-size: 1.75rem; }
+    .spell-input { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>⚔️ 百词斩式 · 高考以上核心难词（136词）</h1>
+    <div class="sub">100% 精选自 U4/6/7/8 课文 & Listening to China U1–U8 · 词根联想 + 听音辨词 + 拼写斩词</div>
+  </div>
+  <a href="quiz_practice.html" class="back-link">← 回小测刷题</a>
+</header>
+
+<main>
+  <div class="bar">
+    <div class="pills" id="unitPills">
+      <button class="pill-btn active" onclick="setFilter('ALL', this)">全部</button>
+      <button class="pill-btn" onclick="setFilter('U4', this)">U4 成绩与钱</button>
+      <button class="pill-btn" onclick="setFilter('U6', this)">U6 金星</button>
+      <button class="pill-btn" onclick="setFilter('U7', this)">U7 父职</button>
+      <button class="pill-btn" onclick="setFilter('U8', this)">U8 AI人文</button>
+      <button class="pill-btn" onclick="setFilter('LTC', this)">LTC 听力生僻词</button>
+      <button class="pill-btn" onclick="setFilter('WRONG', this)">❌ 只刷错词</button>
+    </div>
+    <div class="mode-tabs">
+      <button class="active" onclick="setMode('quiz', this)">⚔️ 4选1斩词</button>
+      <button onclick="setMode('listen', this)">🎧 听音辨义</button>
+      <button onclick="setMode('spell', this)">⌨️ 拼写默写</button>
+    </div>
+    <div class="stats-row">
+      <div>已斩：<strong id="doneNum">0</strong>/<span id="totalNum">0</span> <span class="prog"><span class="prog-fill" id="progFill"></span></span></div>
+      <div>错词：<strong id="wrongNum" style="color:var(--err);">0</strong> &nbsp;|&nbsp; <a href="#" onclick="resetProgress();return false;" style="color:var(--muted);">重置进度</a></div>
+    </div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+</main>
+
+<script>
+const WORDS = [{"w": "self-righteous", "pos": "adj.", "cn": "自以为是的；道德上自命不凡的", "u": "U4", "memo": "self(自己)+righteous(正义的)→觉得自己永远最正义", "ctx": "sound self-righteous or holier"}, {"w": "holier", "pos": "adj.", "cn": "更高尚的（holy比较级，常含讽刺）", "u": "U4", "memo": "holy去y变i+er→讽刺装圣人", "ctx": "holier than they do"}, {"w": "grasp", "pos": "v./n.", "cn": "领会；彻底理解", "u": "U4", "memo": "本义抓住→思路上抓住=领会", "ctx": "in grasping what they are for"}, {"w": "crux", "pos": "n.", "cn": "关键；症结所在", "u": "U4", "memo": "词根crux=十字→交叉核心点=关键", "ctx": "It's money that's the crux of it."}, {"w": "dock", "pos": "v.", "cn": "扣减（工资/成绩）", "u": "U4", "memo": "考场熟词生义！不是码头，是扣分", "ctx": "docking students' grades"}, {"w": "assess", "pos": "v.", "cn": "评估；核定/收取（费用）", "u": "U4", "memo": "as(去)+sess(坐下)→坐下来定数额/评估", "ctx": "assessing a late fee"}, {"w": "loophole", "pos": "n.", "cn": "漏洞；钻空子之处", "u": "U4", "memo": "loop(圈)+hole(洞)→钻过去的洞=漏洞", "ctx": "looking for loopholes"}, {"w": "mathematically", "pos": "adv.", "cn": "数学上地；精确地", "u": "U4", "memo": "mathematical(adj.)+ly→形变副必考", "ctx": "mathematically sophisticated"}, {"w": "sophisticated", "pos": "adj.", "cn": "精明的；复杂的；老练的", "u": "U4", "memo": "联想sophist(智者)→想得很复杂精明", "ctx": "sophisticated understanding"}, {"w": "ambiguity", "pos": "n.", "cn": "歧义；模棱两可（复数-ies）", "u": "U4", "memo": "ambi(两边)+igu(走)→两边都能走=歧义", "ctx": "find ambiguities"}, {"w": "avenue", "pos": "n.", "cn": "途径；方法（不止林荫道）", "u": "U4", "memo": "大路→引申为“解决问题的途径”", "ctx": "possible avenues for interpretation"}, {"w": "perverse", "pos": "adj.", "cn": "反常的；违背常理的", "u": "U4", "memo": "per(偏)+verse(转)→转偏了=反常", "ctx": "if no less perverse"}, {"w": "skinflint", "pos": "n.", "cn": "吝啬鬼；铁公鸡", "u": "U4", "memo": "skin(剥皮)+flint(火石)→想从石头剥皮=吝啬", "ctx": "we can be skinflints"}, {"w": "stingily", "pos": "adv.", "cn": "吝啬地；小气地", "u": "U4", "memo": "stingy去y变i+ly（考场易错副词）", "ctx": "stingily giving out A's"}, {"w": "spendthrift", "pos": "n.", "cn": "挥金如土的人；败家子", "u": "U4", "memo": "spend(花)+thrift(节俭)→反讽不节俭", "ctx": "or spendthrifts"}, {"w": "bestow", "pos": "v.", "cn": "赐予；授予（常搭 upon/on）", "u": "U4", "memo": "be+stow(放置)→把荣誉/财富放到你身上", "ctx": "bestow our wealth"}, {"w": "commodify", "pos": "v.", "cn": "使商品化", "u": "U4", "memo": "commodity(商品)去ty+fy→变成商品", "ctx": "to commodify learning"}, {"w": "commodification", "pos": "n.", "cn": "商品化", "u": "U4", "memo": "commodify的名词形式", "ctx": "in thrall to commodification"}, {"w": "instrumentalism", "pos": "n.", "cn": "工具主义；功利主义", "u": "U4", "memo": "instrument(工具)+al+ism", "ctx": "in thrall to instrumentalism"}, {"w": "sentimental", "pos": "adj.", "cn": "多愁善感的；矫情的", "u": "U4", "memo": "sentiment(情感)+al", "ctx": "sentimental rubbish"}, {"w": "in thrall to", "pos": "phr.", "cn": "受制于……；被……奴役", "u": "U4", "memo": "thrall=奴隶→处于奴役之中", "ctx": "so in thrall to instrumentalism"}, {"w": "merit", "pos": "n./v.", "cn": "优绩；功绩；值得", "u": "U4", "memo": "merit scholarship=优秀奖学金", "ctx": "offer merit scholarships"}, {"w": "incentive", "pos": "n.", "cn": "激励；诱因；动力", "u": "U4", "memo": "in+cent(唱)→在心里唱起歌激励你", "ctx": "give students incentives"}, {"w": "deduction", "pos": "n.", "cn": "减免；扣除；推断", "u": "U4", "memo": "de(向下)+duct(引导)→往下扣=减税", "ctx": "tax deductions for B's"}, {"w": "dubious", "pos": "adj.", "cn": "怀疑的；可疑的", "u": "U4", "memo": "dub(双/犹豫)=拿不定主意→怀疑", "ctx": "a little dubious about"}, {"w": "accumulating", "pos": "adj./v.", "cn": "不断累积的；积聚", "u": "U6", "memo": "ac+cumul(堆积)+ate→不断堆积", "ctx": "accumulating weight of evidence"}, {"w": "faint of heart", "pos": "phr.", "cn": "胆小者；意志薄弱的人", "u": "U6", "memo": "faint=微弱的→心脏弱=胆小", "ctx": "not for the faint of heart"}, {"w": "dazzling", "pos": "adj.", "cn": "耀眼的；令人目眩的", "u": "U6", "memo": "dazzle(晃眼)+ing", "ctx": "The dazzling beauty"}, {"w": "spectacle", "pos": "n.", "cn": "壮观景象；奇观", "u": "U6", "memo": "spect(看)+acle→值得看的东西=奇观", "ctx": "this spectacle inspired"}, {"w": "searing", "pos": "adj.", "cn": "灼热的；酷热的", "u": "U6", "memo": "sear(烧焦)+ing→烧焦般的", "ctx": "searing temperatures"}, {"w": "sulfuric", "pos": "adj.", "cn": "硫磺的；硫酸的", "u": "U6", "memo": "sulfur(硫)+ic→concentrated sulfuric acid 浓硫酸", "ctx": "concentrated sulfuric acid"}, {"w": "cascade", "pos": "n./v.", "cn": "瀑布；连锁反应/一连串", "u": "U6", "memo": "联想瀑布一级级往下砸=连锁效应", "ctx": "a cascade of feedbacks"}, {"w": "trip", "pos": "v.", "cn": "触发；引起（连锁反应）", "u": "U6", "memo": "熟词生义！绊倒→触发第一张多米诺", "ctx": "tripped the first domino"}, {"w": "evaporate", "pos": "v.", "cn": "蒸发；消失", "u": "U6", "memo": "e(出)+vapor(蒸汽)+ate→变成蒸汽跑出去", "ctx": "evaporated enough water vapor"}, {"w": "exceed", "pos": "v.", "cn": "超过；超越", "u": "U6", "memo": "ex(出)+ceed(走)→走出去=超过", "ctx": "exceeded the ability"}, {"w": "regulate", "pos": "v.", "cn": "调节；控制；监管", "u": "U6", "memo": "reg(规则)+ulate→按规则控制", "ctx": "regulate the temperature"}, {"w": "furnace", "pos": "n.", "cn": "熔炉；极热的地方", "u": "U6", "memo": "发音联想“沸闹死”→热到像熔炉", "ctx": "a planetary furnace"}, {"w": "crust", "pos": "n.", "cn": "地壳；硬壳", "u": "U6", "memo": "面包硬皮→地球外皮=地壳", "ctx": "in the planet's crust"}, {"w": "runaway", "pos": "adj.", "cn": "失控的；急剧加剧的", "u": "U6", "memo": "run(跑)+away(逃)→跑没影了=失控", "ctx": "runaway greenhouse"}, {"w": "momentum", "pos": "n.", "cn": "势头；动量；冲力", "u": "U6", "memo": "moment+um→持续推进的冲力", "ctx": "moved on its own momentum"}, {"w": "reflective", "pos": "adj.", "cn": "反光的；反射的；深思的", "u": "U6", "memo": "reflect(反射)+ive", "ctx": "cloud tops are so reflective"}, {"w": "full-fledged", "pos": "adj.", "cn": "完全成熟的；全面的", "u": "U6", "memo": "fledge=长满羽毛→羽翼丰满=完全形成", "ctx": "a full-fledged runaway greenhouse"}, {"w": "catastrophic", "pos": "adj.", "cn": "灾难性的", "u": "U6", "memo": "catastrophe(灾难)+ic", "ctx": "catastrophic impacts"}, {"w": "composition", "pos": "n.", "cn": "成分；构成", "u": "U6", "memo": "com(一起)+pos(放)+ition→放一起的东西", "ctx": "composition of the atmosphere"}, {"w": "portent", "pos": "n.", "cn": "预兆；凶兆", "u": "U6", "memo": "por(前)+tent(伸)→提前伸出来的信号=预兆", "ctx": "a terrifying portent"}, {"w": "vicious", "pos": "adj.", "cn": "恶性的；凶残的", "u": "U6", "memo": "vicious cycle=恶性循环", "ctx": "a vicious cycle"}, {"w": "equivalent", "pos": "adj./n.", "cn": "等价的；相当的", "u": "U6", "memo": "equi(相等)+val(价值)+ent", "ctx": "an equivalent level of CO2"}, {"w": "dimension", "pos": "n.", "cn": "维度；规模；严重程度(常复数)", "u": "U7", "memo": "di+mens(测量)+ion→测出的范围/程度", "ctx": "Its dimensions can be captured"}, {"w": "statistical", "pos": "adj.", "cn": "统计的；统计学的", "u": "U7", "memo": "statistics(统计学)变adj.", "ctx": "a single statistical forecast"}, {"w": "proposition", "pos": "n.", "cn": "观点；命题；主张", "u": "U7", "memo": "pro(前)+pos(放)→摆在前面的主张", "ctx": "complicate this simple proposition"}, {"w": "dysfunctional", "pos": "adj.", "cn": "功能失调的；不正常的", "u": "U7", "memo": "dys(坏/失常)+functional(功能的)", "ctx": "a truly dysfunctional family"}, {"w": "proverbial", "pos": "adj.", "cn": "众所周知的；谚语式的", "u": "U7", "memo": "proverb(谚语)+ial→像谚语一样人人皆知", "ctx": "the proverbial family from hell"}, {"w": "wholly", "pos": "adv.", "cn": "完全地；全部地", "u": "U7", "memo": "whole去e加ly（极易拼成wholely！）", "ctx": "wholly devoted to"}, {"w": "invalidate", "pos": "v.", "cn": "使无效；推翻；证实错误", "u": "U7", "memo": "in(不)+valid(有效)+ate", "ctx": "do not invalidate the rule"}, {"w": "breathtaking", "pos": "adj.", "cn": "惊人的；令人震撼的", "u": "U7", "memo": "breath(呼吸)+taking(夺走)→吓得屏住呼吸", "ctx": "breathtaking proportions"}, {"w": "proportion", "pos": "n.", "cn": "比例；规模；严重程度(复数)", "u": "U7", "memo": "reach ... proportions=达到……程度", "ctx": "reached breathtaking proportions"}, {"w": "account for", "pos": "phr.", "cn": "解释；占（比例）", "u": "U7", "memo": "cannot be accounted for=无法被解释", "ctx": "cannot be accounted for"}, {"w": "outlive", "pos": "v.", "cn": "比……活得长；不再适用", "u": "U7", "memo": "out(超过)+live→活过有效期=过时", "ctx": "outlived his usefulness"}, {"w": "notoriously", "pos": "adv.", "cn": "臭名昭著地；出了名地", "u": "U7", "memo": "notorious(声名狼藉的)+ly", "ctx": "notoriously prone to trouble"}, {"w": "prone", "pos": "adj.", "cn": "易于……的；有……倾向的", "u": "U7", "memo": "固定搭配 be prone to（坏事居多）", "ctx": "prone to trouble"}, {"w": "heterosexual", "pos": "adj.", "cn": "异性的；异性恋的", "u": "U7", "memo": "hetero(异)+sexual", "ctx": "heterosexual trust"}, {"w": "intimacy", "pos": "n.", "cn": "亲密；亲近", "u": "U7", "memo": "intimate(亲密的)名词", "ctx": "trust, intimacy, and difference"}, {"w": "egalitarian", "pos": "adj.", "cn": "平等主义的", "u": "U7", "memo": "egal=equal(平等)→主张绝对平等的", "ctx": "egalitarian feminists"}, {"w": "communion", "pos": "n.", "cn": "情感融合；归属感；交流", "u": "U7", "memo": "commune(共同)+ion→和他人连在一起", "ctx": "desire for communion"}, {"w": "entail", "pos": "v.", "cn": "意味着；需要；伴随", "u": "U7", "memo": "en+tail(尾巴)→后面拖着尾巴=必然包含", "ctx": "which entails independence"}, {"w": "denuded", "pos": "adj.", "cn": "被剥夺的；空虚残缺的", "u": "U7", "memo": "de(去掉)+nude(裸)→剥光了=残缺不全", "ctx": "a denuded and impaired humanity"}, {"w": "impaired", "pos": "adj.", "cn": "受损的；削弱的", "u": "U7", "memo": "im+pair(坏/弱)+ed", "ctx": "impaired humanity"}, {"w": "deteriorating", "pos": "adj.", "cn": "恶化的；退化的", "u": "U7", "memo": "de(向下)+terior(更糟)+ate→越来越糟", "ctx": "deteriorating achievement"}, {"w": "superfluous", "pos": "adj.", "cn": "多余的；不必要的", "u": "U7", "memo": "super(超)+flu(流)+ous→满得流出来=多余", "ctx": "superfluous and unnecessary"}, {"w": "quadruple", "pos": "v.", "cn": "变成四倍；翻两番", "u": "U7", "memo": "quad(四)+ruple→乘四", "ctx": "have quadrupled since 1976"}, {"w": "soar", "pos": "v.", "cn": "猛增；飙升；高飞", "u": "U7", "memo": "谐音“嗖儿”→嗖一下飞上天", "ctx": "have soared among adolescents"}, {"w": "offset", "pos": "v.", "cn": "抵消；弥补", "u": "U7", "memo": "off(偏)+set(放)→放一边抵消掉", "ctx": "offset each other's deficiencies"}, {"w": "deficiency", "pos": "n.", "cn": "缺陷；不足（复数-ies）", "u": "U7", "memo": "de(缺少)+fic(做)+iency", "ctx": "each other's deficiencies"}, {"w": "complementary", "pos": "adj.", "cn": "互补的（注意不是complimentary赞美的）", "u": "U7", "memo": "complete(完整)→补全=互补（有e！）", "ctx": "highly complementary"}, {"w": "determinant", "pos": "n.", "cn": "决定因素", "u": "U7", "memo": "determine(决定)+ant", "ctx": "one of the determinants"}, {"w": "proficiency", "pos": "n.", "cn": "精通；熟练", "u": "U7", "memo": "pro(向前)+fic(做)+iency", "ctx": "proficiency in mathematics"}, {"w": "paternal", "pos": "adj.", "cn": "父亲的；父系的", "u": "U7", "memo": "pater(父)+nal（对比 maternal 母亲的）", "ctx": "paternal nurturing"}, {"w": "nurturing", "pos": "n./adj.", "cn": "养育；滋养；关怀的", "u": "U7", "memo": "nurture(养育)动名词/形容词", "ctx": "paternal nurturing"}, {"w": "durable", "pos": "adj.", "cn": "持久的；耐用的", "u": "U8", "memo": "dur(持续)+able→能一直持续下去", "ctx": "remain the most durable"}, {"w": "usher", "pos": "v.", "cn": "开启；引领（常搭 in）", "u": "U8", "memo": "原义引座员→usher in 引领进入新时代", "ctx": "usher in a world of work"}, {"w": "anchored", "pos": "v./adj.", "cn": "扎根于；以……为核心", "u": "U8", "memo": "anchor=锚→抛锚固定在某处", "ctx": "anchored around human ability"}, {"w": "compel", "pos": "v.", "cn": "迫使；促使", "u": "U8", "memo": "com+pel(推)→强力推着你去做", "ctx": "compels us to think differently"}, {"w": "premium", "pos": "n.", "cn": "高度重视；溢价；保费", "u": "U8", "memo": "place a heavy premium on=高度看重", "ctx": "the heavy premium we have placed"}, {"w": "millennium", "pos": "n.", "cn": "一千年；千禧年（复数-s/-a）", "u": "U8", "memo": "milli(千)+enn(年)+ium", "ctx": "adapt for millenniums"}, {"w": "prioritize", "pos": "v.", "cn": "优先考虑；按重要性排序", "u": "U8", "memo": "prior(在先)+itize", "ctx": "prioritized in our education"}, {"w": "plummet", "pos": "v.", "cn": "暴跌；骤降", "u": "U8", "memo": "谐音“扑拉埋”→像铅锤一样垂直往下掉", "ctx": "humanities majors plummeted"}, {"w": "lucrative", "pos": "adj.", "cn": "利润丰厚的；高薪的", "u": "U8", "memo": "lucr(金钱/利益)+ative", "ctx": "a lucrative job boom"}, {"w": "flock", "pos": "v.", "cn": "涌向；聚集（flock to）", "u": "U8", "memo": "n.羊群→像羊群一样涌向", "ctx": "flocked to coding boot camps"}, {"w": "replicate", "pos": "v.", "cn": "复制；仿制", "u": "U8", "memo": "re(再)+plic(折叠)+ate→再折出一份", "ctx": "can be replicated by AI"}, {"w": "concede", "pos": "v.", "cn": "承认（常指勉强）；退让", "u": "U8", "memo": "con+cede(走/让)→退一步承认", "ctx": "conceding a diminished view"}, {"w": "diminished", "pos": "adj.", "cn": "贬低的；削弱的；缩小的", "u": "U8", "memo": "di+mini(小)+shed→变小了", "ctx": "a diminished view"}, {"w": "amplify", "pos": "v.", "cn": "放大；增强", "u": "U8", "memo": "amp(大/安培)+lify→扩音器amplifier", "ctx": "technology can amplify"}, {"w": "prompting", "pos": "n./v.", "cn": "（对AI）写提示词；促使", "u": "U8", "memo": "AI时代新热词 prompt=提示词", "ctx": "such as prompting"}, {"w": "executive", "pos": "n.", "cn": "高管；执行官", "u": "U8", "memo": "execute(执行)+ive", "ctx": "70 percent of executives"}, {"w": "rigor", "pos": "n.", "cn": "严谨；严格（英式rigour）", "u": "U8", "memo": "rigid(坚硬的)同源→严格严谨", "ctx": "the same level of rigor"}, {"w": "calibration", "pos": "n.", "cn": "校准；调整；重新平衡", "u": "U8", "memo": "calibrate(校准)的名词", "ctx": "That calibration will need"}, {"w": "conviction", "pos": "n.", "cn": "坚定信念；信服；定罪", "u": "U8", "memo": "con+vict(征服)+ion→内心完全被说服", "ctx": "with as much conviction"}, {"w": "equity", "pos": "n.", "cn": "公平；公正；股权", "u": "U8", "memo": "equ(平等)+ity", "ctx": "increase equity in our economy"}, {"w": "anticipate", "pos": "v.", "cn": "预料；预见；期待", "u": "U8", "memo": "anti(前)+cip(抓)+ate→提前抓到趋势", "ctx": "Almost anticipating this moment"}, {"w": "persistent", "pos": "adj.", "cn": "持续的；顽固的；坚持不懈的", "u": "U8", "memo": "per(始终)+sist(站)+ent", "ctx": "the persistent gender gap"}, {"w": "photovoltaic", "pos": "adj.", "cn": "光伏的（简称PV）", "u": "LTC", "memo": "photo(光)+volt(伏特)+aic", "ctx": "LTC U1: photovoltaic power station"}, {"w": "simultaneously", "pos": "adv.", "cn": "同时地", "u": "LTC", "memo": "simul(相同)+tane+ous+ly", "ctx": "LTC U1: simultaneously encouraging"}, {"w": "autonomous", "pos": "adj.", "cn": "自治的；自主的", "u": "LTC", "memo": "auto(自)+nom(法则)+ous", "ctx": "LTC U1: Ningxia Hui autonomous region"}, {"w": "arable", "pos": "adj.", "cn": "可耕种的", "u": "LTC", "memo": "ar(犁地)+able→可耕地 arable land", "ctx": "LTC U1: becoming arable land"}, {"w": "vaporisation", "pos": "n.", "cn": "蒸发（原文英式 -isation）", "u": "LTC", "memo": "vapor(蒸汽)+isation（注意s！）", "ctx": "LTC U1: reducing the vaporisation"}, {"w": "desertification", "pos": "n.", "cn": "荒漠化；沙漠化", "u": "LTC", "memo": "desert(沙漠)+ification", "ctx": "LTC U1: curbing desertification"}, {"w": "utilisation", "pos": "n.", "cn": "利用；使用（原文英式 -isation）", "u": "LTC", "memo": "utilize→英式s，utilisation efficiency", "ctx": "LTC U1/U8: utilisation efficiency"}, {"w": "transmitted", "pos": "v.", "cn": "输送；传播（双写t！）", "u": "LTC", "memo": "trans(跨)+mit(送)→过去分词双写t", "ctx": "LTC U1: transmitted to other parts"}, {"w": "renowned", "pos": "adj.", "cn": "著名的；享有盛誉的", "u": "LTC", "memo": "re+nown(名字)+ed→名字一再被提起", "ctx": "LTC U2: a renowned Chinese scientist"}, {"w": "revolutionised", "pos": "v.", "cn": "彻底革新（原文英式 -ised）", "u": "LTC", "memo": "revolution+ised（注意s！）", "ctx": "LTC U2: revolutionised malaria treatment"}, {"w": "malaria", "pos": "n.", "cn": "疟疾", "u": "LTC", "memo": "mal(坏)+aria(空气)→瘴气引发的病", "ctx": "LTC U2: severe malaria epidemic"}, {"w": "pharmaceutical", "pos": "adj.", "cn": "制药的；药物的", "u": "LTC", "memo": "pharmacy(药店)→形容词", "ctx": "LTC U2: pharmaceutical sciences"}, {"w": "insatiable", "pos": "adj.", "cn": "永不满足的；贪得无厌的", "u": "LTC", "memo": "in(不)+sat(饱)+iable→永远喂不饱", "ctx": "LTC U2: insatiable curiosity"}, {"w": "epidemic", "pos": "n.", "cn": "流行病；疫情", "u": "LTC", "memo": "epi(在…之间)+dem(民众)+ic", "ctx": "LTC U2: malaria epidemic"}, {"w": "pivotal", "pos": "adj.", "cn": "关键的；核心的", "u": "LTC", "memo": "pivot=枢轴→转轴一样关键", "ctx": "LTC U2: a pivotal figure"}, {"w": "endeavor", "pos": "n./v.", "cn": "努力；尝试；事业", "u": "LTC", "memo": "常考正式词，=great effort", "ctx": "LTC U2: in this endeavor"}, {"w": "skepticism", "pos": "n.", "cn": "怀疑态度", "u": "LTC", "memo": "skeptic(怀疑论者)+ism", "ctx": "LTC U2: despite skepticism"}, {"w": "arduous", "pos": "adj.", "cn": "艰巨的；费力的", "u": "LTC", "memo": "谐音“啊堵死”→难到堵死=艰巨", "ctx": "LTC U2: the arduous process"}, {"w": "artemisinin", "pos": "n.", "cn": "青蒿素", "u": "LTC", "memo": "Artemisia(蒿)+inin(素)", "ctx": "LTC U2: named artemisinin"}, {"w": "meticulous", "pos": "adj.", "cn": "一丝不苟的；极其细致的", "u": "LTC", "memo": "谐音“每一处都抠丝”→超细致", "ctx": "LTC U2: meticulous experimentation"}, {"w": "perseverance", "pos": "n.", "cn": "毅力；坚持不懈", "u": "LTC", "memo": "per(始终)+severe(严酷)+ance", "ctx": "LTC U2: her perseverance paid off"}, {"w": "efficacy", "pos": "n.", "cn": "功效；疗效", "u": "LTC", "memo": "effect同源→药物的效力", "ctx": "LTC U2: exceptional efficacy"}, {"w": "parasite", "pos": "n.", "cn": "寄生虫", "u": "LTC", "memo": "para(旁边)+site(食物)→蹭饭的", "ctx": "LTC U2: malaria parasites"}, {"w": "prestigious", "pos": "adj.", "cn": "有威望的；享有盛誉的", "u": "LTC", "memo": "prestige(声望)+ious", "ctx": "LTC U2: prestigious award"}, {"w": "upbringing", "pos": "n.", "cn": "教养；成长经历", "u": "LTC", "memo": "bring up(抚养)→合成名词", "ctx": "LTC U4: different upbringings"}, {"w": "nostalgia", "pos": "n.", "cn": "怀旧；乡愁", "u": "LTC", "memo": "nost(回家)+alg(痛)+ia→想家想到痛", "ctx": "LTC U4: sense of nostalgia"}, {"w": "lineage", "pos": "n.", "cn": "血统；家世", "u": "LTC", "memo": "line(血脉线)+age", "ctx": "LTC U4: beauty-conscious lineage"}, {"w": "resonate", "pos": "v.", "cn": "引起共鸣；回响", "u": "LTC", "memo": "re(回)+son(声音)+ate", "ctx": "LTC U4: resonates with their desire"}, {"w": "embodiment", "pos": "n.", "cn": "化身；具体体现", "u": "LTC", "memo": "em+body(身体)+ment→装进实体里", "ctx": "LTC U6: cultural embodiment"}, {"w": "aesthetically", "pos": "adv.", "cn": "美学上地；审美地", "u": "LTC", "memo": "aesthetic(审美的)+ally（注意ae！）", "ctx": "LTC U6: aesthetically pleasing"}, {"w": "convener", "pos": "n.", "cn": "召集人；组织者", "u": "LTC", "memo": "con(一起)+vene(来)+er", "ctx": "LTC U6: general convener"}, {"w": "connotation", "pos": "n.", "cn": "内涵；隐含意义", "u": "LTC", "memo": "con+not(标记)+ation", "ctx": "LTC U6: cultural connotations"}, {"w": "obstacles", "pos": "n.", "cn": "障碍；阻碍", "u": "LTC", "memo": "ob(逆)+st(站)+acle→挡在前面", "ctx": "LTC U6: obstacles to be tackled"}, {"w": "amendment", "pos": "n.", "cn": "修订；修正案", "u": "LTC", "memo": "a+mend(修补)+ment", "ctx": "LTC U8: amendment of the list"}, {"w": "predator", "pos": "n.", "cn": "捕食者；掠食性动物", "u": "LTC", "memo": "pred(掠夺)+ator", "ctx": "LTC U8: big and small predators"}, {"w": "vermin", "pos": "n.", "cn": "害兽；害虫（单复同形）", "u": "LTC", "memo": "过去被当作害兽的狼、豹猫等", "ctx": "LTC U8: traditionally viewed as vermin"}];
+let filterUnit = 'ALL';
+let mode = 'quiz'; // 'quiz' | 'listen' | 'spell'
+let doneSet = new Set(JSON.parse(localStorage.getItem('sjtu_vocab_done') || '[]'));
+let wrongSet = new Set(JSON.parse(localStorage.getItem('sjtu_vocab_wrong') || '[]'));
+let queue = [];
+let cur = null;
+let answered = false;
+
+function saveState() {
+  localStorage.setItem('sjtu_vocab_done', JSON.stringify([...doneSet]));
+  localStorage.setItem('sjtu_vocab_wrong', JSON.stringify([...wrongSet]));
+  updateStats();
+}
+
+function updateStats() {
+  document.getElementById('doneNum').textContent = doneSet.size;
+  document.getElementById('totalNum').textContent = WORDS.length;
+  document.getElementById('wrongNum').textContent = wrongSet.size;
+  document.getElementById('progFill').style.width = `${(doneSet.size / WORDS.length) * 100}%`;
+}
+
+function speak(text, rate = 0.88) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  const vs = window.speechSynthesis.getVoices();
+  const en = vs.find(v => /en-US|en-GB/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang));
+  if (en) u.voice = en;
+  u.lang = 'en-US'; u.rate = rate;
+  window.speechSynthesis.speak(u);
+}
+
+function buildQueue() {
+  let pool = WORDS.filter(item => {
+    if (filterUnit === 'WRONG') return wrongSet.has(item.w);
+    if (filterUnit !== 'ALL' && item.u !== filterUnit) return false;
+    return !doneSet.has(item.w);
+  });
+  // shuffle
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  queue = pool;
+  nextCard();
+}
+
+function setFilter(u, btn) {
+  filterUnit = u;
+  document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  buildQueue();
+}
+
+function setMode(m, btn) {
+  mode = m;
+  document.querySelectorAll('.mode-tabs button').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (cur) renderCard();
+  else buildQueue();
+}
+
+function resetProgress() {
+  if (!confirm('确定要清空所有“已斩”和“错词”记录重新刷吗？')) return;
+  doneSet.clear(); wrongSet.clear(); saveState(); buildQueue();
+}
+
+function nextCard() {
+  answered = false;
+  if (!queue.length) {
+    cur = null;
+    document.getElementById('stage').innerHTML = `
+      <div class="empty-box">
+        <h2 style="color:var(--ok);margin:0 0 8px;">🎉 当前分组全部刷完！</h2>
+        <p>${filterUnit === 'WRONG' ? '错词本已经清空啦！' : '你可以切换其他单元，或点击“重置进度”再巩固一轮。'}</p>
+        <button class="btn btn-primary" style="max-width:200px;" onclick="setFilter('ALL', document.querySelector('.pill-btn'))">刷全部剩余难词</button>
+      </div>`;
+    return;
+  }
+  cur = queue.shift();
+  renderCard();
+  if (mode === 'listen' || mode === 'quiz') speak(cur.w);
+}
+
+function makeOptions(target) {
+  const distractors = WORDS.filter(x => x.w !== target.w);
+  const picked = [];
+  while (picked.length < 3) {
+    const r = distractors[Math.floor(Math.random() * distractors.length)];
+    if (!picked.some(p => p.w === r.w)) picked.push(r);
+  }
+  const all = [target, ...picked];
+  for (let i = all.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [all[i], all[j]] = [all[j], all[i]];
+  }
+  return all;
+}
+
+function renderCard() {
+  const st = document.getElementById('stage');
+  const tagText = `${cur.u === 'LTC' ? 'Part II 听力高频' : cur.u + ' 阅读核心'} · 剩余 ${queue.length + 1} 词`;
+  if (mode === 'quiz' || mode === 'listen') {
+    const opts = makeOptions(cur);
+    const hideWord = (mode === 'listen');
+    st.innerHTML = `
+      <div class="word-head">
+        <div class="unit-tag">${tagText}</div>
+        <div class="word-big" id="wBig">${hideWord ? '🎧 点击下方播放听音' : cur.w}</div>
+        <div class="word-pos" id="wPos">${hideWord ? '（选对后自动显示英文拼写）' : cur.pos}</div>
+        <button class="speak-btn" onclick="speak('${cur.w.replace(/'/g,"\\'")}')">🔊 再听一遍发音</button>
+      </div>
+      <div class="options" id="optsBox">
+        ${opts.map((o, i) => `<button class="opt-btn" onclick="chooseOpt(${i}, ${o.w === cur.w}, this)"><strong>${'ABCD'[i]}.</strong> ${o.cn}</button>`).join('')}
+      </div>
+      <div class="memo-card" id="memoBox">
+        <div><strong>记忆拆解：</strong>${cur.memo}</div>
+        <div class="ctx">语境：${cur.ctx}</div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ok" onclick="chopWord()">⚡ 斩掉（已熟记）</button>
+        <button class="btn btn-outline" onclick="nextCard()">下一词 →</button>
+      </div>`;
+  } else {
+    st.innerHTML = `
+      <div class="word-head">
+        <div class="unit-tag">${tagText}</div>
+        <div class="word-big" style="font-size:1.35rem;color:var(--primary);">${cur.cn}</div>
+        <div class="word-pos">${cur.pos} · 首字母提示：<strong>${cur.w[0]}</strong>（共 ${cur.w.replace(/\s+/g,'').length} 字母）</div>
+        <button class="speak-btn" onclick="speak('${cur.w.replace(/'/g,"\\'")}')">🔊 听发音默写</button>
+      </div>
+      <div class="spell-box">
+        <input type="text" class="spell-input" id="spellInp" placeholder="在此输入英文拼写" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" onkeydown="if(event.key==='Enter') checkSpell()" />
+        <button class="btn btn-primary" onclick="checkSpell()">✅ 检查拼写</button>
+      </div>
+      <div id="spellMsg" style="text-align:center;margin-top:8px;font-weight:700;"></div>
+      <div class="memo-card" id="memoBox">
+        <div><strong>正确答案：</strong><span style="font-size:1.1rem;font-weight:800;color:var(--navy);">${cur.w}</span></div>
+        <div style="margin-top:4px;"><strong>记忆拆解：</strong>${cur.memo}</div>
+        <div class="ctx">语境：${cur.ctx}</div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ok" onclick="chopWord()">⚡ 斩掉（已熟记）</button>
+        <button class="btn btn-outline" onclick="showSpellAns()">👁 看答案</button>
+        <button class="btn btn-outline" onclick="nextCard()">下一词 →</button>
+      </div>`;
+    setTimeout(() => { const el = document.getElementById('spellInp'); if (el) el.focus(); }, 60);
+    speak(cur.w);
+  }
+}
+
+function chooseOpt(idx, isRight, btn) {
+  if (answered) return;
+  answered = true;
+  document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+  document.getElementById('wBig').textContent = cur.w;
+  document.getElementById('wPos').textContent = `${cur.pos} · ${cur.cn}`;
+  if (isRight) {
+    btn.classList.add('correct');
+    wrongSet.delete(cur.w);
+  } else {
+    btn.classList.add('wrong');
+    wrongSet.add(cur.w);
+    // Requeue wrong word to appear again soon!
+    queue.splice(Math.min(2, queue.length), 0, cur);
+    document.querySelectorAll('.opt-btn').forEach(b => {
+      if (b.textContent.includes(cur.cn)) b.classList.add('correct');
+    });
+  }
+  saveState();
+  document.getElementById('memoBox').classList.add('show');
+}
+
+function checkSpell() {
+  const inp = document.getElementById('spellInp');
+  const val = (inp.value || '').trim().toLowerCase();
+  const ans = cur.w.toLowerCase();
+  const msg = document.getElementById('spellMsg');
+  if (val === ans) {
+    msg.style.color = 'var(--ok)';
+    msg.textContent = '✅ 拼写完全正确！点击“斩掉”或“下一词”继续';
+    inp.style.borderColor = 'var(--ok)';
+    inp.style.background = 'var(--ok-bg)';
+    wrongSet.delete(cur.w);
+  } else {
+    msg.style.color = 'var(--err)';
+    msg.textContent = `❌ 不对哦（你拼的是 "${val || '空'}"），已加入错词本，待会再测一次！`;
+    inp.style.borderColor = 'var(--err)';
+    inp.style.background = 'var(--err-bg)';
+    wrongSet.add(cur.w);
+    queue.splice(Math.min(2, queue.length), 0, cur);
+  }
+  saveState();
+  document.getElementById('memoBox').classList.add('show');
+}
+
+function showSpellAns() {
+  wrongSet.add(cur.w);
+  saveState();
+  document.getElementById('memoBox').classList.add('show');
+}
+
+function chopWord() {
+  doneSet.add(cur.w);
+  wrongSet.delete(cur.w);
+  saveState();
+  nextCard();
+}
+
+updateStats();
+buildQueue();
+</script>
+</body>
+</html>
