@@ -521,7 +521,10 @@ function stopSpeech() {
 }
 function pickEnglishVoice() {
   const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
-  return voices.find(v => /en-US|en-GB/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang)) || null;
+  return voices.find(v => v.localService && /en-US|en-GB/i.test(v.lang))
+      || voices.find(v => v.localService && /^en/i.test(v.lang))
+      || voices.find(v => /en-US|en-GB/i.test(v.lang))
+      || voices.find(v => /^en/i.test(v.lang)) || null;
 }
 if ('speechSynthesis' in window) {
   window.speechSynthesis.onvoiceschanged = () => {};
@@ -1166,8 +1169,8 @@ function speakOneQuizChunk(chunk) {
     const v = pickEnglishVoice(); if (v) u.voice = v;
     u.lang = 'en-US'; u.rate = 0.95;
     u.onend = finish; u.onerror = finish;
-    const wd = setTimeout(finish, Math.max(8000, Math.ceil((chunk.length / 10) * 1000) + 5000));
-    try { window.speechSynthesis.resume(); window.speechSynthesis.speak(u); } catch (e) { finish(); }
+    const wd = setTimeout(() => { try { window.speechSynthesis.cancel(); } catch (e) {} finish(); }, Math.max(6000, Math.ceil((chunk.length / 11) * 1000) + 3500));
+    try { window.speechSynthesis.speak(u); } catch (e) { finish(); }
   });
 }
 async function speakPromise(text) {

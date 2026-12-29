@@ -835,18 +835,23 @@ function speakOneChunk(chunk) {
     const u = new SpeechSynthesisUtterance(chunk);
     window._activeUtters.push(u); // prevent Chrome GC killing utterance mid-speech!
     const vs = window.speechSynthesis.getVoices();
-    const en = vs.find(v => /en-US|en-GB/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang));
+    // Prefer local/offline English voices (Chrome cloud "Google US English" often cuts off silently after ~15s)
+    const en = vs.find(v => v.localService && /en-US|en-GB/i.test(v.lang))
+            || vs.find(v => v.localService && /^en/i.test(v.lang))
+            || vs.find(v => /en-US|en-GB/i.test(v.lang))
+            || vs.find(v => /^en/i.test(v.lang));
     if (en) u.voice = en;
-    u.lang = 'en-US';
+    u.lang = en ? en.lang : 'en-US';
     u.rate = Number(document.getElementById('speechRate').value || 0.95);
     u.onend = finish;
     u.onerror = finish;
-    // Safety watchdog in case Chrome silently drops onend
     const rate = Math.max(0.5, u.rate);
-    const estMs = Math.max(8000, Math.ceil((chunk.length / (11 * rate)) * 1000) + 5000);
-    const watchdog = setTimeout(finish, estMs);
+    const estMs = Math.max(6000, Math.ceil((chunk.length / (12 * rate)) * 1000) + 3500);
+    const watchdog = setTimeout(() => {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      finish();
+    }, estMs);
     try {
-      window.speechSynthesis.resume();
       window.speechSynthesis.speak(u);
     } catch (e) {
       finish();
@@ -890,18 +895,35 @@ async function playTedObj(p) {
     if (audioAbort || skipFlag) return;
     const c = p.chunks[i], next = p.chunks[i + 1];
     if (c.type === 'text' && next && next.type === 'blankGroup') {
-      // Split c.text so earlier sentences play safely in short chunks,
-      // while the final sentence + blankGroup stay glued in ONE utterance (NO pause before blank!)
-      const rawTxt = c.text.trim();
-      const lastSentBreak = Math.max(rawTxt.lastIndexOf('. '), rawTxt.lastIndexOf('? '), rawTxt.lastIndexOf('! '));
-      if (lastSentBreak > 0 && rawTxt.length > 140) {
-        const earlier = rawTxt.slice(0, lastSentBreak + 1).trim();
-        const tail = rawTxt.slice(lastSentBreak + 2).trim();
-        await speakUtter(earlier);
+      // Split c.text into <=135 char chunks; keep ONLY the final short clause glued to blankGroup (ZERO pause before blank, NEVER exceeds Chrome limit!)
+      const blankStr = next.words.join(' ');
+      const preChunks = splitIntoShortChunks(c.text.trim(), 135);
+      if (preChunks.length > 0) {
+        const lastPre = preChunks.pop();
+        for (const ch of preChunks) {
+          if (audioAbort || skipFlag) return;
+          await speakOneChunk(ch);
+        }
         if (audioAbort || skipFlag) return;
-        await speakOneChunk(tail + ' ' + next.words.join(' '));
+        if ((lastPre + ' ' + blankStr).length <= 165) {
+          await speakOneChunk(lastPre + ' ' + blankStr);
+        } else {
+          // Break at last comma so blank phrase stays attached to a short lead-in
+          const comma = Math.max(lastPre.lastIndexOf(', '), lastPre.lastIndexOf('; '), lastPre.lastIndexOf('— '));
+          if (comma > 10) {
+            await speakOneChunk(lastPre.slice(0, comma + 1).trim());
+            if (audioAbort || skipFlag) return;
+            await speakOneChunk(lastPre.slice(comma + 2).trim() + ' ' + blankStr);
+          } else {
+            const ws = lastPre.split(/\s+/);
+            const splitAt = Math.max(1, ws.length - 5);
+            await speakOneChunk(ws.slice(0, splitAt).join(' '));
+            if (audioAbort || skipFlag) return;
+            await speakOneChunk(ws.slice(splitAt).join(' ') + ' ' + blankStr);
+          }
+        }
       } else {
-        await speakOneChunk(rawTxt + ' ' + next.words.join(' '));
+        await speakOneChunk(blankStr);
       }
       if (audioAbort || skipFlag) return;
       const inp = document.getElementById(`p1-${p.pIdx}-${next.id}-0`);
