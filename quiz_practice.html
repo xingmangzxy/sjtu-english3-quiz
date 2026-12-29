@@ -1135,49 +1135,34 @@ function stopTedPlayback() {
 }
 
 window._quizUtters = [];
-function splitQuizChunks(text, maxLen = 170) {
-  const clean = (text || '').replace(/\s+/g, ' ').trim();
-  if (!clean) return [];
-  if (clean.length <= maxLen) return [clean];
-  const sents = clean.split(/(?<=[.!?])\s+/).filter(Boolean);
-  const out = [];
-  for (const sent of sents) {
-    if (sent.length <= maxLen) out.push(sent);
-    else {
-      const parts = sent.split(/(?<=[,;:\u2014])\s+/).filter(Boolean);
-      let buf = '';
-      for (const p of parts) {
-        if ((buf + ' ' + p).trim().length <= maxLen) buf = (buf + ' ' + p).trim();
-        else { if (buf) out.push(buf); buf = p; }
-      }
-      if (buf) out.push(buf);
-    }
-  }
-  return out.length ? out : [clean];
-}
-function speakOneQuizChunk(chunk) {
+let _quizKA = null;
+function clearQuizKA() { if (_quizKA) { clearInterval(_quizKA); _quizKA = null; } }
+
+function speakPromise(text) {
   return new Promise(resolve => {
-    if (tedAbort || !('speechSynthesis' in window) || !chunk.trim()) return resolve();
+    const clean = (text || '').replace(/\s+/g, ' ').trim();
+    if (tedAbort || !('speechSynthesis' in window) || !clean) return resolve();
     let done = false;
     const finish = () => {
-      if (done) return; done = true; clearTimeout(wd);
+      if (done) return; done = true; clearTimeout(wd); clearQuizKA();
       const i = window._quizUtters.indexOf(u); if (i !== -1) window._quizUtters.splice(i, 1);
       resolve();
     };
-    const u = new SpeechSynthesisUtterance(chunk);
+    const u = new SpeechSynthesisUtterance(clean);
     window._quizUtters.push(u);
     const v = pickEnglishVoice(); if (v) u.voice = v;
-    u.lang = 'en-US'; u.rate = 0.95;
+    u.lang = v ? v.lang : 'en-US'; u.rate = 0.95;
     u.onend = finish; u.onerror = finish;
-    const wd = setTimeout(() => { try { window.speechSynthesis.cancel(); } catch (e) {} finish(); }, Math.max(6000, Math.ceil((chunk.length / 11) * 1000) + 3500));
+    clearQuizKA();
+    _quizKA = setInterval(() => {
+      if (done || tedAbort) return clearQuizKA();
+      if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+        try { window.speechSynthesis.pause(); window.speechSynthesis.resume(); } catch (e) {}
+      }
+    }, 9000);
+    const wd = setTimeout(() => { try { window.speechSynthesis.cancel(); } catch (e) {} finish(); }, Math.max(12000, Math.ceil((clean.length / 10) * 1000) + 8000));
     try { window.speechSynthesis.speak(u); } catch (e) { finish(); }
   });
-}
-async function speakPromise(text) {
-  for (const ch of splitQuizChunks(text, 175)) {
-    if (tedAbort) return;
-    await speakOneQuizChunk(ch);
-  }
 }
 
 function pauseCountdown(sec) {
@@ -1209,15 +1194,7 @@ async function playTedWithPauses() {
     const c = t.chunks[i];
     const next = t.chunks[i + 1];
     if (c.type === 'text' && next && next.type === 'blankGroup') {
-      const rawTxt = c.text.trim();
-      const lastBreak = Math.max(rawTxt.lastIndexOf('. '), rawTxt.lastIndexOf('? '), rawTxt.lastIndexOf('! '));
-      if (lastBreak > 0 && rawTxt.length > 140) {
-        await speakPromise(rawTxt.slice(0, lastBreak + 1).trim());
-        if (tedAbort) return;
-        await speakOneQuizChunk(rawTxt.slice(lastBreak + 2).trim() + ' ' + next.words.join(' '));
-      } else {
-        await speakOneQuizChunk(rawTxt + ' ' + next.words.join(' '));
-      }
+      await speakPromise(c.text.trim() + ' ' + next.words.join(' '));
       if (tedAbort) return;
       document.getElementById('tedStatus').textContent = `⏸ 第 ${next.id} 组空格（${next.words.length} 词），请利用 15 秒停顿补全拼写！`;
       const firstInp = document.getElementById(`ted-${next.id}-0`);
