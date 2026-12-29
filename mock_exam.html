@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SJTU 综合英语III · 全真 60 分钟套卷模拟（100分）</title>
+<style>
+  :root {
+    --primary: #9b1b30;
+    --primary-dark: #7a1425;
+    --primary-soft: #fdf2f4;
+    --navy: #1e293b;
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --err: #b91c1c;
+    --err-bg: #fee2e2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  /* Sticky Exam Bar */
+  .exam-bar {
+    position: sticky; top: 0; z-index: 60;
+    background: linear-gradient(135deg, var(--primary) 0%, #6d1020 100%);
+    color: #fff; padding: 10px 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  }
+  .exam-bar-inner {
+    max-width: 1080px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .brand h1 { margin: 0; font-size: 1.02rem; font-weight: 700; }
+  .home-link {
+    color: #fff; text-decoration: none; font-size: 0.78rem;
+    background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 999px;
+  }
+  .bar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums; font-weight: 800; font-size: 1.08rem;
+    background: rgba(0,0,0,0.24); padding: 5px 12px; border-radius: 999px;
+    letter-spacing: 0.5px;
+  }
+  .timer-pill.danger { background: #dc2626; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.65; } }
+  .btn {
+    border: none; border-radius: 8px; padding: 7px 14px; font-size: 0.88rem;
+    font-weight: 700; cursor: pointer; transition: all 0.14s;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-white { background: #fff; color: var(--primary); }
+  .btn-white:hover { background: #fdf2f4; }
+  .btn-outline { background: #fff; color: var(--navy); border: 1px solid #cbd5e1; }
+  .btn-outline:hover { background: #f8fafc; }
+  .btn-danger { background: #dc2626; color: #fff; }
+  .jump-bar {
+    background: #fff; border-bottom: 1px solid var(--border); padding: 8px 14px;
+    position: sticky; top: 54px; z-index: 50; display: none;
+  }
+  .jump-inner {
+    max-width: 1080px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 0.83rem;
+  }
+  .jump-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .jump-links a {
+    text-decoration: none; color: var(--navy); background: #f1f5f9;
+    padding: 4px 10px; border-radius: 999px; font-weight: 600;
+  }
+  .jump-links a:hover { background: var(--primary-soft); color: var(--primary); }
+  .audio-status-strip {
+    background: #fffbeb; border-bottom: 1px solid #fde68a; color: #92400e;
+    padding: 8px 14px; font-size: 0.86rem; display: none;
+  }
+  .audio-status-inner {
+    max-width: 1080px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  main { max-width: 1080px; margin: 18px auto 70px; padding: 0 14px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 1px 4px rgba(15,23,42,0.04);
+  }
+  .card h2 { margin: 0 0 8px; font-size: 1.18rem; color: var(--primary); }
+  .card h3 { margin: 16px 0 8px; font-size: 1rem; color: var(--navy); }
+  .login-card { max-width: 680px; margin: 24px auto; }
+  table.spec {
+    width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 0.88rem;
+  }
+  table.spec th, table.spec td {
+    border: 1px solid var(--border); padding: 8px 10px; text-align: left;
+  }
+  table.spec th { background: #f8fafc; color: var(--navy); }
+  .login-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;
+    background: #f8fafc; padding: 14px; border-radius: 10px; border: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .field label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .field input, .field select {
+    width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px;
+    font-size: 0.94rem; background: #fff;
+  }
+  .section-header {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px;
+    border-bottom: 2px solid var(--primary); padding-bottom: 6px; margin-bottom: 14px;
+  }
+  .section-header h2 { margin: 0; }
+  .section-note { font-size: 0.84rem; color: var(--muted); }
+  .item-card {
+    border: 1px solid var(--border); border-radius: 10px; padding: 15px 16px;
+    margin-bottom: 14px; background: #fcfcfd;
+  }
+  .item-title {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+    font-weight: 700; font-size: 0.96rem; color: var(--navy); margin-bottom: 10px;
+  }
+  .pill {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 0.76rem; font-weight: 700; background: #e2e8f0; color: var(--navy);
+  }
+  .pill-ok { background: var(--ok-bg); color: var(--ok); }
+  .pill-warn { background: var(--warn-bg); color: var(--warn); }
+  .pill-err { background: var(--err-bg); color: var(--err); }
+  .passage { font-size: 1rem; line-height: 2.3; }
+  .blank-wrap {
+    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px;
+    margin: 2px 3px; vertical-align: baseline; max-width: 100%;
+  }
+  .blank-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--navy); color: #fff; font-size: 0.7rem; font-weight: 700;
+    min-width: 20px; height: 20px; padding: 0 4px; border-radius: 999px;
+  }
+  .blank-input {
+    width: 128px; padding: 3px 7px; font-size: 0.94rem;
+    border: 1.5px solid #94a3b8; border-radius: 6px; text-align: center; background: #fff;
+  }
+  .blank-input.sm-letter { width: 48px; text-transform: uppercase; font-weight: 700; }
+  .blank-input.ted-word { width: 92px; }
+  .blank-input.ok { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); font-weight: 700; }
+  .blank-input.err { border-color: var(--err); background: var(--err-bg); color: var(--err); font-weight: 700; }
+  .blank-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(155,27,48,0.12); }
+  .ans-tag { font-size: 0.78rem; color: var(--err); font-weight: 700; margin-left: 2px; }
+  .word-bank {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 6px; background: #f1f5f9; border: 1px solid #cbd5e1;
+    border-radius: 8px; padding: 10px; margin-bottom: 12px;
+  }
+  .wb-item { font-size: 0.88rem; padding: 3px 7px; background: #fff; border: 1px solid #e2e8f0; border-radius: 5px; }
+  .wb-item b { color: var(--primary); margin-right: 3px; }
+  .wb-item.used { opacity: 0.45; text-decoration: line-through; }
+  .report-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 12px 0;
+  }
+  .stat-box {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px; text-align: center;
+  }
+  .stat-box .big { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+  .stat-box .lbl { font-size: 0.8rem; color: var(--muted); }
+  .muted { color: var(--muted); font-size: 0.85rem; }
+  @media (max-width: 640px) {
+    .exam-bar { padding: 8px 10px; }
+    .brand h1 { font-size: 0.94rem; }
+    .jump-bar { top: 82px; }
+    .card { padding: 14px 12px; }
+    .blank-input, .field input, .field select { font-size: 16px !important; }
+    .blank-input { width: 112px; }
+    .blank-input.sm-letter { width: 50px; }
+    .blank-input.ted-word { width: 84px; }
+    .word-bank { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .btn { min-height: 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="exam-bar">
+  <div class="exam-bar-inner">
+    <div class="brand">
+      <h1>📝 SJTU 综合英语III · 全真 60 分钟套卷模拟</h1>
+      <a href="index.html" class="home-link">← 工具箱首页</a>
+    </div>
+    <div class="bar-right">
+      <div class="timer-pill" id="timerDisplay">60:00</div>
+      <button class="btn btn-white" id="submitBtn" style="display:none;" onclick="confirmSubmit()">交卷并判分</button>
+    </div>
+  </div>
+</div>
+
+<div class="jump-bar" id="jumpBar">
+  <div class="jump-inner">
+    <div class="jump-links">
+      <a href="#sec-part1">Part I TED听写 (30分)</a>
+      <a href="#sec-part2">Part II Listening to China (20分)</a>
+      <a href="#sec-part3">Part III 选词填空 (50分)</a>
+    </div>
+    <div class="muted" id="progressText">已填：0 / 140 题空</div>
+  </div>
+</div>
+
+<div class="audio-status-strip" id="audioStrip">
+  <div class="audio-status-inner">
+    <div id="audioStatusText">🔊 听力准备中…</div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <strong id="pauseBadge" style="display:none;background:#9b1b30;color:#fff;padding:2px 10px;border-radius:999px;">⏸ 15s</strong>
+      <label class="muted" style="font-size:0.78rem;">语速</label>
+      <select id="speechRate" style="padding:2px 6px;font-size:0.8rem;border-radius:6px;border:1px solid #cbd5e1;">
+        <option value="0.88">0.88x</option>
+        <option value="0.95" selected>0.95x</option>
+        <option value="1.05">1.05x</option>
+      </select>
+      <button class="btn btn-outline" style="padding:3px 9px;font-size:0.78rem;min-height:auto;" onclick="skipCurrentAudio()" title="仅用于测试/故障时跳过当前音频">⏭ 跳过本篇音频</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- START / LOGIN SCREEN -->
+  <section class="card login-card" id="startScreen">
+    <h2>🎯 下载全真模拟套卷（严格按实考规则出题）</h2>
+    <p class="muted" style="margin-top:0;">点击下方按钮后，系统将现场随机抽取一套<strong>满分 100 分、限时 60 分钟</strong>的完整试卷，并立即开始按考场顺序播放听力（<strong>全程不可暂停</strong>；到点自动交卷）。</p>
+    <table class="spec">
+      <thead>
+        <tr><th>部分</th><th>来源与篇数</th><th>题量与分值</th><th>播音 / 作答规则</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Part I<br>复合听写</strong></td>
+          <td>TED Talk U1/2/3/4/6/8<br>随机 <strong>3 篇</strong>（各 2–4 段）</td>
+          <td>每篇 <strong>20 词</strong>（5 组 × 3–5 词）<br>共 60 词 × 0.5 分 = <strong>30 分</strong></td>
+          <td><strong>填空前无缝连读</strong><br>仅在每组空后停顿 <strong>15 秒</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Part II<br>听力填空</strong></td>
+          <td>Listening to China<br>随机 <strong>2 篇</strong>（各 2–3 段）</td>
+          <td>每篇 <strong>20 空</strong>（去重难词 + 连空）<br>共 40 空 × 0.5 分 = <strong>20 分</strong></td>
+          <td><strong>单遍连播，绝不停顿</strong><br>数字个位英文/两位以上阿拉伯数字</td>
+        </tr>
+        <tr>
+          <td><strong>Part III<br>选词填空</strong></td>
+          <td>读写教程 <strong>U4/6/7/8 Text A</strong><br>全部 <strong>4 篇</strong>（各 2–4 段）</td>
+          <td>每篇 <strong>10 题</strong>（双空 1+0.25 分）<br>共 40 题 / 80 空 = <strong>50 分</strong></td>
+          <td>左框填大写字母（A–L 或 A–O）<br>右框填变形词或原形</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="login-grid">
+      <div class="field">
+        <label>学号（模拟，可任意填）</label>
+        <input type="text" id="stuId" value="5260000000" />
+      </div>
+      <div class="field">
+        <label>下载密码（实考为 888888）</label>
+        <input type="text" id="stuPwd" value="888888" />
+      </div>
+      <div class="field">
+        <label>Part III 词库规格</label>
+        <select id="bankMode">
+          <option value="15" selected>全 15 词（A–O · 高难实考）</option>
+          <option value="random">每篇随机 12 词（A–L）或 15 词（A–O）</option>
+          <option value="12">全 12 词（A–L）</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+      <button class="btn btn-primary" style="flex:1;min-height:46px;font-size:1rem;" onclick="startMockExam(true)">🚀 下载试卷并立即开考（60分钟 + 自动放听力）</button>
+      <button class="btn btn-outline" style="min-height:46px;" onclick="startMockExam(false)">📄 仅出题计时（手动放听力）</button>
+    </div>
+    <p class="muted" style="margin:10px 0 0;font-size:0.8rem;">提示：请提前准备好纸笔（记 Part I 速记首字母和 Part II 漏拼长词）。电脑端建议使用 Chrome / Edge / Safari 以正常播放英文语音。</p>
+  </section>
+
+  <!-- REPORT SCREEN (shown after submit) -->
+  <section class="card" id="reportCard" style="display:none;"></section>
+
+  <!-- EXAM PAPER -->
+  <div id="examPaper" style="display:none;">
+    <section class="card" id="sec-part1">
+      <div class="section-header">
+        <h2>Part I · Listening Compound Dictation（复合听写 · 30 分）</h2>
+        <span class="section-note">3 篇 TED × 20 词 × 0.5 分 = 30 分 · 无缝连读 · 空后停顿 15 秒</span>
+      </div>
+      <div id="part1Container"></div>
+    </section>
+
+    <section class="card" id="sec-part2">
+      <div class="section-header">
+        <h2>Part II · Listening Blank Filling（听力填空 · 20 分）</h2>
+        <span class="section-note">2 篇 Listening to China × 20 空 × 0.5 分 = 20 分 · 单遍无停顿 · 含两空相连</span>
+      </div>
+      <div id="part2Container"></div>
+    </section>
+
+    <section class="card" id="sec-part3">
+      <div class="section-header">
+        <h2>Part III · Reading Banked Cloze（选词填空 · 50 分）</h2>
+        <span class="section-note">4 篇课文（U4/6/7/8）× 10 题 × 1.25 分（左框字母 1 分 + 右框词形 0.25 分）= 50 分</span>
+      </div>
+      <div id="part3Container"></div>
+    </section>
+
+    <div class="card" style="text-align:center;">
+      <button class="btn btn-primary" style="padding:12px 32px;font-size:1rem;" id="bottomSubmitBtn" onclick="confirmSubmit()">✅ 确认交卷并计算总分（/ 100 分）</button>
+    </div>
+  </div>
+</main>
+
+<script>
+const EXAM_DATA = {"ltc": {"U1": {"title": "Unit 1 · 宁夏光伏治沙与枸杞种植", "fullText": "YINCHUAN — On a vast expanse of desertified land, rows of photovoltaic (PV) power panels shine in sunlight, with goji berries planted under the panels. The Baofeng farming-light integrated photovoltaic power station is developing a model that makes use of the desert area, measuring some 10,667 hectares, and the abundant sunshine, while simultaneously encouraging the growth of viable crops. The dual system of agriculture and green energy is promoted in Northwest China’s Ningxia Hui autonomous region, transforming the environment and life of locals. As a result, large areas of desert are slowly turning green and becoming arable land, benefitting local farmers who get jobs from PV power stations while continuing their farming activities. ‘Our station generates 1.7 billion kWh of clean electricity yearly. It saves 557,000 tonnes of coal and reduces carbon dioxide emissions by nearly 1.7 million tonnes,’ said Wen Zhixue, vice president of the Ningxia Baofeng New Energy Technological Co Ltd, which runs the station. The PV panels are capable of blocking sunlight and reducing the vaporisation of the land, thus contributing to the ecological restoration. The vegetation coverage rate in the area has risen from less than 30 per cent to 85 per cent, according to Wen. The project needs a large number of workers to take care of goji berry shrubs, pick fruits and clean PV panels. Goji berries, also known as wolfberries, are a specialty in Ningxia and famous for their nutritional value. ‘Each year, our PV project provides temporary jobs to about 100,000 farmers and helps each household earn 40,000 yuan. Some farmers get stable jobs after mastering technical skills,’ said Wen. Over the past decade, while accelerating the restoration of natural vegetation and curbing desertification, Ningxia has continuously improved the comprehensive utilisation efficiency of various resources such as land and solar energy, and realised the coordinated development of photovoltaic power generation and ecological restoration. The PV panels at the southern edge of the Tengger Desert in the western part of Ningxia cover a vast area of 4,000 hectares. Without discharging waste, these PV panels continuously convert solar energy into electric power. The annual output of 1.7 billion kWh of green electricity not only lights up the surrounding area but is also transmitted to other parts of the country. The Huaneng No 1 PV Central Station, established in 2011, also helps with ecological restoration and protection. ‘At the initial stage of construction, the environment was rather bad and pushed up the overall cost of construction. After the PV station was built up, the desert was gradually covered in vegetation,’ said Liu Mingchun, head of the Huaneng No 1 PV central station. The mega PV power station will be able to produce 3.7 billion kWh of electricity for East China annually and reduce carbon dioxide emissions by 3.1 million tonnes per year when it is put into full operation next year."}, "U2": {"title": "Unit 2 · 屠呦呦与青蒿素", "fullText": "Tu Youyou, a renowned Chinese scientist, is widely recognized for her fearlessness in taking risks and her groundbreaking contributions to the field of medicine. Her unwavering determination, innovative thinking, and willingness to challenge established norms have not only revolutionised malaria treatment but also inspired generations of scientists worldwide. Born on December 30, 1930, in Ningbo, Zhejiang Province, Tu Youyou developed a passion for science at an early age. She pursued higher education at Peking University, where she studied pharmaceutical sciences. Her insatiable curiosity and thirst for knowledge laid the foundation for her remarkable journey as a fearless researcher. In the 1960s, China faced a severe malaria epidemic, and its government launched Project 523, a top-secret initiative aimed at finding a cure. Tu Youyou became a pivotal figure in this endeavor, leading a team of researchers on a mission that would change the course of medical history. Tu Youyou’s approach went beyond conventional methods; she turned to ancient Chinese texts and traditional medicine practices for inspiration. Guided by these texts, she explored the potential of Artemisia annua, a herb used in traditional Chinese medicine for treating fever. Recognising the significance of this unconventional strategy, Tu Youyou risked pursuing her research despite skepticism from Western medical communities. The arduous process of extracting the active compound, later named artemisinin, proved challenging. Tu Youyou’s fearless mindset drove her forward, enduring setbacks and dedicating herself to meticulous experimentation. Finally, her perseverance paid off when artemisinin demonstrated exceptional efficacy against malaria parasites. Artemisinin’s discovery revolutionised malaria treatment worldwide. Its high effectiveness and rapid action made it a crucial component in combination therapies for combating drug-resistant strains. Tu Youyou’s breakthrough provided a lifeline to millions affected by the devastating disease, particularly in developing countries where malaria is endemic. In 2015, Tu Youyou’s remarkable achievements were recognized globally as she received the Nobel Prize in Physiology or Medicine. This prestigious award not only celebrated her scientific excellence but also her fearlessness in challenging prevailing paradigms. Tu Youyou’s legacy serves as an inspiration to aspiring scientists, emphasising the importance of innovative thinking, perseverance, and taking bold risks to achieve significant breakthroughs. While Tu Youyou’s most notable contribution lies in antimalarial research, her fearless spirit propelled her to explore other medical areas. She continued her work on traditional Chinese medicine, investigating its potential in treating various diseases. Additionally, she contributed to research on the treatment of other parasitic infections and explored strategies for improving drug safety and efficacy. Tu Youyou’s fearlessness in taking risks, coupled with her unwavering dedication to scientific exploration, has left an indelible mark on medical research. Her discovery of artemisinin as an effective antimalarial treatment shattered long standing beliefs and saved countless lives. Tu Youyou’s legacy continues to inspire and reminds us of the transformative power of fearless innovation, pushing the boundaries of scientific knowledge, and making significant strides towards solving global health challenges."}, "U3": {"title": "Unit 3 · 阿者科与奉献青春的中国青年", "fullText": "Hey there. I’m Ryan. I live in China and work in the media industry. Here, I’ve gotten to visit some beautiful places and meet remarkable people from all walks of life. It was during these travels that I encountered two Chinese youths. They aren’t chasing wealth or recognition. Instead, they’re dedicating their lives. The first was a man fresh out of school living in high up in the mountains in one of the Hani minority people towns of Azheke. This guy, Yang Bing, he came willingly to live in this village, a village with very minimal resources. But the biggest thing for me is he didn’t even speak the language. These people didn’t even speak standard Mandarin. They spoke their own dialect that they had passed down for hundreds of years, thousands of years. He had to learn a whole new language. There was no dictionary, no cheat sheets. It’s an entirely oral language. And yet he persevered. He’s brought tourism to this town to allow the Hani people to make money and prosper. He’s helped them figure out ways to take their handicrafts, and their very difficultly harvested rice to the market, all the while keeping this town as authentic and as true as it could be. I had to dig deeper. And I asked him, Why? Why do you do this? What? What is your driving motivation? You could have gone anywhere. You could have taken your skills and your knowledge and gone anywhere else. He said that he felt that it was his duty to come here and do this. He was required to, though no one was making it. He truly believed that the best use of his talent was here in this remote village where no one would really know about it. No one would find out about it. But that didn’t matter to him. And from there, I took a short hop to the hot, dry valley region of Yunnan, in an area called Honghe, where I met Dr. Zhao. He was working on desertification research, and he had found a plant. He was attempting to cultivate and grow this tree in this area to help stop the encroaching desert and turn it back into a green lush environment. And this research was not just for this area, but for other regions of China that have a similar climate. And speaking of the climate, Honghe, this dry, hot valley region was unbearably hot. This place is one of the worst climates for filming I’ve ever been to. And yet Dr. Zhao works here, day after day. He worked every day tirelessly on this project. And just like our friend Yang Bing, no one was pushing him to do this. This was his choice. He truly, truly believes that this is what he should be doing. And at the time I interviewed him, he had a three-year-old child. They lived so far away, and his work was so important that he only got to go home and see his family once every month and a half, every two months. It’s not that he didn’t want to. You could tell he was very sad. But this calling, this work that he is dedicating himself to, he felt that this was more important."}, "U4": {"title": "Unit 4 · 中国年轻一代与家庭沟通", "fullText": "China’s younger generations, Millennials and Gen-Zers, grew up in a rapidly developing and economically open country. They had access to the latest global trends and information through the Internet and global travel. However, their grandparents experienced different upbringings and their parents experienced China’s massive changes during their middle-age years. Moreover, many of these young generations grew up as single children and received a lot of attention and pressure from their elders. Because of these factors, China now owns one of the world’s most significant societal and generational gaps. Family has always been a critical pillar of Chinese society, dating back to the values of Confucianism. However, today’s younger generation in China finds it difficult to express themselves to their older counterparts with different viewpoints. They crave freedom and autonomy and pursue the careers they desire, purchase the products they want, travel where they please, and digitally connect with their interests. Unfortunately, family and societal pressures can make communicating with their parents challenging. Fortunately, recent trends in Chinese social media networks show an intense desire among children and parents to share more and reconnect. While news and shopping are ways that family members can connect digitally, three other social media trends are fostering family bonding in China: Sharing Fashion Family Street Shoots The first exciting trend in Chinese social media is the emergence of family picture shares on social media platforms. The younger generation in China has begun buying trendy clothes with their parents as a creative way to show off their family’s style online. While it might seem silly, it helps children bond with their parents over something they can both agree on — great fashion. Valorising Family Beauty Another online trend receiving a lot of buzz is sharing old family pictures online to memorialise the beauty of previous generations. Younger generations are interested in showing their resemblance to their parents or more senior family members by posting pictures of them at the same age in similar poses / styles. It’s an excellent way to pay tribute to their parents’ beauty and how they’re grateful for the ‘good genes’. Moreover, young people in China also share old-school, anti-aging beauty routines from their moms. Mothers play an essential role in the beauty education of their children and are presented as ageless beauty icons by their kids. Additionally, fashionable mothers offer a certain ‘status’ to young people who want to brag about their beauty-conscious lineage. Pushing forward the family exchanges and communication On International Mother’s Day, a Chinese youth culture magazine, in partnership with a lifestyle shop, challenged its audience on social media to share their family chat. Participants were asked to take screenshots of their chat records with their mom and share them on social media. The five participants with the best content were chosen to win gift sets for this special day. The contest had over 532,000 views. To better engage with their audience, Millennials and Gen-Zers are starting to switch their digital content from personal and work lives to their family lives, as it resonates with their new desire to be closer to their family."}, "U6": {"title": "Unit 6 · 「汉字之美」全球青年设计大赛", "fullText": "The curtain fell for ‘The Beauty of Chinese Characters’ Global Youth Design Contest 2018 as the award ceremony was held at the 77 Theatre in Beijing on Friday. Launched at the UNESCO headquarters in 2015, the global design contest opened its second edition in March this year at the Chinese Consulate General in San Francisco, California with a new topic word of ‘Jia’ (‘home’, 家 ). Under the theme of ‘Harmony in the Family is the Basis for Success in Any Undertaking’, contestants created their works based on an appendix of thirty Chinese characters sharing the common component of ‘Mian’ (‘roof’, 宀 ) including the topic character ‘Jia’. Seventeen significant awards were unveiled at the closing ceremony including one gold award, five silvers and ten bronzes awards, as well as one grand prize going to young designer Song Song for his design ‘The beauty of Chinese Characters: Basic necessities of life’, which showcases four items − a hanger, a pair of tureens, a bed lamp and a bag. Song shared the story behind his creation with CGTN, noting that he tried to ‘integrate the cultural notion of “home” into the creation.’ Instead of merely pursuing a beautiful look, he hoped it would be the cultural embodiment that is both aesthetically pleasing and highly functional. According to the general convener of ‘The Beauty of Chinese Characters’, the award-winning original designs embrace high aesthetic values and great potential for daily use, through which the designers presented their unique artistic concepts and deep understanding of the selected Chinese characters and the cultural connotations behind them. She also talked about the highlights of this year’s campaign in the interview with CGTN, emphasizing that more foreign designers participated in the competition and brought some ‘brilliant ideas’ with their own interpretation of Chinese characters and Chinese culture. In addition, the increasing number of designs in technology and the internet were another surprise, which proved ‘a perfect blend of cutting-edge techniques and traditional Chinese culture’. The gold award winning design ‘Philosophical Sound Fan Desk Lamp’ is a perfect example. The designer Song Haiyong introduced his creative work – a voice-activated desk lamp that brings the haunting sound of the wind chimes when the breeze blows – and the core creative concept that he believed the design must be ‘interactive and user-friendly’. Undoubtedly, for foreign designers, there are other obstacles to be tackled in the course of design. Aaron Gutierrez, a silver award winner for his design of a rice cooker named ‘Yan’ (‘banquet’, 宴 ) admitted that it was not easy to ‘incorporate the shape of language into the design’. ‘Like my interpretation and Chinese interpretation of the symbols, balancing the two would be the biggest challenge’, said Gutierrez, the promising sophomore major in Design and Digital Media in Laguna College of Art and Design (LCAD). He added that the experience opened up his understanding of the language, the culture and the overall picture of the world."}, "U8": {"title": "Unit 8 · 《野生动物保护法》名录修订", "fullText": "In China, the amendment of the list of protected wildlife species in the Wildlife Protection Law has been announced recently. This announcement marks the first major amendment of the list since 1989 when the Wildlife Protection Law was put in place. It is a positive step for all animals, and the impact will be felt far and wide; Below are just a few of the improvements we applaud. First, excellent progress in the definition and perception of wildlife has been made. The new list represents major progress as it views the animals as part of a healthy ecological system, instead of just their utilisation value for and influence on human society. Many big and small predators such as wolves, leopard cats, and jackals, which were traditionally viewed as ‘vermin’ as they came into conflict with human herders, have now been included in the list. Second, the amendments have strengthened protections on key species. The list adds 517 species of wild animals, of which 43 species are now classified under Class I and 474 species under Class II protection. A total of 980 species and eight categories of wild animals are now included on the amended list. Third, more birds of prey species were added to higher level of protection. Eight species of raptors were upgraded from Class II to Class I protections, including the Saker falcon, gyrfalcon, and eagle owls. Fourth, many marine mammals and cetaceans that were not previously protected have finally earned legal status on this list. Under Class I protection now are large whales such as grey whales, blue whales, northern Pacific right whales, humpback whales, Sei whales, Bryde’s whales, fin whales and even Minke whales. Finally, all sea turtles have been upgraded to Class I protection, and many other freshwater tortoises that are now under Class II protection. There is no doubt that the amendment of the list is a long-deserved and important step forward. Last year, IFAW’s Wildlife Crime Prevention team put in two weeks of focused time, going through the draft of Wildlife Protection Law online for public opinion and worked on the clauses term by term. We are glad to see progress and good changes made, covering from the principles of list to the key species we have been advocating for. Yet the implementation of the list demands greater effort from regulatory bodies, the policy makers and the enforcers, more public participation by and from the civil society and the mobilised public. It’s important to note that 61 species on the list – such as sika dear and raccoon dog – are marked with the terms ‘wild population only’. In order to prevent illegally sourced wild animals from being laundered by commercial breeding facilities, stronger enforcement and an upgraded mechanism to track the source of animals and regulate the operation of commercial breeding facilities are urgently needed."}}, "fullReading": {"U4": {"title": "Unit 4 Grades and Money", "paras": ["I'm a college professor, teaching philosophy at a small private liberal arts college in the Midwest. What strikes me today is that my students talk about their grades all the time. They argue and gossip about them, complain to me and my colleagues about them, and orient their whole college lives around them. I say this not to sound self-righteous or holier than they do but rather to explain the difficulty I feel in really understanding grades, in grasping what exactly they are and what they're for.", "No, I don't understand grades that well. But when I read last winter that the President was proposing to grant tax deductions for tuition to all college students who maintain B averages, something about it felt wrong to me, and I started to wonder why.", "Everybody in the world of higher education, and most people outside, too, pays lip service to the idea that the point of education is, well, to get educated. It's the learning that's the goal, we say, not the grade; we want our students to learn about history and philosophy and literature and science and art and mathematics because doing so will make them better people. The point is to develop talents, attitudes, and habits of mind that are good in themselves and that will improve their lives (and the lives of their fellow citizens); we say that education itself is such a good. If this is true, then grades must play a secondary role; they can serve a motivating function but ought never to be mistaken for the goal of the process as such.", "This is what we say, but it is not the way we act, and it is certainly not the way most of our students see the situation. For them the goal of going to class, writing papers, taking exams, and so on, is simply the grade itself. When I ask a student why a higher grade in a course is so important, I'm often told it's because it will increase the grade point average (GPA); when I ask why the GPA is important, I'm told that it's necessary for getting into a good postgraduate school, which is in turn important for getting a good job, which is important for making lots of money. Everything is important for something else, in this litany; nothing is important for itself. Except, of course, money.", "It's money that's the crux of it. In my college, like most others, grades are money. They're the currency around which everything revolves.", "What grades ought to be is a report, nothing more; how did the students do, how much did they learn, and how much were their skills and critical self-consciousness and knowledge of the world expanded? But we don't use grades as a report; we use them, in myriad ways, as money. We talk about “docking” students' grades for turning in papers late or missing classes, like finance companies assessing a late fee; we offer “contracts”, whereby students are promised certain grades for doing a certain amount of work. My dean tells me that the syllabus I give to students at the beginning of the semester is, legally speaking, a contract, and has been interpreted by the courts as such—it must specify how I will calculate grades at the end of the term. Students expect that their grade will indicate the amount of time they have put into the course, as if they were hourly workers, and many faculty agree that it's important to consider “effort” when they “award” grades.", "The relationship between me and the students is really an exchange relationship: they provide me with work of a certain quality and I reward it—pay for it—by giving them a certain grade. This all seems so obvious to everyone that it's never even remarked upon, even though it is entirely different from, and even incompatible with, what we normally say about the relationship in the classroom—which is that it's one where I'm a teacher helping my students learn. Their learning isn't something they “give” me, not something I'm supposed to pay them for. Nothing real is exchanged in the classroom, and so the model of money is out of place there. But we're all so used to it everywhere else that we don't even notice. Yet applying it in the classroom produces perverse results.", "If grades are money, and if the product for which they pay is learning, then it's perfectly rational for students to try to minimize that learning while maximizing their “return” and looking for loopholes or strategies that will produce the best possible grade for the least possible effort. And they do: I'm constantly amazed by the mathematically sophisticated understanding students instantly develop of whatever new grading scheme I announce, and by their ability to find ambiguities and possible avenues for creative interpretation in it. Their incentive is thus not to learn, or to learn as little as possible while maintaining a good GPA—while I am placed in the position of having to figure out new ways to trick them into learning by designing ingenious new ways to grade.", "On the faculty side, the situation is more pleasant, if no less perverse. If grades are money, for us they are funny money, Monopoly money, because it costs us nothing to give them out—and no more, except in terms of our self-image, to give out an A than a C. Thus, we get to play out our own fantasies about money—we can be skinflints, stingily giving out one or two A's a year, or spendthrifts, spreading high grades everywhere, or, like that guy on the show about the millionaire, looking for needy cases (troubled students, applicants to tough graduate programs) upon whom to generously bestow our wealth. Since we all want to be loved, and since the students seem to care so much, the misers are few. The result, as any economist will tell you, is inflation; in many of the best colleges the average grade is about A-.", "If grades are money, then learning is a cost—a painful effort one undergoes only for the reward it produces. That the learning or the effort might itself be the reward—which is what we say about education—makes no sense or is sentimental rubbish. The effect of turning grades into money is to commodify learning, making it appear as something that is painful in itself and useful only for what it can buy. This is exactly the opposite of what education ought to be about.", "I point all this out to my students when I can, often giving a heartfelt speech on the first day of the course about what I think grades are and how they ought not to be taken so seriously. The students look at me as though I'm crazy.", "In the last few years, my college has begun to offer merit scholarships, which is to say financial aid to very good students without requiring them to prove financial need; this is one of the ways we have helped to build up an excellent honors program that has been a real boon to the institution. But one characteristic of these scholarships is that to keep them, students must maintain a certain GPA—generally a B average and sometimes even higher. Here the analogy between money and grades is not merely an analogy: a B can now literally be worth thousands of dollars.", "By tying grades to money, we give students incentives not to take risks. Very good and well-prepared first-year students often come to me to explain that they would rather take Calculus One than Calculus Two, even though they have already taken calculus in high school—or rather, because they have; that way they are guaranteed a good grade. These honors students are in some ways the worst in terms of their fixation on grades and their constant and creative search to find ways to manipulate the system; their skill at doing so, after all, has gotten them where they are today.", "When I heard that the President was offering tax deductions for B's, I imagined my own college's program turned into national policy, and I blanched. Did we really want to write the current grading system into tax law?", "As it turned out, that aspect of the proposal disappeared in the final tax bill. Everybody seemed a little dubious about the idea of turning college professors into agents of national tax policy. But the deeper questions were never asked: about why we so easily accept the equation between grades and money that the proposal implied, about what grades really are for, and about why we take them for granted. What was wrong with the President's well-meaning proposal was that it sent the wrong message. Few noticed because we are all so in thrall to instrumentalism and commodification—and because we no longer feel sure what education is for or why we value it. We let grades count as money—we let education count as money—because money, nowadays, is the only value we know."], "highlights": ["I'm", "Monopoly", "about", "agents", "aid", "amazed", "ambiguities", "analogy", "applicants", "applying", "are", "argue", "around", "aspect", "assessing", "attitudes", "avenues", "average", "averages", "award", "bestow", "bill", "blanched", "boon", "calculate", "characteristic", "citizens", "commodification", "commodify", "complain", "consider", "constant", "constantly", "contract", "contracts", "count", "crazy", "creative", "critical", "crux", "currency", "current", "deductions", "designing", "disappeared", "docking", "dubious", "economist", "educated", "effort", "entirely", "equation", "exchange", "exchanged", "expanded", "expect", "explain", "faculty", "fantasies", "fellow", "figure", "financial", "fixation", "for", "function", "funny", "generally", "generously", "get", "give", "goal", "gossip", "grade", "grant", "granted", "grasping", "guaranteed", "habits", "heartfelt", "holier", "honors", "hourly", "imagined", "implied", "improve", "incentive", "incentives", "incompatible", "increase", "indicate", "inflation", "ingenious", "instantly", "instrumentalism", "interpretation", "interpreted", "into", "legally", "liberal", "lip", "litany", "literally", "literature", "loopholes", "maintain", "maintaining", "makes", "manipulate", "mathematically", "mathematics", "maximizing", "meaning", "merely", "merit", "mind", "minimize", "misers", "mistaken", "model", "motivating", "myriad", "needy", "normally", "notice", "noticed", "obvious", "offer", "offering", "opposite", "orient", "out", "outside", "painful", "pays", "perfectly", "perverse", "philosophy", "place", "placed", "play", "point", "position", "postgraduate", "process", "produces", "program", "promised", "proposal", "proposing", "prove", "put", "quality", "rational", "remarked", "report", "requiring", "revolves", "reward", "risks", "rubbish", "scheme", "scholarships", "secondary", "self-consciousness", "self-image", "self-righteous", "semester", "sense", "sentimental", "seriously", "serve", "service", "skinflints", "sophisticated", "speaking", "specify", "spendthrifts", "spreading", "stingily", "strategies", "strikes", "supposed", "syllabus", "take", "taken", "talents", "the", "them", "thrall", "tough", "trick", "troubled", "tuition", "turn", "turned", "turning", "tying", "undergoes", "upon", "used", "value", "ways", "well", "well-prepared", "with", "wonder", "workers"]}, "U6": {"title": "Unit 6 The Venus Syndrome", "paras": ["It's been said that if you want to know what the mainstream scientific view on global warming will be a few years down the road, just listen to what James Hansen is saying today. One of the most well-respected climate scientists in the world, Hansen has a history of making assessments about global warming that were considered extreme at the time but that later were confirmed by the accumulating weight of evidence, to the point that most scientists accepted them.", "Dr. Hansen's most recent warnings are not for the faint of heart. New findings on how sensitive the earth's climate is to carbon dioxide have led him to conclude that the process of runaway climate feedbacks that happened on our sister planet Venus is not only possible on Earth but virtually guaranteed if humanity continues its project of transferring our planet's stored carbon to the atmosphere.", "Venus is the second planet from the sun and the planet that comes the closest distance to the earth. Shining brilliantly like a beacon in the evening and morning skies, Venus is the brightest object in our sky, after the sun and moon. The dazzling beauty of this spectacle inspired the ancient Romans to name it Venus, after their goddess of love.", "In many ways, Earth and Venus are twin sister planets. Roughly the same size, the two worlds have approximately the same overall composition. But the second planet from the sun is not a place you'd want to visit.", "Conditions on Venus strain our ability to understand how different an Earth-like world can be from our own planet. The average temperature on the surface is 900 degrees Fahrenheit, hot enough to melt lead. The atmospheric pressure is a bone-crushing 90 times the air pressure on our own planet's surface. You'd have to dive a half mile deep in Earth's ocean to experience the same pressure. Standing on the surface of Venus, a human would get simultaneously crushed and roasted.", "As if that wasn't enough to complete the picture of an alien world, on the planet of love, it rains concentrated sulfuric acid and snows metal. Because of the searing temperatures, the rain evaporates before hitting the ground, but on the highest mountaintops, it's “cool” enough that flurries of metal snow fall to the ground and accumulate.", "But Venus wasn't always the brutal place it is today. It's thought that Venus began its existence with a similar atmosphere to the earth and oceans. What happened to turn the planet of love into a planetary hell? The answer is that Venus has suffered a runaway greenhouse effect.", "Shortly after Venus formed, it was probably much like the earth, with oceans and a similar atmosphere. A natural property of stars is that they very gradually brighten as they age, so in the early days of the Solar System, the sun was dimmer than it is now. As the sun slowly brightened, at some point the increasing intensity of sunlight tripped the first domino of a cascade of heat-trapping feedbacks on Venus.", "The oceans were the first domino. Evaporated water is a powerful greenhouse gas. Once the increasing sunlight evaporated enough water vapor into the air, the steam atmosphere trapped so much heat that it exceeded the ability of any natural cycle to regulate the temperature. That was the point of no return for our sister planet.", "It was a classic feedback effect: higher temperatures evaporated water vapor into the air, which trapped more solar heat, raising the temperature further and evaporating more water vapor, in a vicious cycle. The accelerating temperature increase continued until the entire oceans boiled away.", "By now, with oceans' worth of water vapor in the atmosphere trapping heat, the pressure cooker-like conditions awakened a new feedback. The largest store of the element carbon on Venus until this time had been in the planet's crust, in the form of carbon-containing rocks, just as it is now on Earth. But the searing temperatures cooked the crustal rocks to the point that the minerals started to break down, releasing that carbon to the atmosphere in the form of carbon dioxide. Carbon dioxide, of course, is another greenhouse gas, so this raised the planet's temperature further still. This feedback cycle continued until most of the planet's stock of carbon had been baked out of its crust and transferred to its atmosphere, where it stays to this day, trapping solar heat and maintaining the planetary furnace.", "It's important to understand that the slowly increasing output of sunlight was the trigger that set in motion the runaway greenhouse on Venus, but once the process started, it awakened climate feedback effects, and the process then moved on its own momentum.", "The greater amount of sunlight shining on Venus is probably what started the runaway greenhouse, but it is not what maintains it. Once a runaway greenhouse effect has started on a planet, the greenhouse is able to maintain itself.", "The first thing most people think about Venus is that since it's closer to the sun than Earth, the extra sunlight it gets must be what's fueling the super-greenhouse conditions. That couldn't happen here, people figure, because Earth doesn't get as much sunlight as Venus does. Closer examination suggests we shouldn't breathe so easy.", "The surface of Venus is hotter than the surface of Mercury, despite the fact that Venus is twice as far from the sun, and the sunlight shining on it is only a quarter as intense as the sunlight shining on Mercury. That's because of the greenhouse effect. Venus is like a car sitting out in a parking lot on a sunny day with all the windows and doors closed: it very effectively traps the sunlight, maintaining a much higher temperature than it would if it weren't sealed up.", "What about compared to the earth? It's true that since Venus is closer to the sun, more powerful sunlight shines onto it than onto our own planet. But Venus is really, really bright. The upper cloud layers of Venus are nearly snow-white, and they reflect back into space most of the sunlight that shines on the planet. Earth, on the other hand, is much darker, and it absorbs most of the sunlight shining on it.", "Because those cloud tops are so reflective, even though Venus receives stronger sunlight, the amount of solar energy Venus absorbs is actually less than the amount of solar energy the earth absorbs.", "The greenhouse effect on Venus is so powerful at trapping heat that it's able to take that smaller input of absorbed sunlight and maintain a surface temperature hot enough to melt lead.", "This is a critical point that few people appreciate. The amount of solar energy that Earth absorbs is more than enough to fuel Venus-like temperatures if Earth had a Venus-like atmosphere. And Earth has enough carbon to create a Venus-like atmosphere.", "Could a full-fledged runaway greenhouse happen here on our own planet? Until recently, scientists thought we were safe from the Venus syndrome, because the earth has had much higher CO2 levels at times in its geological history without triggering a runaway greenhouse. However, there are three reasons why there may not be as much safety margin as we thought.", "First, the sun was cooler when CO2 levels were higher hundreds of millions of years ago, so an equivalent level of carbon dioxide would produce higher temperatures today.", "Second, new research indicates those ancient levels of carbon dioxide may not have been as high as we thought, so it might take less CO2 to produce a given temperature rise.", "And third, the speed at which you add greenhouse gases to the air is as important as the amount, because at a higher speed there's less opportunity for that carbon to get pulled from the air by carbon cycle mechanisms. We're now increasing greenhouse gases in Earth's atmosphere about ten times faster than the fastest natural increase that's ever occurred in Earth's geological record.", "We don't yet know how close we are to triggering the Venus syndrome, but it is clear that continuing on our present course means catastrophic impacts for our children and future generations. Messing with the composition of the earth's atmosphere is a very dangerous thing to do.", "We can choose a bright future for our children and their children and generations after. Depending on what we do now, for our grandkids the sight of Venus in the evening sky will either be a terrifying portent of our own planet's near future or a reminder of how we succeeded in preserving our planet for all future generations."], "highlights": ["Evaporated", "Messing", "Roughly", "Shining", "Shortly", "absorbed", "absorbs", "accelerating", "accepted", "accumulate", "accumulating", "alien", "ancient", "appreciate", "approximately", "assessments", "atmosphere", "atmospheric", "average", "awakened", "away", "baked", "beacon", "beauty", "boiled", "bone", "break", "breathe", "brightened", "brightest", "brilliantly", "brutal", "carbon", "cascade", "catastrophic", "classic", "climate", "closed", "closest", "comes", "compared", "complete", "composition", "concentrated", "conclude", "confirmed", "considered", "containing", "continued", "continues", "continuing", "cooked", "cooker", "course", "create", "critical", "crushed", "crushing", "crust", "crustal", "cycle", "dazzling", "dimmer", "distance", "dive", "domino", "down", "easy", "effect", "effectively", "element", "entire", "equivalent", "evaporated", "evaporates", "evaporating", "evidence", "exceeded", "existence", "extreme", "faint", "feedbacks", "figure", "flurries", "for", "formed", "fuel", "fueling", "full-fledged", "furnace", "geological", "get", "given", "global", "gradually", "greenhouse", "guaranteed", "heart", "heat", "hell", "hitting", "impacts", "increase", "increasing", "indicates", "input", "inspired", "intense", "intensity", "its", "layers", "lead", "levels", "like", "lot", "mainstream", "maintain", "maintaining", "maintains", "making", "margin", "mechanisms", "melt", "metal", "minerals", "momentum", "motion", "mountaintops", "moved", "natural", "occurred", "opportunity", "out", "output", "overall", "own", "parking", "planetary", "point", "portent", "powerful", "present", "preserving", "pressure", "process", "property", "pulled", "quarter", "raised", "raising", "receives", "reflect", "reflective", "regulate", "releasing", "reminder", "return", "road", "roasted", "runaway", "safe", "safety", "scientific", "sealed", "searing", "sensitive", "set", "shines", "simultaneously", "sitting", "slowly", "solar", "some", "spectacle", "stays", "steam", "stock", "store", "stored", "strain", "suffered", "suggests", "sulfuric", "temperature", "temperatures", "terrifying", "the", "tops", "transferred", "transferring", "trapped", "trapping", "traps", "trigger", "triggering", "tripped", "twin", "vapor", "vicious", "virtually", "warming", "weight", "well-respected", "worth"]}, "U7": {"title": "Unit 7 Fatherhood Matters", "paras": ["The decline of fatherhood is one of the most basic, unexpected, and extraordinary social trends of our time. Its dimensions can be captured in a single statistical forecast: By the turn of the century, nearly 50 percent of American children may be going to sleep each evening without being able to say good night to their dads. No one predicted this trend, few researchers or government agencies have monitored it, and it is not widely discussed, even today. But the decline of fatherhood is a major force behind many of the most disturbing problems that plague American society: deteriorating educational achievement, depression, substance abuse, and the growing number of women and children living in poverty. The current generation of children may be the first in our nation's history to be less well-off—psychologically, socially, economically, and morally—than their parents were at the same age.", "Even as this calamity unfolds, our cultural view of fatherhood itself is changing. Few people doubt the fundamental importance of mothers. But fathers? More and more, the question of whether fathers are really necessary is being raised. Fatherhood is said by many to be merely a social role that others—mothers, partners, stepfathers, uncles and aunts, and grandparents—can play. And in our public discussion of fathering, it's seldom acknowledged that fathers have a distinctive role to play. Already viewed as a burden and obstacle to self-fulfillment, fatherhood thus comes to seem superfluous and unnecessary as well.", "Yet, in my many years as a sociologist, I have found few other bodies of evidence that lean so much in one direction as this one: On the whole, two parents—a father and a mother—are better for a child than one parent. There are, to be sure, many factors that complicate this simple proposition. We all know of a two-parent family that is truly dysfunctional—the proverbial family from hell. A child can certainly be raised to a fulfilling adulthood by one loving parent who is wholly devoted to the child's well-being. But such exceptions do not invalidate the general rule.", "The collapse of children's well-being in the United States has reached breathtaking proportions. Reports of child neglect and abuse have quadrupled since 1976, when data were first collected. Eating disorders and depression have soared among adolescents over the last decades. Substance abuse among teenagers, although it has leveled off in recent years, continues at a very high rate. Scholastic Assessment Test scores have declined more than 70 points, and most of the decline cannot be accounted for by the increased academic diversity of students taking the test. Poverty has shifted from the elderly to the young. Of all the nation's poor today, 38 percent are children.", "One can think of many explanations for these unhappy developments: the growth of commercialism and consumerism, the influence of television and the mass media, the widespread availability of guns, and the decay of social order and neighborhood relationships. None of these causes should be dismissed. But the evidence is now strong that the absence of fathers from the lives of children is one of the most important causes. So, what do fathers do?", "Partly, of course, it is simply being a second adult in the home. Bringing up children is demanding, stressful, and often exhausting. Two adults can support and spell each other; they can also offset each other's deficiencies and build on each other's strengths.", "Beyond that, fathers—men—bring an array of unique and irreplaceable qualities that women do not ordinarily bring. Some of these are familiar, if sometimes overlooked or taken for granted. The father as protector, for example, has by no means outlived his usefulness. And he is important as a role model. Teenage boys without fathers are notoriously prone to trouble. The pathway to adulthood for daughters may be somewhat easier, but they still must learn from their fathers on how to relate to men—lessons they cannot receive from their mothers. They learn from their fathers about heterosexual trust, intimacy, and difference. They learn to appreciate their own femininity from the one male who is most special in their lives. Most important, through loving and being loved by their fathers, they learn that they are worthy of love.", "Recent research has given us much deeper—and more surprising—insights into the father's role in child rearing. It shows that in almost all of their interactions with children, fathers do things a little differently from mothers. What fathers do—their special parenting style—is not only highly complementary to what mothers do but is by all indications important in its own right.", "For example, an often-overlooked dimension of fathering is play. From their children's birth through adolescence, fathers tend to emphasize play more than caretaking. This may be troubling to egalitarian feminists, and it would indeed be wise for most fathers to spend more time in caretaking. Yet the fathers' style of play seems to have unusual significance. It is likely to be both physically stimulating and exciting. With older children it involves more physical games and teamwork that require the competitive testing of physical and mental skills. It frequently resembles an apprenticeship or teaching relationship: Come on, let me show you how.", "Mothers generally spend more time playing with their children, but mothers' play tends to take place more at the child's level. Mothers provide the child with the opportunity to direct the play, to be in charge, and to proceed at the child's own pace. Kids, at least in the early years, seem to prefer to play with daddy. In one study of 2.5-year-olds who were given a choice, more than two-thirds chose to play with their fathers.", "The way fathers play affects everything from the management of emotions to intelligence and academic achievement. It is particularly important in promoting the essential virtue of self-control. According to one expert, “children who roughhouse with their fathers usually quickly learn that biting, kicking, and other forms of physical violence are not acceptable”. They learn when enough is enough.", "At play and in other realms, fathers tend to stress competition, challenge, initiative, risk-taking, and independence. Mothers, as caretakers, stress emotional security and personal safety. On the playground, fathers will try to get the child to swing higher than the person on the next swing, while mothers will worry about an accident. It's sometimes said that fathers express more concern for the child's long-term development, while mothers focus on the child's immediate well-being. It is clear that children have dual needs that must be met. Becoming a mature and competent adult involves the integration of two often-contradictory human desires: for communion, or the feeling of being included, connected, and related, and for agency, which entails independence, individuality, and self-fulfillment. One without the other is a denuded and impaired humanity, an incomplete realization of human potential.", "We know that fathers have a surprising impact on children. Fathers' involvement seems to be linked to improved quantitative and verbal skills, improved problem-solving ability, and higher academic achievement. Several studies have found that the presence of the father is one of the determinants of girls' proficiency in mathematics. And one pioneering study found that the amount of time fathers spent reading was a strong predictor of their daughters' verbal ability. For sons, who can more directly follow their fathers' example, the results have been even more striking. A number of studies have uncovered a strong relationship between father involvement and the quantitative and mathematical abilities of their sons. Other studies have found a relationship between paternal nurturing and boys' verbal intelligence.", "How fathers produce these intellectual benefits is not yet clear. No doubt it is partly a matter of the time and money a man brings to his family. But it is probably also related to the unique mental and behavioral qualities of men, the male sense of play, reasoning, challenge, and problem-solving, and the traditional male association with achievement and occupational advancement. Whatever the reason, it is hard to think of a more important contribution that fathers can make to children than being there in the home for them."], "highlights": ["Eating", "Partly", "Poverty", "Substance", "absence", "abuse", "academic", "accident", "accounted", "achievement", "acknowledged", "adolescence", "adolescents", "adulthood", "affects", "agencies", "agency", "appreciate", "apprenticeship", "are", "array", "association", "availability", "basic", "behavioral", "being", "benefits", "bodies", "breathtaking", "burden", "calamity", "captured", "caretakers", "caretaking", "challenge", "changing", "charge", "child", "collapse", "commercialism", "communion", "competent", "competition", "competitive", "complementary", "complicate", "concern", "connected", "consumerism", "contradictory", "contribution", "control", "cultural", "current", "decades", "decay", "decline", "declined", "deficiencies", "demanding", "denuded", "depression", "deteriorating", "determinants", "development", "devoted", "dimension", "dimensions", "discussed", "dismissed", "disorders", "distinctive", "disturbing", "diversity", "dual", "dysfunctional", "each", "economically", "educational", "egalitarian", "elderly", "emotional", "emotions", "emphasize", "entails", "essential", "evidence", "exceptions", "exhausting", "explanations", "express", "extraordinary", "fathering", "femininity", "feminists", "follow", "for", "force", "forecast", "frequently", "fulfilling", "fulfillment", "fundamental", "granted", "hell", "immediate", "impact", "impaired", "improved", "included", "incomplete", "increased", "independence", "indications", "individuality", "influence", "initiative", "insights", "integration", "intellectual", "intelligence", "interactions", "intimacy", "into", "invalidate", "involvement", "involves", "irreplaceable", "leveled", "linked", "long", "management", "mass", "mathematical", "mature", "media", "mental", "merely", "monitored", "morally", "neglect", "notoriously", "nurturing", "obstacle", "occupational", "off", "offset", "often", "order", "ordinarily", "other", "outlived", "overlooked", "partners", "paternal", "pathway", "personal", "physical", "physically", "pioneering", "plague", "potential", "poverty", "predicted", "predictor", "prefer", "presence", "problem", "proceed", "proficiency", "promoting", "prone", "proportions", "proposition", "protector", "proverbial", "provide", "psychologically", "quadrupled", "qualities", "quantitative", "realization", "realms", "rearing", "reasoning", "relate", "related", "resembles", "risk", "roughhouse", "safety", "security", "self", "shifted", "significance", "social", "socially", "sociologist", "solving", "spell", "statistical", "stimulating", "strengths", "stress", "stressful", "striking", "substance", "superfluous", "swing", "taken", "taking", "teamwork", "term", "the", "trends", "uncovered", "unexpected", "unfolds", "verbal", "viewed", "violence", "virtue", "well", "well-off", "whole", "widely", "worthy"]}, "U8": {"title": "Unit 8 Renaissance of Humanity in the Age of AI", "paras": ["There have been just a handful of moments over the centuries when we have experienced a huge shift in the skills our economy values most. We are entering one such moment now. Technical and data skills that have been highly sought after for decades appear to be among the most exposed to advances in artificial intelligence. But other skills, particularly the people skills that we have long undervalued as soft, will very likely remain the most durable. That is a hopeful sign that AI could usher in a world of work that is anchored more, not less, around human ability.", "A moment like this compels us to think differently about how we are training our workers, especially the heavy premium we have placed on skills like coding and data analysis that continue to reshape the fields of higher education and worker training. The early signals of what AI can do should compel us to think differently about ourselves as a species. Our abilities to effectively communicate, develop empathy, and think critically have allowed humans to collaborate, innovate, and adapt for millenniums. Those skills are ones we all possess and can improve, yet they have never been properly valued in our economy or prioritized in our education and training. That needs to change.", "In today's knowledge economy, many students are focused on gaining technical skills because those skills are seen as the most competitive when it comes to getting a good job. And for good reason. For decades, we have viewed those jobs as future-proof, given the growth of technology companies and the fact that engineering majors land the highest-paying jobs.", "The number of students seeking four-year degrees in computer science and information technology shot up 41 percent between 2018 and 2023, while the number of humanities majors plummeted. Workers who didn't go to college and those who needed additional skills and wanted to take advantage of a lucrative job boom flocked to dozens of coding boot camps and online technical programs.", "Now comes the realization of the power of generative AI, with its vast capabilities in skills like writing, programming, and translation. A team of career researchers in the U.S. recently looked at which skills any given job requires and identified over 500 likely to be affected by generative AI technologies. They then estimated that 96 percent of a software engineer's current skills—mainly proficiency in programming languages—can eventually be replicated by AI. Skills associated with jobs like legal associates and finance officers will also be highly exposed.", "In fact, given the broad impact AI is set to have, it is quite likely to affect all of our work to some degree or another.", "We believe there will be engineers in the future, but they will most likely spend less time coding and more time on tasks like collaboration and communication. We also believe that there will be new categories of jobs that emerge as a result of AI's capabilities—just like we've seen in past moments of technological advancement—and that those jobs will probably be anchored increasingly around people skills.", "Circling around this research is the big question emerging across so many conversations about AI and work, namely, what are our core capabilities as humans?", "If we answer that question from a place of fear about what's left for people in the age of AI, we can end up conceding a diminished view of human capability. Instead, it's critical for us all to start from a place that imagines what's possible for humans in the age of AI. When you do that, you find yourself focusing quickly on people skills that allow us to collaborate and innovate in ways technology can amplify but never replace. And you find yourself—whatever the role or career stage you're in—with agency to better manage this moment of historic change.", "Communication is already the most in-demand skill across jobs in various sectors today. Even experts in AI are observing that the skills we need to work well with AI systems, such as prompting, are similar to the skills we need to communicate and reason effectively with other people.", "Over 70 percent of executives surveyed in a recent study said soft skills were more important to their organizations than highly technical AI skills. And a recent survey found that 78 percent of the 10 top-employing occupations classified uniquely human skills and tasks as \"important\" or \"very important.\" These are skills like building interpersonal relationships, negotiating between parties and guiding and motivating teams.", "Now is the time for leaders, across sectors, to develop new ways for students to learn, ways that are more directly and more dynamically tied to where our economy is going, not where it has been. Critically, that involves bringing the same level of rigor to training around people skills that we have brought to technical skills.", "Colleges and universities have a critical role to play. Over the past few decades, we have seen a prioritization of science and engineering, often at the expense of the humanities. That calibration will need to be reconsidered.", "Those not pursuing a four-year degree should look for those training providers that have long emphasized people skills and are invested in social capital development.", "Employers will need to be educators not just around AI tools but also on people skills and people-to-people collaboration. Major employers in some countries are already exploring ways to put AI in the hands of employees so they can spend less time on routine tasks and more time on personal engagement with customers.", "Ultimately, for our society, this comes down to whether we believe in the potential of humans with as much conviction as we believe in the potential of AI. If we do, it is entirely possible to build a world of work that not only is more human but also is a place where all people are valued for the unique skills they have, enabling us to deliver new levels of human achievement across so many areas that affect all of our lives, from healthcare to transportation to education. Along the way, we could meaningfully increase equity in our economy, in part by addressing the persistent gender gap that exists when we undervalue skills that women bring to work at a higher percentage than men.", "Almost anticipating this moment a few years ago, a prominent professor at Columbia University stated: \"In the past, jobs were about muscles. Now they're about brains, but in the future, they'll be about the heart.\"", "The knowledge economy that we have lived in for decades emerged out of a goods economy that we lived in for millenniums, fueled by agriculture and manufacturing. Today the knowledge economy is giving way to a relationship economy, in which people skills and social abilities are going to become even more core to success than ever before. That possibility is not just cause for new thinking when it comes to workforce training. It is also cause for greater imagination when it comes to what is possible for us as humans, not simply as individuals and organizations but as a species."], "highlights": ["advancement", "amplify", "analysis", "anchored", "anticipating", "associated", "associates", "boom", "calibration", "capabilities", "categories", "classified", "collaborate", "compels", "competitive", "conceding", "conviction", "critically", "diminished", "durable", "dynamically", "emerge", "emerged", "empathy", "emphasized", "enabling", "engagement", "entirely", "equity", "executives", "exposed", "flocked", "fueled", "generative", "innovate", "interpersonal", "invested", "lucrative", "meaningfully", "millenniums", "motivating", "namely", "negotiating", "persistent", "plummeted", "possess", "premium", "prioritization", "prioritized", "proficiency", "prominent", "prompting", "reconsidered", "replicated", "rigor", "routine", "sectors", "undervalued", "usher"]}}, "tedFull": {"U1": {"title": "Unit 1 · Hans Rosling — The magic washing machine", "text": "I was only four years old when I saw my mother load a washing machine for the very first time in her life. That was a great day for my mother. My mother and father had been saving money for years to be able to buy that machine, and the first day it was going to be used, even Grandma was invited to see the machine. And Grandma was even more excited. Throughout her life, she had been heating water with firewood, and she had hand-washed laundry for seven children. And now, she was going to watch electricity do that work. My mother carefully opened the door, and she loaded the laundry into the machine, like this. And then, when she closed the door, Grandma said, \"No, no, no, no! Let me! Let me push the button!\" And Grandma pushed the button, and she said, \"Oh, fantastic! I want to see this! Give me a chair! Give me a chair! I want to see it,\" and she sat down in front of the machine, and she watched the entire washing program. She was mesmerized. To my grandmother, the washing machine was a miracle. Today, in Sweden and other rich countries, people are using so many different machines. Look -- the homes are full of machines. I can't even name them all. And they also, when they want to travel, they use flying machines that can take them to remote destinations. And yet, in the world, there are so many people who still heat the water on fire, and they cook their food on fire. Sometimes they don't even have enough food. And they live below the poverty line. There are two billion fellow human beings who live on less than two dollars a day. And the richest people over there -- there's one billion people, and they live above what I call the \"air line\" -- because they spend more than 80 dollars a day on their consumption. But this is just one, two, three billion people, and obviously, there are seven billion people in the world, so there must be one, two, three, four billion people more who live in between the poverty and the air line. They have electricity, but the question is: How many have washing machines? I've done the scrutiny of market data, and I've found that, indeed, the washing machine has penetrated below the air line, and today, there's an additional one billion people out there who live above the \"wash line.\" And they consume for more than 40 dollars per day. So two billion have access to washing machines. And the remaining five billion -- how do they wash? Or, to be more precise, how do most of the women in the world wash? Because it remains the hard work for women to wash. They wash like this: by hand. It's hard, time-consuming labor, which they have to do for hours every week. And sometimes they also have to bring water from far away to do the laundry at home, or they have to bring the laundry away to a stream far off. And they want the washing machine. They don't want to spend such a large part of their life doing this hard work with so relatively low productivity. And there's nothing different in their wish than it was for my grandma. Look here, two generations ago in Sweden -- picking water from the stream, heating with firewood and washing like that. They want the washing machine in exactly the same way. But when I lecture to environmentally concerned students, they tell me, \"No, everybody in the world cannot have cars and washing machines.\" How can we tell this woman that she isn't going to have a washing machine? And then I ask my students -- over the last two years, I've asked -- \"How many of you don't use a car?\" And some of them proudly raise their hand and say, \"I don't use a car.\" And then I put the really tough question: \"How many of you hand-wash your jeans and your bedsheets?\" And no one raised their hand. Even the hardcore in the green movement use washing machines. So how come [this is] something that everyone uses and they think others will not stop it? What is special with this? I had to do an analysis about the energy use in the world. Here we are. Look here. You see the seven billion people up there? The air people, the wash people, the bulb people and the fire people. One unit like this is an energy unit of fossil fuel -- oil, coal or gas. That's what most of the electricity and the energy in the world is. And it's 12 units used in the entire world, and the richest one billion, they use six of them. Half of the energy is used by one seventh of the world population. And these ones, who have washing machines but not a house full of other machines, they use two. This group uses three, one each. And they also have electricity. And over there, they don't even use one each. That makes 12 of them. But the main concern for the environmentally interested students -- and they are right -- is about the future. What are the trends? If we just prolong the trends, without any real advanced analysis, to 2050, there are two things that can increase the energy use: first, population growth; second, economic growth. Population growth will mainly occur among the poorest people here, because they have high child mortality and they have many children per woman. And that will get you two extra, but that won't change the energy use very much. What will happen is economic growth. The best of here in the emerging economies -- I call them \"the New East\" -- they will jump the air line. \"Wopp!\" they will say. And they will start to use as much as the Old West are doing already. And these people, they want the washing machine. I told you. They'll go there. And they will double their energy use. And we hope that the poor people will get into the electric light. And they'll get a two-child family without a stop in population growth. But the total energy consumption will increase to 22 units. And these 22 units -- still, the richest people use most of them. So what needs to be done? Because the risk, the high probability of climate change is real. It's real. Of course, they must be more energy efficient. They must change their behavior in some way. They must also start to produce green energy, much more green energy. But until they have the same energy consumption per person, they shouldn't give advice to others -- what to do and what not to do. Here, we can get more green energy all over. This is what we hope might happen. It's a real challenge in the future. But I can assure you that this woman in the favela in Rio, she wants a washing machine. She's very happy about her minister of energy that provided electricity to everyone -- so happy that she even voted for her. And she became Dilma Rousseff, the president-elect of one of the biggest democracies in the world, moving from minister of energy to president. If you have democracy, people will vote for washing machines. They love them! And what's the magic with them? My mother explained the magic with this machine the very, very first day. She said, \"Now, Hans. We have loaded the laundry. The machine will make the work. And now we can go to the library.\" Because this is the magic: you load the laundry, and what do you get out of the machine? You get books out of the machines, children's books. And mother got time to read for me. She loved this. I got the \"ABC's\" -- this is why I started my career as a professor, when my mother had time to read for me. And she also got books for herself. She managed to study English and learn that as a foreign language. And she read so many novels, so many different novels here. And we really, we really loved this machine. And what we said, my mother and me, \"Thank you, industrialization. Thank you, steel mill. Thank you, power station. And thank you, chemical processing industry that gave us time to read books.\" Thank you very much."}, "U2": {"title": "Unit 2 · Megan Washington — Why I live in mortal dread of public speaking", "text": "I didn't know when I agreed to do this whether I was expected to talk or to sing. But when I was told that the topic was language, I felt that I had to speak about something for a moment. I have a problem. It's not the worst thing in the world. I'm fine. I'm not on fire. I know that other people in the world have far worse things to deal with, but for me, language and music are inextricably linked through this one thing. And the thing is that I have a stutter. It might seem curious given that I spend a lot of my life on the stage. One would assume that I'm comfortable in the public sphere and comfortable here, speaking to you guys. But the truth is that I've spent my life up until this point and including this point, living in mortal dread of public speaking. Public singing, whole different thing. But we'll get to that in a moment. I've never really talked about it before so explicitly. I think that that's because I've always lived in hope that when I was a grown-up, I wouldn't have one. I sort of lived with this idea that when I'm grown, I'll have learned to speak French, and when I'm grown, I'll learn how to manage my money, and when I'm grown, I won't have a stutter, and then I'll be able to public speak and maybe be the prime minister and anything's possible and, you know. So I can talk about it now because I've reached this point, where — I mean, I'm 28. I'm pretty sure that I'm grown now. And I'm an adult woman who spends her life as a performer, with a speech impediment. So, I might as well come clean about it. There are some interesting angles to having a stutter. For me, the worst thing that can happen is meeting another stutterer. This happened to me in Hamburg, when this guy, we met and he said, \"Hello, m-m-m-my name is Joe,\" and I said, \"Oh, hello, m-m-m-my name is Meg.\" Imagine my horror when I realized he thought I was making fun of him. People think I'm drunk all the time. People think that I've forgotten their name when I hesitate before saying it. And it is a very weird thing, because proper nouns are the worst. If I'm going to use the word \"Wednesday\" in a sentence, and I'm coming up to the word, and I can feel that I'm going to stutter or something, I can change the word to \"tomorrow,\" or \"the day after Tuesday,\" or something else. It's clunky, but you can get away with it, because over time I've developed this loophole method of using speech where right at the last minute you change the thing and you trick your brain. But with people's names, you can't change them. When I was singing a lot of jazz, I worked a lot with a pianist whose name was Steve. As you can probably gather, S's and T's, together or independently, are my kryptonite. But I would have to introduce the band over this rolling vamp, and when I got around to Steve, I'd often find myself stuck on the \"St.\" And it was a bit awkward and uncomfortable and it totally kills the vibe. So after a few instances of this, Steve happily became \"Seve,\" and we got through it that way. I've had a lot of therapy, and a common form of treatment is to use this technique that's called smooth speech, which is where you almost sing everything that you say. You kind of join everything together in this very singsong, kindergarten teacher way, and it makes you sound very serene, like you've had lots of Valium, and everything is calm. That's not actually me. And I do use that. I do. I use it when I have to be on panel shows, or when I have to do radio interviews, when the economy of airtime is paramount. I get through it that way for my job. But as an artist who feels that their work is based solely on a platform of honesty and being real, that feels often like cheating. Which is why before I sing, I wanted to tell you what singing means to me. It's more than making nice sounds, and it's more than making nice songs. It's more than feeling known, or understood. It's more than making you feel the things that I feel. It's not about mythology, or mythologizing myself to you. Somehow, through some miraculous synaptic function of the human brain, it's impossible to stutter when you sing. And when I was younger, that was a method of treatment that worked very well for me, singing, so I did it a lot. And that's why I'm here today. Thank you. Singing for me is sweet relief. It is the only time when I feel fluent. It is the only time when what comes out of my mouth is comprehensively exactly what I intended. So I know that this is a TED Talk, but now i'm going to TED sing. This is a song that I wrote last year. Thank you very much. Thank you. (Piano) ♪ I would be a beauty ♪ ♪ but my nose ♪ ♪ is slightly too big ♪ ♪ for my face ♪ ♪ And I would be a dreamer ♪ ♪ but my dream ♪ ♪ is slightly too big ♪ ♪ for this space ♪ ♪ And I would be an angel ♪ ♪ but my halo ♪ ♪ it pales in the glow ♪ ♪ of your grace ♪ ♪ And I would be a joker ♪ ♪ but that card looks silly when you play ♪ ♪ your ace ♪ ♪ I'd like to know ♪ ♪ Are there stars in hell? ♪ ♪ And I'd like to know ♪ ♪ know if you can tell ♪ ♪ that you make me lose everything I know ♪ ♪ That I cannot choose to or not let go ♪ ♪ And I'd stay forever ♪ ♪ but my home ♪ ♪ is slightly too far ♪ ♪ from this place ♪ ♪ And I swear I tried to ♪ ♪ slow it down ♪ ♪ when I am walking at your pace ♪ ♪ But all I could think ♪ ♪ idling through the cities ♪ ♪ do I look pretty in the rain? ♪ ♪ And I don't know how someone ♪ ♪ quite so lovely ♪ ♪ makes me feel ugly ♪ ♪ So much shame ♪ ♪ And I'd like to know ♪ ♪ Are there stars in hell? ♪ ♪ And I'd like to know ♪ ♪ know if you can tell ♪ ♪ that you make me lose everything I know ♪ ♪ that I cannot choose to or not let go ♪ Thank you very much."}, "U3": {"title": "Unit 3 · Alain de Botton — A kinder, gentler philosophy of success", "text": "For me they normally happen, these career crises, often, actually, on a Sunday evening, just as the sun is starting to set, and the gap between my hopes for myself and the reality of my life starts to diverge so painfully that I normally end up weeping into a pillow. I'm mentioning all this -- I'm mentioning all this because I think this is not merely a personal problem; you may think I'm wrong in this, but I think we live in an age when our lives are regularly punctuated by career crises, by moments when what we thought we knew -- about our lives, about our careers -- comes into contact with a threatening sort of reality. It's perhaps easier now than ever before to make a good living. It's perhaps harder than ever before to stay calm, to be free of career anxiety. I want to look now, if I may, at some of the reasons why we might be feeling anxiety about our careers. Why we might be victims of these career crises, as we're weeping softly into our pillows. One of the reasons why we might be suffering is that we are surrounded by snobs. In a way, I've got some bad news, particularly to anybody who's come to Oxford from abroad. There's a real problem with snobbery, because sometimes people from outside the U.K. imagine that snobbery is a distinctively U.K. phenomenon, fixated on country houses and titles. The bad news is that's not true. Snobbery is a global phenomenon; we are a global organization, this is a global phenomenon. What is a snob? A snob is anybody who takes a small part of you, and uses that to come to a complete vision of who you are. That is snobbery. The dominant kind of snobbery that exists nowadays is job snobbery. You encounter it within minutes at a party, when you get asked that famous iconic question of the early 21st century, \"What do you do?\" According to how you answer that question, people are either incredibly delighted to see you, or look at their watch and make their excuses. Now, the opposite of a snob is your mother. Not necessarily your mother, or indeed mine, but, as it were, the ideal mother, somebody who doesn't care about your achievements. Unfortunately, most people are not our mothers. Most people make a strict correlation between how much time, and if you like, love -- not romantic love, though that may be something -- but love in general, respect -- they are willing to accord us, that will be strictly defined by our position in the social hierarchy. And that's a lot of the reason why we care so much about our careers and indeed start caring so much about material goods. You know, we're often told that we live in very materialistic times, that we're all greedy people. I don't think we are particularly materialistic. I think we live in a society which has simply pegged certain emotional rewards to the acquisition of material goods. It's not the material goods we want; it's the rewards we want. It's a new way of looking at luxury goods. The next time you see somebody driving a Ferrari, don't think, \"This is somebody who's greedy.\" Think, \"This is somebody who is incredibly vulnerable and in need of love.\" Feel sympathy, rather than contempt. There are other reasons -- There are other reasons why it's perhaps harder now to feel calm than ever before. One of these, and it's paradoxical, because it's linked to something that's rather nice, is the hope we all have for our careers. Never before have expectations been so high about what human beings can achieve with their lifespan. We're told, from many sources, that anyone can achieve anything. We've done away with the caste system, we are now in a system where anyone can rise to any position they please. And it's a beautiful idea. Along with that is a kind of spirit of equality; we're all basically equal. There are no strictly defined hierarchies. There is one really big problem with this, and that problem is envy. Envy, it's a real taboo to mention envy, but if there's one dominant emotion in modern society, that is envy. And it's linked to the spirit of equality. Let me explain. I think it would be very unusual for anyone here, or anyone watching, to be envious of the Queen of England. Even though she is much richer than any of you are, and she's got a very large house, the reason why we don't envy her is because she's too weird. She's simply too strange. We can't relate to her, she speaks in a funny way, she comes from an odd place. So we can't relate to her, and when you can't relate to somebody, you don't envy them. The closer two people are -- in age, in background, in the process of identification -- the more there's a danger of envy, which is incidentally why none of you should ever go to a school reunion, because there is no stronger reference point than people one was at school with. The problem of modern society is it turns the whole world into a school. Everybody's wearing jeans, everybody's the same. And yet, they're not. So there's a spirit of equality combined with deep inequality, which can make for a very stressful situation. It's probably as unlikely that you would nowadays become as rich and famous as Bill Gates, as it was unlikely in the 17th century that you would accede to the ranks of the French aristocracy. But the point is, it doesn't feel that way. It's made to feel, by magazines and other media outlets, that if you've got energy, a few bright ideas about technology, a garage -- you, too, could start a major thing. The consequences of this problem make themselves felt in bookshops. When you go to a large bookshop and look at the self-help sections, as I sometimes do -- if you analyze self-help books produced in the world today, there are basically two kinds. The first kind tells you, \"You can do it! You can make it! Anything's possible!\" The other kind tells you how to cope with what we politely call \"low self-esteem,\" or impolitely call, \"feeling very bad about yourself.\" There's a real correlation between a society that tells people that they can do anything, and the existence of low self-esteem. So that's another way in which something quite positive can have a nasty kickback. There is another reason why we might be feeling more anxious -- about our careers, about our status in the world today, than ever before. And it's, again, linked to something nice. And that nice thing is called meritocracy. Everybody, all politicians on Left and Right, agree that meritocracy is a great thing, and we should all be trying to make our societies really, really meritocratic. In other words -- what is a meritocratic society? A meritocratic society is one in which, if you've got talent and energy and skill, you will get to the top, nothing should hold you back. It's a beautiful idea. The problem is, if you really believe in a society where those who merit to get to the top, get to the top, you'll also, by implication, and in a far more nasty way, believe in a society where those who deserve to get to the bottom also get to the bottom and stay there. In other words, your position in life comes to seem not accidental, but merited and deserved. And that makes failure seem much more crushing. You know, in the Middle Ages, in England, when you met a very poor person, that person would be described as an \"unfortunate\" -- literally, somebody who had not been blessed by fortune, an unfortunate. Nowadays, particularly in the United States, if you meet someone at the bottom of society, they may unkindly be described as a \"loser.\" There's a real difference between an unfortunate and a loser, and that shows 400 years of evolution in society and our belief in who is responsible for our lives. It's no longer the gods, it's us. We're in the driving seat. That's exhilarating if you're doing well, and very crushing if you're not. It leads, in the worst cases -- in the analysis of a sociologist like Emil Durkheim -- it leads to increased rates of suicide. There are more suicides in developed, individualistic countries than in any other part of the world. And some of the reason for that is that people take what happens to them extremely personally -- they own their success, but they also own their failure. Is there any relief from some of these pressures that I've been outlining? I think there is. I just want to turn to a few of them. Let's take meritocracy. This idea that everybody deserves to get where they get to, I think it's a crazy idea, completely crazy. I will support any politician of Left and Right, with any halfway-decent meritocratic idea; I am a meritocrat in that sense. But I think it's insane to believe that we will ever make a society that is genuinely meritocratic; it's an impossible dream. The idea that we will make a society where literally everybody is graded, the good at the top, bad at the bottom, exactly done as it should be, is impossible. There are simply too many random factors: accidents, accidents of birth, accidents of things dropping on people's heads, illnesses, etc. We will never get to grade them, never get to grade people as they should. I'm drawn to a lovely quote by St. Augustine in \"The City of God,\" where he says, \"It's a sin to judge any man by his post.\" In modern English that would mean it's a sin to come to any view of who you should talk to, dependent on their business card. It's not the post that should count. According to St. Augustine, only God can really put everybody in their place; he's going to do that on the Day of Judgment, with angels and trumpets, and the skies will open. Insane idea, if you're a secularist person, like me. But something very valuable in that idea, nevertheless. In other words, hold your horses when you're coming to judge people. You don't necessarily know what someone's true value is. That is an unknown part of them, and we shouldn't behave as though it is known. There is another source of solace and comfort for all this. When we think about failing in life, when we think about failure, one of the reasons why we fear failing is not just a loss of income, a loss of status. What we fear is the judgment and ridicule of others. And it exists. The number one organ of ridicule, nowadays, is the newspaper. If you open the newspaper any day of the week, it's full of people who've messed up their lives. They've slept with the wrong person, taken the wrong substance, passed the wrong piece of legislation -- whatever it is, and then are fit for ridicule. In other words, they have failed. And they are described as \"losers.\" Now, is there any alternative to this? I think the Western tradition shows us one glorious alternative, which is tragedy. Tragic art, as it developed in the theaters of ancient Greece, in the fifth century B.C., was essentially an art form devoted to tracing how people fail, and also according them a level of sympathy, which ordinary life would not necessarily accord them. A few years ago, I was thinking about this, and I went to \"The Sunday Sport,\" a tabloid newspaper I don't recommend you start reading if you're not familiar with it already. And I went to talk to them about certain of the great tragedies of Western art. I wanted to see how they would seize the bare bones of certain stories, if they came in as a news item at the news desk on a Saturday afternoon. I mentioned Othello; they'd not heard of it but were fascinated. I asked them to write a headline for the story. They came up with \"Love-Crazed Immigrant Kills Senator's Daughter.\" Splashed across the headline. I gave them the plotline of Madame Bovary. Again, a book they were enchanted to discover. And they wrote \"Shopaholic Adulteress Swallows Arsenic After Credit Fraud.\" And then my favorite -- they really do have a kind of genius of their own, these guys -- my favorite is Sophocles' Oedipus the King: \"Sex With Mum Was Blinding.\" In a way, if you like, at one end of the spectrum of sympathy, you've got the tabloid newspaper. At the other end of the spectrum, you've got tragedy and tragic art. And I suppose I'm arguing that we should learn a little bit about what's happening in tragic art. It would be insane to call Hamlet a loser. He is not a loser, though he has lost. And I think that is the message of tragedy to us, and why it's so very, very important, I think. The other thing about modern society and why it causes this anxiety, is that we have nothing at its center that is non-human. We are the first society to be living in a world where we don't worship anything other than ourselves. We think very highly of ourselves, and so we should; we've put people on the Moon, done all sorts of extraordinary things. And so we tend to worship ourselves. Our heroes are human heroes. That's a very new situation. Most other societies have had, right at their center, the worship of something transcendent: a god, a spirit, a natural force, the universe, whatever it is -- something else that is being worshiped. We've slightly lost the habit of doing that, which is, I think, why we're particularly drawn to nature. Not for the sake of our health, though it's often presented that way, but because it's an escape from the human anthill. It's an escape from our own competition, and our own dramas. And that's why we enjoy looking at glaciers and oceans, and contemplating the Earth from outside its perimeters, etc. We like to feel in contact with something that is non-human, and that is so deeply important to us. What I think I've been talking about really is success and failure. And one of the interesting things about success is that we think we know what it means. If I said that there's somebody behind the screen who's very successful, certain ideas would immediately come to mind. You'd think that person might have made a lot of money, achieved renown in some field. My own theory of success -- I'm somebody who's very interested in success, I really want to be successful, always thinking, how can I be more successful? But as I get older, I'm also very nuanced about what that word \"success\" might mean. Here's an insight that I've had about success: You can't be successful at everything. We hear a lot of talk about work-life balance. Nonsense. You can't have it all. You can't. So any vision of success has to admit what it's losing out on, where the element of loss is. And I think any wise life will accept, as I say, that there is going to be an element where we're not succeeding. And the thing about a successful life is that a lot of the time, our ideas of what it would mean to live successfully are not our own. They're sucked in from other people; chiefly, if you're a man, your father, and if you're a woman, your mother. Psychoanalysis has been drumming home this message for about 80 years. No one's quite listening hard enough, but I very much believe it's true. And we also suck in messages from everything from the television, to advertising, to marketing, etc. These are hugely powerful forces that define what we want and how we view ourselves. When we're told that banking is a very respectable profession, a lot of us want to go into banking. When banking is no longer so respectable, we lose interest in banking. We are highly open to suggestion. So what I want to argue for is not that we should give up on our ideas of success, but we should make sure that they are our own. We should focus in on our ideas, and make sure that we own them; that we are truly the authors of our own ambitions. Because it's bad enough not getting what you want, but it's even worse to have an idea of what it is you want, and find out, at the end of the journey, that it isn't, in fact, what you wanted all along. So, I'm going to end it there. But what I really want to stress is: by all means, success, yes. But let's accept the strangeness of some of our ideas. Let's probe away at our notions of success. Let's make sure our ideas of success are truly our own. Thank you very much. Chris Anderson: That was fascinating. But how do you reconcile this idea of it being bad to think of someone as a \"loser,\" with the idea that a lot of people like, of seizing control of your life, and that a society that encourages that, perhaps has to have some winners and losers? Alain De Botton: Yes, I think it's merely the randomness of the winning and losing process that I want to stress, because the emphasis nowadays is so much on the justice of everything, and politicians always talk about justice. Now I'm a firm believer in justice, I just think that it's impossible. So we should do everything we can to pursue it, but we should always remember that whoever is facing us, whatever has happened in their lives, there will be a strong element of the haphazard. That's what I'm trying to leave room for; otherwise, it can get quite claustrophobic. CA: I mean, do you believe that you can combine your kind of kinder, gentler philosophy of work with a successful economy? Or do you think that you can't, but it doesn't matter that much that we're putting too much emphasis on that? AB: The nightmare thought is that frightening people is the best way to get work out of them, and that somehow the crueler the environment, the more people will rise to the challenge. You want to think, who would you like as your ideal dad? And your ideal dad is somebody who is tough but gentle. And it's a very hard line to make. We need fathers, as it were, the exemplary father figures in society, avoiding the two extremes, which is the authoritarian disciplinarian on the one hand, and on the other, the lax, no-rules option. CA: Alain De Botton. AB: Thank you very much."}, "U4": {"title": "Unit 4 · Amy Cuddy — Your body language shapes who you are", "text": "So I want to start by offering you a free no-tech life hack, and all it requires of you is this: that you change your posture for two minutes. But before I give it away, I want to ask you to right now do a little audit of your body and what you're doing with your body. So how many of you are sort of making yourselves smaller? Maybe you're hunching, crossing your legs, maybe wrapping your ankles. Sometimes we hold onto our arms like this. Sometimes we spread out. I see you. So I want you to pay attention to what you're doing right now. We're going to come back to that in a few minutes, and I'm hoping that if you learn to tweak this a little bit, it could significantly change the way your life unfolds. So, we're really fascinated with body language, and we're particularly interested in other people's body language. You know, we're interested in, like, you know — — an awkward interaction, or a smile, or a contemptuous glance, or maybe a very awkward wink, or maybe even something like a handshake. Narrator: Here they are arriving at Number 10. This lucky policeman gets to shake hands with the President of the United States. Here comes the Prime Minister -- No. Amy Cuddy: So a handshake, or the lack of a handshake, can have us talking for weeks and weeks and weeks. Even the BBC and The New York Times. So obviously when we think about nonverbal behavior, or body language -- but we call it nonverbals as social scientists -- it's language, so we think about communication. When we think about communication, we think about interactions. So what is your body language communicating to me? What's mine communicating to you? And there's a lot of reason to believe that this is a valid way to look at this. So social scientists have spent a lot of time looking at the effects of our body language, or other people's body language, on judgments. And we make sweeping judgments and inferences from body language. And those judgments can predict really meaningful life outcomes like who we hire or promote, who we ask out on a date. For example, Nalini Ambady, a researcher at Tufts University, shows that when people watch 30-second soundless clips of real physician-patient interactions, their judgments of the physician's niceness predict whether or not that physician will be sued. So it doesn't have to do so much with whether or not that physician was incompetent, but do we like that person and how they interacted? Even more dramatic, Alex Todorov at Princeton has shown us that judgments of political candidates' faces in just one second predict 70 percent of U.S. Senate and gubernatorial race outcomes, and even, let's go digital, emoticons used well in online negotiations can lead you to claim more value from that negotiation. If you use them poorly, bad idea. Right? So when we think of nonverbals, we think of how we judge others, how they judge us and what the outcomes are. We tend to forget, though, the other audience that's influenced by our nonverbals, and that's ourselves. We are also influenced by our nonverbals, our thoughts and our feelings and our physiology. So what nonverbals am I talking about? I'm a social psychologist. I study prejudice, and I teach at a competitive business school, so it was inevitable that I would become interested in power dynamics. I became especially interested in nonverbal expressions of power and dominance. And what are nonverbal expressions of power and dominance? Well, this is what they are. So in the animal kingdom, they are about expanding. So you make yourself big, you stretch out, you take up space, you're basically opening up. It's about opening up. And this is true across the animal kingdom. It's not just limited to primates. And humans do the same thing. So they do this both when they have power sort of chronically, and also when they're feeling powerful in the moment. And this one is especially interesting because it really shows us how universal and old these expressions of power are. This expression, which is known as pride, Jessica Tracy has studied. She shows that people who are born with sight and people who are congenitally blind do this when they win at a physical competition. So when they cross the finish line and they've won, it doesn't matter if they've never seen anyone do it. They do this. So the arms up in the V, the chin is slightly lifted. What do we do when we feel powerless? We do exactly the opposite. We close up. We wrap ourselves up. We make ourselves small. We don't want to bump into the person next to us. So again, both animals and humans do the same thing. And this is what happens when you put together high and low power. So what we tend to do when it comes to power is that we complement the other's nonverbals. So if someone is being really powerful with us, we tend to make ourselves smaller. We don't mirror them. We do the opposite of them. So I'm watching this behavior in the classroom, and what do I notice? I notice that MBA students really exhibit the full range of power nonverbals. So you have people who are like caricatures of alphas, really coming into the room, they get right into the middle of the room before class even starts, like they really want to occupy space. When they sit down, they're sort of spread out. They raise their hands like this. You have other people who are virtually collapsing when they come in. As soon they come in, you see it. You see it on their faces and their bodies, and they sit in their chair and they make themselves tiny, and they go like this when they raise their hand. I notice a couple of things about this. One, you're not going to be surprised. It seems to be related to gender. So women are much more likely to do this kind of thing than men. Women feel chronically less powerful than men, so this is not surprising. But the other thing I noticed is that it also seemed to be related to the extent to which the students were participating, and how well they were participating. And this is really important in the MBA classroom, because participation counts for half the grade. So business schools have been struggling with this gender grade gap. You get these equally qualified women and men coming in and then you get these differences in grades, and it seems to be partly attributable to participation. So I started to wonder, you know, okay, so you have these people coming in like this, and they're participating. Is it possible that we could get people to fake it and would it lead them to participate more? So my main collaborator Dana Carney, who's at Berkeley, and I really wanted to know, can you fake it till you make it? Like, can you do this just for a little while and actually experience a behavioral outcome that makes you seem more powerful? So we know that our nonverbals govern how other people think and feel about us. There's a lot of evidence. But our question really was, do our nonverbals govern how we think and feel about ourselves? There's some evidence that they do. So, for example, we smile when we feel happy, but also, when we're forced to smile by holding a pen in our teeth like this, it makes us feel happy. So it goes both ways. When it comes to power, it also goes both ways. So when you feel powerful, you're more likely to do this, but it's also possible that when you pretend to be powerful, you are more likely to actually feel powerful. So the second question really was, you know, so we know that our minds change our bodies, but is it also true that our bodies change our minds? And when I say minds, in the case of the powerful, what am I talking about? So I'm talking about thoughts and feelings and the sort of physiological things that make up our thoughts and feelings, and in my case, that's hormones. I look at hormones. So what do the minds of the powerful versus the powerless look like? So powerful people tend to be, not surprisingly, more assertive and more confident, more optimistic. They actually feel they're going to win even at games of chance. They also tend to be able to think more abstractly. So there are a lot of differences. They take more risks. There are a lot of differences between powerful and powerless people. Physiologically, there also are differences on two key hormones: testosterone, which is the dominance hormone, and cortisol, which is the stress hormone. So what we find is that high-power alpha males in primate hierarchies have high testosterone and low cortisol, and powerful and effective leaders also have high testosterone and low cortisol. So what does that mean? When you think about power, people tended to think only about testosterone, because that was about dominance. But really, power is also about how you react to stress. So do you want the high-power leader that's dominant, high on testosterone, but really stress reactive? Probably not, right? You want the person who's powerful and assertive and dominant, but not very stress reactive, the person who's laid back. So we know that in primate hierarchies, if an alpha needs to take over, if an individual needs to take over an alpha role sort of suddenly, within a few days, that individual's testosterone has gone up significantly and his cortisol has dropped significantly. So we have this evidence, both that the body can shape the mind, at least at the facial level, and also that role changes can shape the mind. So what happens, okay, you take a role change, what happens if you do that at a really minimal level, like this tiny manipulation, this tiny intervention? \"For two minutes,\" you say, \"I want you to stand like this, and it's going to make you feel more powerful.\" So this is what we did. We decided to bring people into the lab and run a little experiment, and these people adopted, for two minutes, either high-power poses or low-power poses, and I'm just going to show you five of the poses, although they took on only two. So here's one. A couple more. This one has been dubbed the \"Wonder Woman\" by the media. Here are a couple more. So you can be standing or you can be sitting. And here are the low-power poses. So you're folding up, you're making yourself small. This one is very low-power. When you're touching your neck, you're really protecting yourself. So this is what happens. They come in, they spit into a vial, for two minutes, we say, \"You need to do this or this.\" They don't look at pictures of the poses. We don't want to prime them with a concept of power. We want them to be feeling power. So two minutes they do this. We then ask them, \"How powerful do you feel?\" on a series of items, and then we give them an opportunity to gamble, and then we take another saliva sample. That's it. That's the whole experiment. So this is what we find. Risk tolerance, which is the gambling, we find that when you are in the high-power pose condition, 86 percent of you will gamble. When you're in the low-power pose condition, only 60 percent, and that's a whopping significant difference. Here's what we find on testosterone. From their baseline when they come in, high-power people experience about a 20-percent increase, and low-power people experience about a 10-percent decrease. So again, two minutes, and you get these changes. Here's what you get on cortisol. High-power people experience about a 25-percent decrease, and the low-power people experience about a 15-percent increase. So two minutes lead to these hormonal changes that configure your brain to basically be either assertive, confident and comfortable, or really stress-reactive, and feeling sort of shut down. And we've all had the feeling, right? So it seems that our nonverbals do govern how we think and feel about ourselves, so it's not just others, but it's also ourselves. Also, our bodies change our minds. But the next question, of course, is, can power posing for a few minutes really change your life in meaningful ways? This is in the lab, it's this little task, it's just a couple of minutes. Where can you actually apply this? Which we cared about, of course. And so we think where you want to use this is evaluative situations, like social threat situations. Where are you being evaluated, either by your friends? For teenagers, it's at the lunchroom table. For some people it's speaking at a school board meeting. It might be giving a pitch or giving a talk like this or doing a job interview. We decided that the one that most people could relate to because most people had been through, was the job interview. So we published these findings, and the media are all over it, and they say, Okay, so this is what you do when you go in for the job interview, right? You know, so we were of course horrified, and said, Oh my God, no, that's not what we meant at all. For numerous reasons, no, don't do that. Again, this is not about you talking to other people. It's you talking to yourself. What do you do before you go into a job interview? You do this. You're sitting down. You're looking at your iPhone -- or your Android, not trying to leave anyone out. You're looking at your notes, you're hunching up, making yourself small, when really what you should be doing maybe is this, like, in the bathroom, right? Do that. Find two minutes. So that's what we want to test. Okay? So we bring people into a lab, and they do either high- or low-power poses again, they go through a very stressful job interview. It's five minutes long. They are being recorded. They're being judged also, and the judges are trained to give no nonverbal feedback, so they look like this. Imagine this is the person interviewing you. So for five minutes, nothing, and this is worse than being heckled. People hate this. It's what Marianne LaFrance calls \"standing in social quicksand.\" So this really spikes your cortisol. So this is the job interview we put them through, because we really wanted to see what happened. We then have these coders look at these tapes, four of them. They're blind to the hypothesis. They're blind to the conditions. They have no idea who's been posing in what pose, and they end up looking at these sets of tapes, and they say, \"We want to hire these people,\" all the high-power posers. \"We don't want to hire these people. We also evaluate these people much more positively overall.\" But what's driving it? It's not about the content of the speech. It's about the presence that they're bringing to the speech. Because we rate them on all these variables related to competence, like, how well-structured is the speech? How good is it? What are their qualifications? No effect on those things. This is what's affected. These kinds of things. People are bringing their true selves, basically. They're bringing themselves. They bring their ideas, but as themselves, with no, you know, residue over them. So this is what's driving the effect, or mediating the effect. So when I tell people about this, that our bodies change our minds and our minds can change our behavior, and our behavior can change our outcomes, they say to me, \"It feels fake.\" Right? So I said, fake it till you make it. It's not me. I don't want to get there and then still feel like a fraud. I don't want to feel like an impostor. I don't want to get there only to feel like I'm not supposed to be here. And that really resonated with me, because I want to tell you a little story about being an impostor and feeling like I'm not supposed to be here. When I was 19, I was in a really bad car accident. I was thrown out of a car, rolled several times. I was thrown from the car. And I woke up in a head injury rehab ward, and I had been withdrawn from college, and I learned that my IQ had dropped by two standard deviations, which was very traumatic. I knew my IQ because I had identified with being smart, and I had been called gifted as a child. So I'm taken out of college, I keep trying to go back. They say, \"You're not going to finish college. Just, you know, there are other things for you to do, but that's not going to work out for you.\" So I really struggled with this, and I have to say, having your identity taken from you, your core identity, and for me it was being smart, having that taken from you, there's nothing that leaves you feeling more powerless than that. So I felt entirely powerless. I worked and worked, and I got lucky, and worked, and got lucky, and worked. Eventually I graduated from college. It took me four years longer than my peers, and I convinced someone, my angel advisor, Susan Fiske, to take me on, and so I ended up at Princeton, and I was like, I am not supposed to be here. I am an impostor. And the night before my first-year talk, and the first-year talk at Princeton is a 20-minute talk to 20 people. That's it. I was so afraid of being found out the next day that I called her and said, \"I'm quitting.\" She was like, \"You are not quitting, because I took a gamble on you, and you're staying. You're going to stay, and this is what you're going to do. You are going to fake it. You're going to do every talk that you ever get asked to do. You're just going to do it and do it and do it, even if you're terrified and just paralyzed and having an out-of-body experience, until you have this moment where you say, 'Oh my gosh, I'm doing it. Like, I have become this. I am actually doing this.'\" So that's what I did. Five years in grad school, a few years, you know, I'm at Northwestern, I moved to Harvard, I'm at Harvard, I'm not really thinking about it anymore, but for a long time I had been thinking, \"Not supposed to be here.\" So at the end of my first year at Harvard, a student who had not talked in class the entire semester, who I had said, \"Look, you've gotta participate or else you're going to fail,\" came into my office. I really didn't know her at all. She came in totally defeated, and she said, \"I'm not supposed to be here.\" And that was the moment for me. Because two things happened. One was that I realized, oh my gosh, I don't feel like that anymore. I don't feel that anymore, but she does, and I get that feeling. And the second was, she is supposed to be here! Like, she can fake it, she can become it. So I was like, \"Yes, you are! You are supposed to be here! And tomorrow you're going to fake it, you're going to make yourself powerful, and, you know -- And you're going to go into the classroom, and you are going to give the best comment ever.\" You know? And she gave the best comment ever, and people turned around and were like, oh my God, I didn't even notice her sitting there. She comes back to me months later, and I realized that she had not just faked it till she made it, she had actually faked it till she became it. So she had changed. And so I want to say to you, don't fake it till you make it. Fake it till you become it. Do it enough until you actually become it and internalize. The last thing I'm going to leave you with is this. Tiny tweaks can lead to big changes. So, this is two minutes. Two minutes, two minutes, two minutes. Before you go into the next stressful evaluative situation, for two minutes, try doing this, in the elevator, in a bathroom stall, at your desk behind closed doors. That's what you want to do. Configure your brain to cope the best in that situation. Get your testosterone up. Get your cortisol down. Don't leave that situation feeling like, oh, I didn't show them who I am. Leave that situation feeling like, I really feel like I got to say who I am and show who I am. So I want to ask you first, you know, both to try power posing, and also I want to ask you to share the science, because this is simple. I don't have ego involved in this. Give it away. Share it with people, because the people who can use it the most are the ones with no resources and no technology and no status and no power. Give it to them because they can do it in private. They need their bodies, privacy and two minutes, and it can significantly change the outcomes of their life. Thank you."}, "U6": {"title": "Unit 6 · Elora Hardy — Magical houses, made of bamboo", "text": "When I was nine years old, my mom asked me what I would want my house to look like, and I drew this fairy mushroom. And then she actually built it. I don't think I realized this was so unusual at the time, and maybe I still haven't, because I'm still designing houses. This is a six-story bespoke home on the island of Bali. It's built almost entirely from bamboo. The living room overlooks the valley from the fourth floor. You enter the house by a bridge. It can get hot in the tropics, so we make big curving roofs to catch the breezes. But some rooms have tall windows to keep the air conditioning in and the bugs out. This room we left open. We made an air-conditioned, tented bed. And one client wanted a TV room in the corner of her living room. Boxing off an area with tall walls just didn't feel right, so instead, we made this giant woven pod. Now, we do have all the necessary luxuries, like bathrooms. This one is a basket in the corner of the living room, and I've got tell you, some people actually hesitate to use it. We have not quite figured out our acoustic insulation. So there are lots of things that we're still working on, but one thing I have learned is that bamboo will treat you well if you use it right. It's actually a wild grass. It grows on otherwise unproductive land -- deep ravines, mountainsides. It lives off of rainwater, spring water, sunlight, and of the 1,450 species of bamboo that grow across the world, we use just seven of them. That's my dad. He's the one who got me building with bamboo, and he is standing in a clump of Dendrocalamus asper niger that he planted just seven years ago. Each year, it sends up a new generation of shoots. That shoot, we watched it grow a meter in three days just last week, so we're talking about sustainable timber in three years. Now, we harvest from hundreds of family-owned clumps. Betung, as we call it, it's really long, up to 18 meters of usable length. Try getting that truck down the mountain. And it's strong: it has the tensile strength of steel, the compressive strength of concrete. Slam four tons straight down on a pole, and it can take it. Because it's hollow, it's lightweight, light enough to be lifted by just a few men, or, apparently, one woman. And when my father built Green School in Bali, he chose bamboo for all of the buildings on campus, because he saw it as a promise. It's a promise to the kids. It's one sustainable material that they will not run out of. And when I first saw these structures under construction about six years ago, I just thought, this makes perfect sense. It is growing all around us. It's strong. It's elegant. It's earthquake-resistant. Why hasn't this happened sooner, and what can we do with it next? So along with some of the original builders of Green School, I founded Ibuku. Ibu means \"mother,\" and ku means \"mine,\" so it represents my Mother Earth, and at Ibuku, we are a team of artisans, architects and designers, and what we're doing together is creating a new way of building. Over the past five years together, we have built over 50 unique structures, most of them in Bali. Nine of them are at Green Village -- you've just seen inside some of these homes -- and we fill them with bespoke furniture, we surround them with veggie gardens, we would love to invite you all to come visit someday. And while you're there, you can also see Green School -- we keep building classrooms there each year -- as well as an updated fairy mushroom house. We're also working on a little house for export. This is a traditional Sumbanese home that we replicated, right down to the details and textiles. A restaurant with an open-air kitchen. It looks a lot like a kitchen, right? And a bridge that spans 22 meters across a river. Now, what we're doing, it's not entirely new. From little huts to elaborate bridges like this one in Java, bamboo has been in use across the tropical regions of the world for literally tens of thousands of years. There are islands and even continents that were first reached by bamboo rafts. But until recently, it was almost impossible to reliably protect bamboo from insects, and so, just about everything that was ever built out of bamboo is gone. Unprotected bamboo weathers. Untreated bamboo gets eaten to dust. And so that's why most people, especially in Asia, think that you couldn't be poor enough or rural enough to actually want to live in a bamboo house. And so we thought, what will it take to change their minds, to convince people that bamboo is worth building with, much less worth aspiring to? First, we needed safe treatment solutions. Borax is a natural salt. It turns bamboo into a viable building material. Treat it properly, design it carefully, and a bamboo structure can last a lifetime. Second, build something extraordinary out of it. Inspire people. Fortunately, Balinese culture fosters craftsmanship. It values the artisan. So combine those with the adventurous outliers from new generations of locally trained architects and designers and engineers, and always remember that you are designing for curving, tapering, hollow poles. No two poles alike, no straight lines, no two-by-fours here. The tried-and-true, well-crafted formulas and vocabulary of architecture do not apply here. We have had to invent our own rules. We ask the bamboo what it's good at, what it wants to become, and what it says is: respect it, design for its strengths, protect it from water, and to make the most of its curves. So we design in real 3D, making scale structural models out of the same material that we'll later use to build the house. And bamboo model-making, it's an art, as well as some hardcore engineering. So that's the blueprint of the house. And we bring it to site, and with tiny rulers, we measure each pole, and consider each curve, and we choose a piece of bamboo from the pile to replicate that house on site. When it comes down to the details, we consider everything. Why are doors so often rectangular? Why not round? How could you make a door better? Well, its hinges battle with gravity, and gravity will always win in the end, so why not have it pivot on the center where it can stay balanced? And while you're at it, why not doors shaped like teardrops? To reap the selective benefits and work within the constraints of this material, we have really had to push ourselves, and within that constraint, we have found space for something new. It's a challenge: how do you make a ceiling if you don't have any flat boards to work with? Let me tell you, sometimes I dream of sheet rock and plywood. But if what you've got is skilled craftsmen and itsy bitsy little splits, weave that ceiling together, stretch a canvas over it, lacquer it. How do you design durable kitchen countertops that do justice to this curving structure you've just built? Slice up a boulder like a loaf of bread, hand-carve each to fit the other, leave the crusts on, and what we're doing, it is almost entirely handmade. The structural connections of our buildings are reinforced by steel joints, but we use a lot of hand-whittled bamboo pins. There are thousands of pins in each floor. This floor is made of glossy and durable bamboo skin. You can feel the texture under bare feet. And the floor that you walk on, can it affect the way that you walk? Can it change the footprint that you'll ultimately leave on the world? I remember being nine years old and feeling wonder, and possibility, and a little bit of idealism. And we've got a really long way to go, there's a lot left to learn, but one thing I know is that with creativity and commitment, you can create beauty and comfort and safety and even luxury out of a material that will grow back. Thank you."}, "U8": {"title": "Unit 8 · Dan Barber — How I fell in love with a fish", "text": "So, I've known a lot of fish in my life. I've loved only two. That first one, it was more like a passionate affair. It was a beautiful fish: flavorful, textured, meaty, a bestseller on the menu. What a fish. Even better, it was farm-raised to the supposed highest standards of sustainability. So you could feel good about selling it. I was in a relationship with this beauty for several months. One day, the head of the company called and asked if I'd speak at an event about the farm's sustainability. \"Absolutely,\" I said. Here was a company trying to solve what's become this unimaginable problem for us chefs: How do we keep fish on our menus? For the past 50 years, we've been fishing the seas like we clear-cut forests. It's hard to overstate the destruction. Ninety percent of large fish, the ones we love -- the tunas, the halibuts, the salmons, swordfish -- they've collapsed. There's almost nothing left. So, for better or for worse, aquaculture, fish farming, is going to be a part of our future. A lot of arguments against it: Fish farms pollute -- most of them do anyway -- and they're inefficient. Take tuna, a major drawback. It's got a feed conversion ratio of 15 to one. That means it takes fifteen pounds of wild fish to get you one pound of farm tuna. Not very sustainable. It doesn't taste very good either. So here, finally, was a company trying to do it right. I wanted to support them. The day before the event, I called the head of P.R. for the company. Let's call him Don. \"Don,\" I said, \"just to get the facts straight, you guys are famous for farming so far out to sea, you don't pollute.\" \"That's right,\" he said. \"We're so far out, the waste from our fish gets distributed, not concentrated.\" And then he added, \"We're basically a world unto ourselves. That feed conversion ratio? 2.5 to one,\" he said. \"Best in the business.\" 2.5 to one, great. \"2.5 what? What are you feeding?\" \"Sustainable proteins,\" he said. \"Great,\" I said. Got off the phone. And that night, I was lying in bed, and I thought: What the hell is a sustainable protein? So the next day, just before the event, I called Don. I said, \"Don, what are some examples of sustainable proteins?\" He said he didn't know. He would ask around. Well, I got on the phone with a few people in the company; no one could give me a straight answer until finally, I got on the phone with the head biologist. Let's call him Don too. \"Don,\" I said, \"what are some examples of sustainable proteins?\" Well, he mentioned some algaes and some fish meals, and then he said chicken pellets. I said, \"Chicken pellets?\" He said, \"Yeah, feathers, skin, bone meal, scraps, dried and processed into feed.\" I said, \"What percentage of your feed is chicken?\" Thinking, you know, two percent. \"Well, it's about 30 percent,\" he said. I said, \"Don, what's sustainable about feeding chicken to fish?\" There was a long pause on the line, and he said, \"There's just too much chicken in the world.\" I fell out of love with this fish. No, not because I'm some self-righteous, goody-two shoes foodie. I actually am. No, I actually fell out of love with this fish because, I swear to God, after that conversation, the fish tasted like chicken. This second fish, it's a different kind of love story. It's the romantic kind, the kind where the more you get to know your fish, you love the fish. I first ate it at a restaurant in southern Spain. A journalist friend had been talking about this fish for a long time. She kind of set us up. It came to the table a bright, almost shimmering, white color. The chef had overcooked it. Like twice over. Amazingly, it was still delicious. Who can make a fish taste good after it's been overcooked? I can't, but this guy can. Let's call him Miguel -- actually his name is Miguel. And no, he didn't cook the fish, and he's not a chef, at least in the way that you and I understand it. He's a biologist at Veta La Palma. It's a fish farm in the southwestern corner of Spain. It's at the tip of the Guadalquivir river. Until the 1980s, the farm was in the hands of the Argentinians. They raised beef cattle on what was essentially wetlands. They did it by draining the land. They built this intricate series of canals, and they pushed water off the land and out into the river. Well, they couldn't make it work, not economically. And ecologically, it was a disaster. It killed like 90 percent of the birds, which, for this place, is a lot of birds. And so in 1982, a Spanish company with an environmental conscience purchased the land. What did they do? They reversed the flow of water. They literally flipped the switch. Instead of pushing water out, they used the channels to pull water back in. They flooded the canals. They created a 27,000-acre fish farm -- bass, mullet, shrimp, eel -- and in the process, Miguel and this company completely reversed the ecological destruction. The farm's incredible. I mean, you've never seen anything like this. You stare out at a horizon that is a million miles away, and all you see are flooded canals and this thick, rich marshland. I was there not long ago with Miguel. He's an amazing guy, like three parts Charles Darwin and one part Crocodile Dundee. Okay? There we are slogging through the wetlands, and I'm panting and sweating, got mud up to my knees, and Miguel's calmly conducting a biology lecture. Here, he's pointing out a rare Black-shouldered Kite. Now, he's mentioning the mineral needs of phytoplankton. And here, here he sees a grouping pattern that reminds him of the Tanzanian Giraffe. It turns out, Miguel spent the better part of his career in the Mikumi National Park in Africa. I asked him how he became such an expert on fish. He said, \"Fish? I didn't know anything about fish. I'm an expert in relationships.\" And then he's off, launching into more talk about rare birds and algaes and strange aquatic plants. And don't get me wrong, that was really fascinating, you know, the biotic community unplugged, kind of thing. It's great, but I was in love. And my head was swooning over that overcooked piece of delicious fish I had the night before. So I interrupted him. I said, \"Miguel, what makes your fish taste so good?\" He pointed at the algae. \"I know, dude, the algae, the phytoplankton, the relationships: It's amazing. But what are your fish eating? What's the feed conversion ratio?\" Well, he goes on to tell me it's such a rich system that the fish are eating what they'd be eating in the wild. The plant biomass, the phytoplankton, the zooplankton, it's what feeds the fish. The system is so healthy, it's totally self-renewing. There is no feed. Ever heard of a farm that doesn't feed its animals? Later that day, I was driving around this property with Miguel, and I asked him, I said, \"For a place that seems so natural, unlike like any farm I'd ever been at, how do you measure success?\" At that moment, it was as if a film director called for a set change. And we rounded the corner and saw the most amazing sight: thousands and thousands of pink flamingos, a literal pink carpet for as far as you could see. \"That's success,\" he said. \"Look at their bellies, pink. They're feasting.\" Feasting? I was totally confused. I said, \"Miguel, aren't they feasting on your fish?\" \"Yes,\" he said. \"We lose 20 percent of our fish and fish eggs to birds. Well, last year, this property had 600,000 birds on it, more than 250 different species. It's become, today, the largest and one of the most important private bird sanctuaries in all of Europe.\" I said, \"Miguel, isn't a thriving bird population like the last thing you want on a fish farm?\" He shook his head, no. He said, \"We farm extensively, not intensively. This is an ecological network. The flamingos eat the shrimp. The shrimp eat the phytoplankton. So the pinker the belly, the better the system.\" Okay, so let's review: a farm that doesn't feed its animals, and a farm that measures its success on the health of its predators. A fish farm, but also a bird sanctuary. Oh, and by the way, those flamingos, they shouldn't even be there in the first place. They brood in a town 150 miles away, where the soil conditions are better for building nests. Every morning, they fly 150 miles into the farm. And every evening, they fly 150 miles back. They do that because they're able to follow the broken white line of highway A92. No kidding. I was imagining a \"March of the Penguins\" thing, so I looked at Miguel. I said, \"Miguel, do they fly 150 miles to the farm, and then do they fly 150 miles back at night? Do they do that for the children?\" He looked at me like I had just quoted a Whitney Houston song. He said, \"No; they do it because the food's better.\" I didn't mention the skin of my beloved fish, which was delicious -- and I don't like fish skin; I don't like it seared, I don't like it crispy. It's that acrid, tar-like flavor. I almost never cook with it. Yet, when I tasted it at that restaurant in southern Spain, it tasted not at all like fish skin. It tasted sweet and clean, like you were taking a bite of the ocean. I mentioned that to Miguel, and he nodded. He said, \"The skin acts like a sponge. It's the last defense before anything enters the body. It evolved to soak up impurities.\" And then he added, \"But our water has no impurities.\" OK. A farm that doesn't feed its fish, a farm that measures its success by the success of its predators. And then I realized when he says, \"A farm that has no impurities,\" he made a big understatement, because the water that flows through that farm comes in from the Guadalquivir River. It's a river that carries with it all the things that rivers tend to carry these days: chemical contaminants, pesticide runoff. And when it works its way through the system and leaves, the water is cleaner than when it entered. The system is so healthy, it purifies the water. So, not just a farm that doesn't feed its animals, not just a farm that measures its success by the health of its predators, but a farm that's literally a water purification plant -- and not just for those fish, but for you and me as well. Because when that water leaves, it dumps out into the Atlantic. A drop in the ocean, I know, but I'll take it, and so should you, because this love story, however romantic, is also instructive. You might say it's a recipe for the future of good food, whether we're talking about bass or beef cattle. What we need now is a radically new conception of agriculture, one in which the food actually tastes good. But for a lot people, that's a bit too radical. We're not realists, us foodies; we're lovers. We love farmers' markets, we love small family farms, we talk about local food, we eat organic. And when you suggest these are the things that will ensure the future of good food, someone, somewhere stands up and says, \"Hey guy, I love pink flamingos, but how are you going to feed the world?\" How are you going to feed the world? Can I be honest? I don't love that question. No, not because we already produce enough calories to more than feed the world. One billion people will go hungry today. One billion -- that's more than ever before -- because of gross inequalities in distribution, not tonnage. Now, I don't love this question because it's determined the logic of our food system for the last 50 years. Feed grain to herbivores, pesticides to monocultures, chemicals to soil, chicken to fish, and all along agribusiness has simply asked, \"If we're feeding more people more cheaply, how terrible could that be?\" That's been the motivation, it's been the justification: it's been the business plan of American agriculture. We should call it what it is: a business in liquidation, a business that's quickly eroding ecological capital that makes that very production possible. That's not a business, and it isn't agriculture. Our breadbasket is threatened today, not because of diminishing supply, but because of diminishing resources. Not by the latest combine and tractor invention, but by fertile land; not by pumps, but by fresh water; not by chainsaws, but by forests; and not by fishing boats and nets, but by fish in the sea. Want to feed the world? Let's start by asking: How are we going to feed ourselves? Or better: How can we create conditions that enable every community to feed itself? To do that, don't look at the agribusiness model for the future. It's really old, and it's tired. It's high on capital, chemistry and machines, and it's never produced anything really good to eat. Instead, let's look to the ecological model. That's the one that relies on two billion years of on-the-job experience. Look to Miguel, farmers like Miguel. Farms that aren't worlds unto themselves; farms that restore instead of deplete; farms that farm extensively instead of just intensively; farmers that are not just producers, but experts in relationships. Because they're the ones that are experts in flavor, too. And if I'm going to be really honest, they're a better chef than I'll ever be. You know, I'm okay with that, because if that's the future of good food, it's going to be delicious. Thank you."}}};
+
+// ============================================================
+// HELPERS
+// ============================================================
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const IRREGULAR_LEMMAS = {
+  paid:'pay', said:'say', made:'make', gave:'give', given:'give', took:'take', taken:'take',
+  came:'come', went:'go', gone:'go', began:'begin', begun:'begin', became:'become',
+  thought:'think', brought:'bring', taught:'teach', caught:'catch', fought:'fight',
+  found:'find', felt:'feel', kept:'keep', left:'leave', led:'lead', held:'hold',
+  known:'know', knew:'know', grown:'grow', grew:'grow', shown:'show', showed:'show',
+  seen:'see', saw:'see', written:'write', wrote:'write', driven:'drive', drove:'drive',
+  risen:'rise', rose:'rise', fallen:'fall', fell:'fall', chosen:'choose', chose:'choose',
+  spoken:'speak', spoke:'speak', broken:'break', broke:'break', built:'build',
+  sent:'send', spent:'spend', meant:'mean', met:'meet', understood:'understand',
+  stood:'stand', lost:'lose', won:'win', run:'run', ran:'run',
+  wholly:'whole', stingily:'stingy', mathematically:'mathematical', notoriously:'notorious',
+  proverbial:'proverb', children:'child', men:'man', women:'woman', people:'person',
+  ambiguities:'ambiguity', deficiencies:'deficiency', studies:'study',
+  families:'family', societies:'society', companies:'company', strategies:'strategy',
+  tripped:'trip', trapped:'trap', stopped:'stop', dropped:'drop', planned:'plan',
+  occurring:'occur', occurred:'occur', beginning:'begin', running:'run',
+  maximizing:'maximize', minimizing:'minimize', preserving:'preserve', continuing:'continue',
+  accumulating:'accumulate', deteriorating:'deteriorate', evaporating:'evaporate',
+  raising:'raise', living:'live', giving:'give', taking:'take', making:'make', turning:'turn',
+  plummeted:'plummet', replicated:'replicate', conceding:'concede', anchored:'anchor',
+  prioritized:'prioritize', anticipating:'anticipate', emerged:'emerge', fueled:'fuel',
+  capabilities:'capability', categories:'category', associates:'associate', sectors:'sector',
+  executives:'executive', classified:'classify', negotiating:'negotiate', enabling:'enable'
+};
+
+function smartLemma(w) {
+  const lw = w.toLowerCase();
+  if (IRREGULAR_LEMMAS[lw]) return IRREGULAR_LEMMAS[lw];
+  if (lw.endsWith('ies') && lw.length > 5) return lw.slice(0, -3) + 'y';
+  if (lw.endsWith('ied') && lw.length > 5) return lw.slice(0, -3) + 'y';
+  if (lw.endsWith('ily') && lw.length > 5) return lw.slice(0, -3) + 'y';
+  if (lw.endsWith('ing') && lw.length > 6) {
+    const stem = lw.slice(0, -3);
+    if (stem.length >= 3 && stem[stem.length-1] === stem[stem.length-2]) return stem.slice(0, -1);
+    return stem;
+  }
+  if (lw.endsWith('ed') && lw.length > 5) {
+    const stem = lw.slice(0, -2);
+    if (/(at|iz|iv|ur|ov|as|ag|ac|av|id|in|ir|os|ud|ul|ut|ic|dg)$/.test(stem)) return stem + 'e';
+    return stem;
+  }
+  if (lw.endsWith('ly') && lw.length > 5 && !lw.endsWith('ally')) return lw.slice(0, -2);
+  if (lw.endsWith('es') && /(sh|ch|x|z|ss|o)es$/.test(lw)) return lw.slice(0, -2);
+  if (lw.endsWith('s') && !/(ss|us|is)$/.test(lw) && lw.length > 4) return lw.slice(0, -1);
+  return lw;
+}
+
+function logMistake(section, expected, actual, note) {
+  const list = JSON.parse(localStorage.getItem('sjtu_mistakes') || '[]');
+  if (!list.some(m => m.section === section && m.expected === expected)) {
+    list.unshift({ section, expected, actual: actual || '(空)', note, time: new Date().toLocaleTimeString() });
+    localStorage.setItem('sjtu_mistakes', JSON.stringify(list.slice(0, 100)));
+  }
+}
+
+// ============================================================
+// GENERATORS (STRICT REAL-EXAM RULES)
+// ============================================================
+// Part I: 3 distinct TED talks, each strictly 20 words across 5 groups of 3-5 consecutive words (total 60 words = 30 pts)
+function generateTedPassage(unitKey, pIdx) {
+  const u = EXAM_DATA.tedFull[unitKey];
+  const sentences = u.text.split(/(?<=[.!?])\s+(?=[A-Z'"])/).filter(x => x.trim().length > 15);
+  const maxStart = Math.max(0, sentences.length - 12);
+  const start = Math.floor(Math.random() * (maxStart + 1));
+  let excerpt = '', wc = 0;
+  for (let i = start; i < sentences.length && wc < 245; i++) {
+    excerpt += (excerpt ? ' ' : '') + sentences[i].trim();
+    wc = excerpt.split(/\s+/).length;
+  }
+  const words = excerpt.split(/\s+/);
+  // Pattern summing to EXACTLY 20 words: shuffle of [3, 4, 4, 4, 5] = 20!
+  const groupLens = shuffle([3, 4, 4, 4, 5]);
+  const tedStop = new Set(['the','a','an','and','or','but','is','are','was','were','be','been','to','of','in','on','at','for','with','by','it','this','that','these','those','i','you','we','they','he','she','my','your','our','their','so','if','as','just','very','really','like','know','think','going','have','has','had','do','does','did','can','will','would','not','all','one','two']);
+  const chunks = [];
+  const stride = Math.max(18, Math.floor((words.length - 12) / groupLens.length));
+  let pos = 0;
+  const groups = [];
+  for (let g = 0; g < groupLens.length; g++) {
+    const gLen = groupLens[g];
+    const startProbe = Math.min(pos + 6, Math.max(pos + 1, words.length - gLen - 1));
+    const endProbe = Math.min(words.length - gLen, startProbe + stride + 10);
+    let bestProbe = -1, bestScore = -1;
+    for (let probe = startProbe; probe < endProbe; probe++) {
+      const slice = words.slice(probe, probe + gLen);
+      if (!slice.every(w => /^[A-Za-z]+$/.test(w))) continue;
+      const score = slice.reduce((acc, w) => {
+        const lw = w.toLowerCase();
+        if (tedStop.has(lw)) return acc + 0.1;
+        return acc + (lw.length >= 7 ? 3.5 : lw.length >= 5 ? 2.0 : 0.8);
+      }, 0);
+      if (score > bestScore) { bestScore = score; bestProbe = probe; }
+    }
+    // fallback: any clean span from pos+1 onward
+    if (bestProbe === -1) {
+      for (let probe = pos + 2; probe < words.length - gLen; probe++) {
+        if (words.slice(probe, probe + gLen).every(w => /^[A-Za-z]+$/.test(w))) { bestProbe = probe; break; }
+      }
+    }
+    if (bestProbe !== -1 && bestProbe > pos) {
+      chunks.push({ type: 'text', text: words.slice(pos, bestProbe).join(' ') });
+      const gWords = words.slice(bestProbe, bestProbe + gLen);
+      const gid = g + 1;
+      chunks.push({ type: 'blankGroup', id: gid, words: gWords });
+      groups.push({ id: gid, words: gWords });
+      pos = bestProbe + gLen;
+    }
+  }
+  if (pos < words.length) chunks.push({ type: 'text', text: words.slice(pos).join(' ') });
+  const actualWords = groups.reduce((s, g) => s + g.words.length, 0);
+  return { pIdx, unitKey, title: u.title, wc, chunks, groups, totalWords: actualWords };
+}
+
+// Part II: 2 distinct LTC passages, each strictly 20 DISTINCT hard words (1-2 adjacent pairs, max 2 numbers)
+function generateLtcPassage(unitKey, pIdx) {
+  const u = EXAM_DATA.ltc[unitKey];
+  const fullText = u.fullText;
+  const sentences = fullText.split(/(?<=[.!?])\s+(?=[A-Z‘'“"])/).filter(x => x.trim());
+  const maxStart = Math.max(0, sentences.length - 10);
+  const start = Math.floor(Math.random() * (maxStart + 1));
+  let excerpt = '', count = 0;
+  for (let i = start; i < sentences.length && count < 285; i++) {
+    excerpt += (excerpt ? ' ' : '') + sentences[i].trim();
+    count = excerpt.split(/\s+/).length;
+  }
+  if (count < 230 && start > 0) {
+    for (let i = start - 1; i >= 0 && count < 275; i--) {
+      excerpt = sentences[i].trim() + ' ' + excerpt;
+      count = excerpt.split(/\s+/).length;
+    }
+  }
+  const stopWords = new Set(['the','and','for','that','with','from','this','have','were','been','they','their','which','about','into','also','more','than','some','only','such','when','where','while','there','these','those','after','under','over','other','first','would','could','should','being','because','between','through','many','much','very','people','china','chinese','year','years','time','world','life','make','made','like','just','both','each','even','most','well','part','parts','good','best','new','high']);
+  const tokens = excerpt.split(/(\s+)/);
+  const candidates = [];
+  const candByIdx = new Map();
+  tokens.forEach((tok, idx) => {
+    const clean = tok.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, '');
+    if (!clean) return;
+    const isNum = /^\d[\d,\.]*$/.test(clean) && !/^\d$/.test(clean);
+    const isHyph = /^[A-Za-z]+-[A-Za-z0-9-]+$/.test(clean);
+    const isWord = /^[A-Za-z]{5,}$/.test(clean) && !stopWords.has(clean.toLowerCase());
+    if (isNum || isHyph || isWord) {
+      const lenBonus = isWord ? Math.min(clean.length - 4, 9) * 0.45 : 0;
+      const baseScore = isHyph ? 4.2 : isNum ? 1.4 : (1.5 + lenBonus);
+      const item = { idx, tok, clean, isNum, isHyph, score: baseScore + Math.random() * 1.4 };
+      candidates.push(item);
+      candByIdx.set(idx, item);
+    }
+  });
+  candidates.sort((a, b) => b.score - a.score);
+  const chosen = [], chosenIdx = new Set(), usedWords = new Set();
+  const norm = w => w.toLowerCase().replace(/,/g, '');
+  let numCount = 0;
+
+  // 1-2 adjacent consecutive pairs
+  const targetPairs = Math.random() < 0.5 ? 1 : 2;
+  let pairsAdded = 0;
+  for (const c of candidates) {
+    if (pairsAdded >= targetPairs) break;
+    const nextIdx = c.idx + 2;
+    if (candByIdx.has(nextIdx) && !chosenIdx.has(c.idx) && !chosenIdx.has(nextIdx)) {
+      const n = candByIdx.get(nextIdx);
+      if (c.isNum || n.isNum) continue;
+      if (norm(c.clean) === norm(n.clean) || usedWords.has(norm(c.clean)) || usedWords.has(norm(n.clean))) continue;
+      if (chosen.some(x => Math.abs(x.idx - c.idx) < 6)) continue;
+      chosen.push(c, n);
+      chosenIdx.add(c.idx); chosenIdx.add(nextIdx);
+      usedWords.add(norm(c.clean)); usedWords.add(norm(n.clean));
+      pairsAdded++;
+    }
+  }
+  for (const c of candidates) {
+    if (chosen.length >= 20) break;
+    if (chosenIdx.has(c.idx) || usedWords.has(norm(c.clean))) continue;
+    if (c.isNum && numCount >= 2) continue;
+    if (chosen.some(x => Math.abs(x.idx - c.idx) < 2)) continue;
+    if (c.isNum) numCount++;
+    chosen.push(c); chosenIdx.add(c.idx); usedWords.add(norm(c.clean));
+  }
+  // If still short of 20 (rare), relax spacing
+  if (chosen.length < 20) {
+    for (const c of candidates) {
+      if (chosen.length >= 20) break;
+      if (chosenIdx.has(c.idx) || usedWords.has(norm(c.clean))) continue;
+      chosen.push(c); chosenIdx.add(c.idx); usedWords.add(norm(c.clean));
+    }
+  }
+  chosen.sort((a, b) => a.idx - b.idx);
+  const chosenMap = new Map(chosen.map((c, i) => [c.idx, { ...c, num: i + 1 }]));
+  const blanks = [];
+  const parts = [];
+  tokens.forEach((tok, idx) => {
+    if (chosenMap.has(idx)) {
+      const c = chosenMap.get(idx);
+      const m = tok.match(/^([^A-Za-z0-9]*)(.*?)([^A-Za-z0-9]*)$/);
+      const pre = m ? m[1] : '', core = m ? m[2] : tok, post = m ? m[3] : '';
+      blanks.push({ num: c.num, answer: core });
+      parts.push({ type: 'text', text: pre }, { type: 'blank', num: c.num, answer: core }, { type: 'text', text: post });
+    } else {
+      parts.push({ type: 'text', text: tok });
+    }
+  });
+  return { pIdx, unitKey, title: u.title, excerpt, parts, blanks };
+}
+
+// Part III: All 4 units (U4, U6, U7, U8), 2-4 continuous paragraphs, strictly 10 blanks, 12 (A-L) or 15 (A-O) word bank
+function generateClozePassage(unitKey, pIdx, bankMode) {
+  const u = EXAM_DATA.fullReading[unitKey];
+  const hlSet = new Set(u.highlights.map(w => w.toLowerCase()));
+  const targetParas = 2 + Math.floor(Math.random() * 3);
+  const maxStart = Math.max(0, u.paras.length - targetParas);
+  const startP = Math.floor(Math.random() * (maxStart + 1));
+  let chosenParas = [], wc = 0, endP = startP;
+  for (let i = startP; i < u.paras.length && (chosenParas.length < targetParas || wc < 195); i++) {
+    chosenParas.push(u.paras[i]);
+    wc += u.paras[i].split(/\s+/).length;
+    endP = i;
+    if (wc > 310 && chosenParas.length >= 2) break;
+  }
+  let actualStart = startP;
+  while (wc < 180 && actualStart > 0) {
+    actualStart--;
+    chosenParas.unshift(u.paras[actualStart]);
+    wc += u.paras[actualStart].split(/\s+/).length;
+  }
+  const excerpt = chosenParas.join(' ');
+  const tokens = excerpt.split(/(\s+)/);
+  const stop = new Set(['their','there','these','those','which','where','while','about','would','could','should','other','being','between','through','because','before','after','under','first','second','third','every','never','always','often','still','might','without','within','against','during','around','another','however','although']);
+  const cands = [];
+  tokens.forEach((tok, idx) => {
+    const m = tok.match(/^([^A-Za-z]*)([A-Za-z]+)([^A-Za-z]*)$/);
+    if (!m) return;
+    const core = m[2], lw = core.toLowerCase();
+    if (core.length < 4 || stop.has(lw) || /^[A-Z]/.test(core)) return;
+    const isHl = hlSet.has(lw);
+    const base = smartLemma(core);
+    const isTransformed = base !== lw;
+    const lenBonus = Math.min(Math.max(core.length - 5, 0), 8) * 0.8;
+    if (isHl || core.length >= 7) {
+      cands.push({ idx, pre: m[1], core, post: m[3], base, isHl, score: (isHl ? 9 : 2) + (isTransformed ? 5.5 : 0) + lenBonus + Math.random() * 2.2 });
+    }
+  });
+  cands.sort((a, b) => b.score - a.score);
+  const picked = [], usedBases = new Set();
+  for (const c of cands) {
+    if (picked.length >= 10) break;
+    if (usedBases.has(c.base)) continue;
+    if (picked.some(p => Math.abs(p.idx - c.idx) < 4)) continue;
+    usedBases.add(c.base); picked.push(c);
+  }
+  if (picked.length < 10) {
+    for (const c of cands) {
+      if (picked.length >= 10) break;
+      if (usedBases.has(c.base)) continue;
+      usedBases.add(c.base); picked.push(c);
+    }
+  }
+  picked.sort((a, b) => a.idx - b.idx);
+
+  const bankSize = bankMode === '12' ? 12 : bankMode === '15' ? 15 : (Math.random() < 0.5 ? 12 : 15);
+  const neededDist = bankSize - picked.length;
+  const distPool = u.highlights.map(w => smartLemma(w)).filter(b => b.length >= 5 && !usedBases.has(b) && /^[a-z]+$/.test(b));
+  const distractors = [];
+  const shuffledDist = shuffle([...new Set(distPool)]);
+  for (const d of shuffledDist) {
+    if (distractors.length >= neededDist) break;
+    distractors.push(d);
+  }
+  const letters = 'ABCDEFGHIJKLMNO'.slice(0, picked.length + distractors.length).split('');
+  const bankWords = shuffle([...picked.map(p => p.base), ...distractors]);
+  const wordBank = bankWords.map((w, i) => ({ letter: letters[i], word: w }));
+  const pickMap = new Map(picked.map((p, i) => [p.idx, { ...p, id: i + 1 }]));
+  const segments = [], blanks = [];
+  let buf = '';
+  tokens.forEach((tok, idx) => {
+    if (pickMap.has(idx)) {
+      const p = pickMap.get(idx);
+      buf += p.pre;
+      if (buf) { segments.push(buf); buf = ''; }
+      const wb = wordBank.find(x => x.word === p.base);
+      const changed = wb.word !== p.core.toLowerCase() ? `${wb.word} → ${p.core}` : `原形 ${p.core}`;
+      const bObj = { id: p.id, letter: wb.letter, form: p.core, explain: changed };
+      segments.push(bObj); blanks.push(bObj);
+      buf = p.post;
+    } else {
+      buf += tok;
+    }
+  });
+  if (buf) segments.push(buf);
+  return { pIdx, unitKey, title: u.title, range: `Para ${actualStart+1}–${endP+1}（约 ${wc} 词）`, wordBank, segments, blanks, lastLetter: letters[letters.length-1] };
+}
+
+// ============================================================
+// EXAM STATE & RENDERING
+// ============================================================
+let EXAM = null;
+let remainingSec = 3600;
+let mainTimer = null;
+let submitted = false;
+let audioAbort = false;
+let skipFlag = false;
+let pauseTimer = null;
+
+function fmtTime(s) {
+  const m = String(Math.floor(s / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return `${m}:${sec}`;
+}
+
+function startMockExam(autoPlayAudio) {
+  const bankMode = document.getElementById('bankMode').value;
+  const tedUnits = shuffle(['U1', 'U2', 'U3', 'U4', 'U6', 'U8']).slice(0, 3);
+  const ltcUnits = shuffle(['U1', 'U2', 'U3', 'U4', 'U6', 'U8']).slice(0, 2);
+
+  EXAM = {
+    startedAt: Date.now(),
+    part1: tedUnits.map((u, i) => generateTedPassage(u, i + 1)),
+    part2: ltcUnits.map((u, i) => generateLtcPassage(u, i + 1)),
+    part3: ['U4', 'U6', 'U7', 'U8'].map((u, i) => generateClozePassage(u, i + 1, bankMode))
+  };
+  submitted = false;
+  remainingSec = 3600;
+
+  document.getElementById('startScreen').style.display = 'none';
+  document.getElementById('reportCard').style.display = 'none';
+  document.getElementById('examPaper').style.display = 'block';
+  document.getElementById('jumpBar').style.display = 'block';
+  document.getElementById('audioStrip').style.display = 'block';
+  document.getElementById('submitBtn').style.display = 'inline-block';
+  document.getElementById('bottomSubmitBtn').disabled = false;
+
+  renderExam();
+  startCountdown();
+  if (autoPlayAudio) {
+    playFullListeningSequence();
+  } else {
+    document.getElementById('audioStatusText').textContent = '已进入手动放音模式（可点击每篇旁边的“播放”按钮）。';
+  }
+}
+
+function renderExam() {
+  // Part 1
+  document.getElementById('part1Container').innerHTML = EXAM.part1.map(p => {
+    const body = p.chunks.map(c => {
+      if (c.type === 'text') return c.text + ' ';
+      const ins = c.words.map((w, wi) => `<input type="text" class="blank-input ted-word exam-in" id="p1-${p.pIdx}-${c.id}-${wi}" placeholder="词${wi+1}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" oninput="updateProgress()" />`).join(' ');
+      return `<span class="blank-wrap"><span class="blank-num">${c.id}</span>${ins}<span class="ans-tag" id="ans-p1-${p.pIdx}-${c.id}"></span></span> `;
+    }).join('');
+    return `<div class="item-card">
+      <div class="item-title">
+        <span>Passage ${p.pIdx} · ${p.title}（${p.totalWords} 词，${(p.totalWords*0.5).toFixed(1)} 分）</span>
+        <button class="btn btn-outline" style="padding:3px 9px;font-size:0.78rem;min-height:auto;" onclick="playSingleTed(${p.pIdx-1})">▶ 播放本篇</button>
+      </div>
+      <div class="passage">${body}</div>
+    </div>`;
+  }).join('');
+
+  // Part 2
+  document.getElementById('part2Container').innerHTML = EXAM.part2.map(p => {
+    const body = p.parts.map(pt => {
+      if (pt.type === 'text') return pt.text;
+      return `<span class="blank-wrap"><span class="blank-num">${pt.num}</span><input type="text" class="blank-input exam-in" id="p2-${p.pIdx}-${pt.num}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" oninput="updateProgress()" /><span class="ans-tag" id="ans-p2-${p.pIdx}-${pt.num}"></span></span>`;
+    }).join('');
+    return `<div class="item-card">
+      <div class="item-title">
+        <span>Passage ${p.pIdx} · ${p.title}（20 空，10.0 分）</span>
+        <button class="btn btn-outline" style="padding:3px 9px;font-size:0.78rem;min-height:auto;" onclick="playSingleLtc(${p.pIdx-1})">▶ 播放本篇（无停顿）</button>
+      </div>
+      <div class="passage">${body}</div>
+    </div>`;
+  }).join('');
+
+  // Part 3
+  document.getElementById('part3Container').innerHTML = EXAM.part3.map(p => {
+    const bank = p.wordBank.map(w => `<div class="wb-item" id="wb-${p.pIdx}-${w.letter}"><b>${w.letter}.</b> ${w.word}</div>`).join('');
+    const body = p.segments.map(seg => {
+      if (typeof seg === 'string') return seg;
+      return `<span class="blank-wrap"><span class="blank-num">${seg.id}</span><input type="text" maxlength="2" class="blank-input sm-letter exam-in" id="p3-l-${p.pIdx}-${seg.id}" placeholder="A-${p.lastLetter}" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" oninput="onClozeLet(${p.pIdx})" /><input type="text" class="blank-input exam-in" id="p3-f-${p.pIdx}-${seg.id}" placeholder="词形" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" oninput="updateProgress()" /><span class="ans-tag" id="ans-p3-${p.pIdx}-${seg.id}"></span></span>`;
+    }).join('');
+    return `<div class="item-card">
+      <div class="item-title">
+        <span>Passage ${p.pIdx} · ${p.title}</span>
+        <span class="pill">${p.range} · ${p.wordBank.length} 词（A–${p.lastLetter}）· 12.5 分</span>
+      </div>
+      <div class="word-bank">${bank}</div>
+      <div class="passage">${body}</div>
+    </div>`;
+  }).join('');
+
+  updateProgress();
+}
+
+function onClozeLet(pIdx) {
+  const used = new Set();
+  const p = EXAM.part3[pIdx - 1];
+  p.blanks.forEach(b => {
+    const v = (document.getElementById(`p3-l-${pIdx}-${b.id}`).value || '').trim().toUpperCase().replace(/[^A-O]/g, '');
+    if (v) used.add(v);
+  });
+  p.wordBank.forEach(w => {
+    const el = document.getElementById(`wb-${pIdx}-${w.letter}`);
+    if (el) el.classList.toggle('used', used.has(w.letter));
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  if (!EXAM) return;
+  let filled = 0, total = 0;
+  EXAM.part1.forEach(p => p.groups.forEach(g => g.words.forEach((_, wi) => {
+    total++; if ((document.getElementById(`p1-${p.pIdx}-${g.id}-${wi}`).value || '').trim()) filled++;
+  })));
+  EXAM.part2.forEach(p => p.blanks.forEach(b => {
+    total++; if ((document.getElementById(`p2-${p.pIdx}-${b.num}`).value || '').trim()) filled++;
+  }));
+  EXAM.part3.forEach(p => p.blanks.forEach(b => {
+    total++; if ((document.getElementById(`p3-l-${p.pIdx}-${b.id}`).value || '').trim()) filled++;
+  }));
+  document.getElementById('progressText').textContent = `已填进度：${filled} / ${total}`;
+}
+
+function startCountdown() {
+  if (mainTimer) clearInterval(mainTimer);
+  const el = document.getElementById('timerDisplay');
+  el.classList.remove('danger');
+  el.textContent = fmtTime(remainingSec);
+  mainTimer = setInterval(() => {
+    if (remainingSec > 0) {
+      remainingSec--;
+      el.textContent = fmtTime(remainingSec);
+      if (remainingSec <= 300) el.classList.add('danger');
+    } else {
+      clearInterval(mainTimer); mainTimer = null;
+      if (!submitted) {
+        alert('⏰ 60 分钟考试时间到！系统将自动交卷并计算总分。');
+        submitExam();
+      }
+    }
+  }, 1000);
+}
+
+// ============================================================
+// SEAMLESS AUDIO PLAYBACK ENGINE (NO PAUSE BEFORE BLANK!)
+// ============================================================
+function stopAllAudio() {
+  audioAbort = true;
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  if (pauseTimer) { clearInterval(pauseTimer); pauseTimer = null; }
+  document.getElementById('pauseBadge').style.display = 'none';
+}
+
+function skipCurrentAudio() {
+  skipFlag = true;
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  if (pauseTimer) { clearInterval(pauseTimer); pauseTimer = null; }
+  document.getElementById('pauseBadge').style.display = 'none';
+}
+
+function speakUtter(text) {
+  return new Promise(resolve => {
+    if (audioAbort || skipFlag || !('speechSynthesis' in window)) return resolve();
+    const u = new SpeechSynthesisUtterance(text);
+    const vs = window.speechSynthesis.getVoices();
+    const en = vs.find(v => /en-US|en-GB/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang));
+    if (en) u.voice = en;
+    u.lang = 'en-US';
+    u.rate = Number(document.getElementById('speechRate').value || 0.95);
+    u.onend = resolve; u.onerror = resolve;
+    window.speechSynthesis.speak(u);
+  });
+}
+
+function pause15(label) {
+  return new Promise(resolve => {
+    if (audioAbort || skipFlag) return resolve();
+    const badge = document.getElementById('pauseBadge');
+    badge.style.display = 'inline-block';
+    let left = 15;
+    badge.textContent = `⏸ ${label}：${left}s`;
+    pauseTimer = setInterval(() => {
+      if (audioAbort || skipFlag) {
+        clearInterval(pauseTimer); pauseTimer = null; badge.style.display = 'none'; return resolve();
+      }
+      left--;
+      if (left <= 0) {
+        clearInterval(pauseTimer); pauseTimer = null; badge.style.display = 'none'; resolve();
+      } else {
+        badge.textContent = `⏸ ${label}：${left}s`;
+      }
+    }, 1000);
+  });
+}
+
+async function playTedObj(p) {
+  skipFlag = false;
+  document.getElementById('audioStatusText').textContent = `🔊 正在播放 Part I · Passage ${p.pIdx}（${p.unitKey} TED，空前无缝连读，空后停15秒）`;
+  for (let i = 0; i < p.chunks.length; i++) {
+    if (audioAbort || skipFlag) return;
+    const c = p.chunks[i], next = p.chunks[i + 1];
+    if (c.type === 'text' && next && next.type === 'blankGroup') {
+      await speakUtter(c.text.trim() + ' ' + next.words.join(' '));
+      if (audioAbort || skipFlag) return;
+      const inp = document.getElementById(`p1-${p.pIdx}-${next.id}-0`);
+      if (inp) inp.focus({ preventScroll: false });
+      await pause15(`P${p.pIdx} 第${next.id}组`);
+      i++;
+    } else if (c.type === 'text') {
+      await speakUtter(c.text);
+    } else {
+      await speakUtter(c.words.join(' '));
+      await pause15(`P${p.pIdx} 第${c.id}组`);
+    }
+  }
+}
+
+async function playLtcObj(p) {
+  skipFlag = false;
+  document.getElementById('audioStatusText').textContent = `🔊 正在播放 Part II · Passage ${p.pIdx}（${p.unitKey} Listening to China，全程无停顿！）`;
+  await speakUtter(p.excerpt);
+}
+
+async function playFullListeningSequence() {
+  stopAllAudio();
+  audioAbort = false;
+  for (const p of EXAM.part1) {
+    if (audioAbort) return;
+    await playTedObj(p);
+  }
+  for (const p of EXAM.part2) {
+    if (audioAbort) return;
+    await playLtcObj(p);
+  }
+  if (!audioAbort) {
+    document.getElementById('audioStatusText').textContent = '✅ 全部听力播放完毕！请抓紧剩余时间完成 Part III 选词填空并检查拼写。';
+  }
+}
+
+async function playSingleTed(idx) { stopAllAudio(); audioAbort = false; await playTedObj(EXAM.part1[idx]); }
+async function playSingleLtc(idx) { stopAllAudio(); audioAbort = false; await playLtcObj(EXAM.part2[idx]); }
+
+// ============================================================
+// GRADING & REPORT
+// ============================================================
+function confirmSubmit() {
+  if (submitted) return;
+  if (confirm('确定现在交卷并计算总分吗？（交卷后将停止倒计时与听力）')) submitExam();
+}
+
+function submitExam() {
+  if (submitted) return;
+  submitted = true;
+  if (mainTimer) { clearInterval(mainTimer); mainTimer = null; }
+  stopAllAudio();
+  document.getElementById('submitBtn').style.display = 'none';
+  document.getElementById('bottomSubmitBtn').disabled = true;
+
+  let p1Score = 0, p1Max = 0;
+  EXAM.part1.forEach(p => {
+    p.groups.forEach(g => {
+      const wrong = [];
+      g.words.forEach((w, wi) => {
+        p1Max += 0.5;
+        const inp = document.getElementById(`p1-${p.pIdx}-${g.id}-${wi}`);
+        const val = (inp.value || '').trim();
+        const ok = val.toLowerCase() === w.toLowerCase();
+        inp.disabled = true;
+        inp.classList.add(ok ? 'ok' : 'err');
+        if (ok) p1Score += 0.5; else wrong.push(`${w}`);
+      });
+      if (wrong.length) {
+        document.getElementById(`ans-p1-${p.pIdx}-${g.id}`).textContent = `答案: ${g.words.join(' ')}`;
+        logMistake(`套卷 P1 ${p.unitKey}`, g.words.join(' '), '', '');
+      }
+    });
+  });
+
+  let p2Score = 0, p2Max = 0;
+  EXAM.part2.forEach(p => {
+    p.blanks.forEach(b => {
+      p2Max += 0.5;
+      const inp = document.getElementById(`p2-${p.pIdx}-${b.num}`);
+      const val = (inp.value || '').trim();
+      const isNumMatch = /^[\d,\.]+$/.test(b.answer) && val.replace(/,/g, '') === b.answer.replace(/,/g, '') && val.length > 0;
+      const ok = val.toLowerCase() === b.answer.toLowerCase() || isNumMatch;
+      inp.disabled = true;
+      inp.classList.add(ok ? 'ok' : 'err');
+      if (ok) p2Score += 0.5;
+      else {
+        document.getElementById(`ans-p2-${p.pIdx}-${b.num}`).textContent = `(${b.answer})`;
+        logMistake(`套卷 P2 ${p.unitKey}`, b.answer, val, '');
+      }
+    });
+  });
+
+  let p3LetScore = 0, p3FrmScore = 0, p3Max = 0;
+  EXAM.part3.forEach(p => {
+    p.blanks.forEach(b => {
+      p3Max += 1.25;
+      const li = document.getElementById(`p3-l-${p.pIdx}-${b.id}`);
+      const fi = document.getElementById(`p3-f-${p.pIdx}-${b.id}`);
+      const rl = (li.value || '').trim(), rf = (fi.value || '').trim();
+      const lOk = rl.toUpperCase() === b.letter && !/[^A-Za-z]/.test(rl);
+      const fOk = rf.toLowerCase() === b.form.toLowerCase();
+      li.disabled = true; fi.disabled = true;
+      li.classList.add(lOk ? 'ok' : 'err');
+      fi.classList.add(fOk ? 'ok' : 'err');
+      if (lOk) p3LetScore += 1;
+      if (fOk) p3FrmScore += 0.25;
+      if (!lOk || !fOk) {
+        document.getElementById(`ans-p3-${p.pIdx}-${b.id}`).textContent = `(${b.letter} / ${b.form})`;
+        logMistake(`套卷 P3 ${p.unitKey}`, `${b.letter} / ${b.form}`, `${rl||'空'} / ${rf||'空'}`, b.explain);
+      }
+    });
+  });
+
+  const p3Score = p3LetScore + p3FrmScore;
+  const total = p1Score + p2Score + p3Score;
+  const maxTotal = p1Max + p2Max + p3Max;
+  const usedSec = 3600 - remainingSec;
+
+  const rep = document.getElementById('reportCard');
+  rep.style.display = 'block';
+  rep.innerHTML = `
+    <h2>🎉 本套全真模拟成绩单（用时 ${fmtTime(usedSec)}）</h2>
+    <div class="report-grid">
+      <div class="stat-box"><div class="big">${total.toFixed(2)}</div><div class="lbl">总分（满分 ${maxTotal.toFixed(1)}）</div></div>
+      <div class="stat-box"><div class="big" style="color:var(--navy);">${p1Score.toFixed(1)} / ${p1Max.toFixed(1)}</div><div class="lbl">Part I TED 复合听写</div></div>
+      <div class="stat-box"><div class="big" style="color:var(--navy);">${p2Score.toFixed(1)} / ${p2Max.toFixed(1)}</div><div class="lbl">Part II Listening to China</div></div>
+      <div class="stat-box"><div class="big" style="color:var(--navy);">${p3Score.toFixed(2)} / ${p3Max.toFixed(1)}</div><div class="lbl">Part III 选词（字母 ${p3LetScore}/40 + 变形 ${p3FrmScore.toFixed(2)}/10）</div></div>
+    </div>
+    <p class="muted">所有错空已同步标红并显示正确答案（下方可直接滚动复盘），同时也已自动收录至错题本。</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+      <button class="btn btn-primary" onclick="startMockExam(true)">🔄 再出一套全新 60 分钟套卷</button>
+      <a href="quiz_practice.html" class="btn btn-outline" style="text-decoration:none;display:inline-flex;align-items:center;">📚 去专项练习 & 查看错题本</a>
+    </div>`;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
